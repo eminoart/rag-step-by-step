@@ -20,7 +20,17 @@ git clone --depth 1 https://github.com/eminoart/rag-step-by-step.git
 
 저장소가 커서(약 1GB) 시간이 걸립니다. git이 없으면 GitHub 화면의 **Code > Download ZIP**으로 받습니다.
 
-장 폴더(`ch00`~`ch16`)는 그 장을 끝낸 상태의 프로젝트 전체입니다. 앞 장까지 따라 한 프로젝트 폴더에 다음 장 폴더를 **숨김 파일(`.gitignore`·`.env.example`)까지** 덮어쓰며 이어 갑니다. 0장은 `uv init`으로 만든 `ragkit-book/` 폴더에 `ch00/`을 덮어씁니다.
+장 폴더(`ch00`~`ch16`)는 그 장을 끝낸 상태의 프로젝트 전체입니다. 코드·데이터·응답 캐시·`uv.lock`이 다 들어 있어 **그 장 폴더에서 바로 시작하는 것이 기본**입니다. 어느 부부터 읽어도 앞 장 폴더가 필요 없습니다.
+
+```console
+cd rag-step-by-step/ch05
+uv sync --locked
+uv run pytest -q
+```
+
+API 키를 쓸 때는 `.env.example`을 `.env`로 복사하고 `=` 뒤에 키를 넣습니다. 다음 장 폴더로 옮길 때 `.env`도 함께 복사합니다(커밋하지 않습니다).
+
+**내 프로젝트 폴더 하나에 이어 쌓고 싶다면(선택)**: 앞 장까지 따라 한 폴더에 다음 장 폴더를 **숨김 파일(`.gitignore`·`.env.example`)까지** 덮어씁니다.
 
 ```console
 # macOS·리눅스: 끝의 /. 가 숨김 파일까지 복사합니다(cp -r ch05/* . 는 숨김 파일을 빠뜨립니다)
@@ -30,15 +40,7 @@ cp -r rag-step-by-step/ch05/. ragkit-book/
 Copy-Item rag-step-by-step\ch05\* ragkit-book\ -Recurse -Force
 ```
 
-탐색기·Finder로 복사할 때는 숨긴 항목을 표시하고 복사합니다(macOS Finder는 `Cmd+Shift+.`). `.gitignore`를 빠뜨리면 12장에서 143MB짜리 `index/`가 커밋 대상이 됩니다.
-
-덮어쓴 뒤 프로젝트 폴더에서 설치합니다.
-
-```console
-uv sync --locked
-```
-
-덮어써도 지워지지 않는 옛 파일은 본문이 알려 줍니다. 8장은 `src/ragkit/search.py`를, 12장은 `src/ragkit/index.py`를 지웁니다.
+탐색기·Finder로 복사할 때는 숨긴 항목을 표시하고 복사합니다(macOS Finder는 `Cmd+Shift+.`). `.gitignore`를 빠뜨리면 12장에서 143MB짜리 `index/`가 커밋 대상이 됩니다. 덮어써도 지워지지 않는 옛 파일은 그 장 첫머리가 알려 줍니다(8장 `src/ragkit/search.py`, 12장 `src/ragkit/index.py`). 덮어쓴 뒤 `uv sync --locked`로 설치합니다.
 
 ## 장 목록
 

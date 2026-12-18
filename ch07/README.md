@@ -21,13 +21,15 @@
 
 ## 쓰는 법
 
-1. 앞 장까지 따라 한 프로젝트 폴더에 이 폴더를 **숨김 파일(`.gitignore`·`.env.example`·`.python-version`)까지** 덮어씁니다. 0장은 `uv init`으로 만든 `ragkit-book/` 폴더에 덮어씁니다. 받은 폴더에서 바로 실습해도 됩니다.
-   - macOS·리눅스: `cp -r ch07/. 내-프로젝트/`
-   - Windows(PowerShell): `Copy-Item ch07\* 내-프로젝트\ -Recurse -Force`
-2. 프로젝트 폴더에서 `uv sync --locked`로 설치합니다.
+1. 이 폴더에서 바로 시작합니다. 코드·데이터·응답 캐시·`uv.lock`이 다 들어 있어 앞 장 폴더가 필요 없습니다.
+2. 이 폴더에서 `uv sync --locked`로 설치합니다.
 3. 본문의 `uv run …` 명령을 차례로 실행합니다. API 키가 없어도 `cache/`의 응답 캐시로 책과 같은 결과를 재생합니다(0원).
 
 키를 쓸 때는 `.env.example`을 `.env`로 복사하고 `=` 뒤에 키를 넣습니다. `.env`는 커밋하지 않습니다.
+
+내 프로젝트 폴더 하나에 이어 쌓고 싶다면(선택) 앞 장까지 따라 한 폴더에 이 폴더를 **숨김 파일(`.gitignore`·`.env.example`·`.python-version`)까지** 덮어씁니다.
+- macOS·리눅스: `cp -r ch07/. 내-프로젝트/`
+- Windows(PowerShell): `Copy-Item ch07\* 내-프로젝트\ -Recurse -Force`
 
 ## 자주 막히는 곳
 
