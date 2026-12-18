@@ -1,0 +1,433 @@
+{
+ "cpus": 4,
+ "queries": 490,
+ "measured": "2026-12-15",
+ "rows": [
+  {
+   "size": 12113,
+   "name": "전수 768",
+   "key": "전수 768",
+   "p50": 0.481,
+   "p95": 1.158,
+   "nbytes": 37211136,
+   "build_s": 0.0
+  },
+  {
+   "size": 12113,
+   "name": "전수 3072",
+   "key": "전수 3072",
+   "p50": 2.313,
+   "p95": 2.553,
+   "nbytes": 148844544,
+   "build_s": 0.0
+  },
+  {
+   "size": 12113,
+   "name": "FAISS IVF(nlist 110, nprobe 1)",
+   "key": "IVF nprobe 1",
+   "p50": 0.02,
+   "p95": 0.037,
+   "nbytes": 37646979,
+   "build_s": 0.3
+  },
+  {
+   "size": 12113,
+   "name": "FAISS IVF(nlist 110, nprobe 4)",
+   "key": "IVF nprobe 4",
+   "p50": 0.036,
+   "p95": 0.094,
+   "nbytes": 37646979,
+   "build_s": 0.3
+  },
+  {
+   "size": 12113,
+   "name": "FAISS IVF(nlist 110, nprobe 16)",
+   "key": "IVF nprobe 16",
+   "p50": 0.15,
+   "p95": 0.223,
+   "nbytes": 37646979,
+   "build_s": 0.3
+  },
+  {
+   "size": 12113,
+   "name": "FAISS IVF(nlist 110, nprobe 64)",
+   "key": "IVF nprobe 64",
+   "p50": 0.493,
+   "p95": 0.561,
+   "nbytes": 37646979,
+   "build_s": 0.3
+  },
+  {
+   "size": 12113,
+   "name": "FAISS HNSW(M 16, ef 16)",
+   "key": "HNSW M 16 ef 16",
+   "p50": 0.031,
+   "p95": 0.058,
+   "nbytes": 38956998,
+   "build_s": 0.2
+  },
+  {
+   "size": 12113,
+   "name": "FAISS HNSW(M 16, ef 64)",
+   "key": "HNSW M 16 ef 64",
+   "p50": 0.083,
+   "p95": 0.15,
+   "nbytes": 38956998,
+   "build_s": 0.2
+  },
+  {
+   "size": 12113,
+   "name": "FAISS HNSW(M 16, ef 256)",
+   "key": "HNSW M 16 ef 256",
+   "p50": 0.311,
+   "p95": 0.397,
+   "nbytes": 38956998,
+   "build_s": 0.2
+  },
+  {
+   "size": 12113,
+   "name": "FAISS HNSW(M 32, ef 16)",
+   "key": "HNSW M 32 ef 16",
+   "p50": 0.059,
+   "p95": 0.121,
+   "nbytes": 40506542,
+   "build_s": 0.4
+  },
+  {
+   "size": 12113,
+   "name": "FAISS HNSW(M 32, ef 64)",
+   "key": "HNSW M 32 ef 64",
+   "p50": 0.147,
+   "p95": 0.23,
+   "nbytes": 40506542,
+   "build_s": 0.4
+  },
+  {
+   "size": 12113,
+   "name": "FAISS HNSW(M 32, ef 256)",
+   "key": "HNSW M 32 ef 256",
+   "p50": 0.496,
+   "p95": 0.645,
+   "nbytes": 40506542,
+   "build_s": 0.4
+  },
+  {
+   "size": 100000,
+   "name": "전수 768",
+   "key": "전수 768",
+   "p50": 7.549,
+   "p95": 7.948,
+   "nbytes": 307200000,
+   "build_s": 0.0
+  },
+  {
+   "size": 100000,
+   "name": "전수 3072",
+   "key": "전수 3072",
+   "p50": 25.407,
+   "p95": 27.732,
+   "nbytes": 1228800000,
+   "build_s": 0.0
+  },
+  {
+   "size": 100000,
+   "name": "FAISS IVF(nlist 316, nprobe 1)",
+   "key": "IVF nprobe 1",
+   "p50": 0.047,
+   "p95": 0.105,
+   "nbytes": 308973419,
+   "build_s": 3.9
+  },
+  {
+   "size": 100000,
+   "name": "FAISS IVF(nlist 316, nprobe 4)",
+   "key": "IVF nprobe 4",
+   "p50": 0.233,
+   "p95": 0.472,
+   "nbytes": 308973419,
+   "build_s": 3.9
+  },
+  {
+   "size": 100000,
+   "name": "FAISS IVF(nlist 316, nprobe 16)",
+   "key": "IVF nprobe 16",
+   "p50": 0.628,
+   "p95": 0.875,
+   "nbytes": 308973419,
+   "build_s": 3.9
+  },
+  {
+   "size": 100000,
+   "name": "FAISS IVF(nlist 316, nprobe 64)",
+   "key": "IVF nprobe 64",
+   "p50": 2.256,
+   "p95": 2.889,
+   "nbytes": 308973419,
+   "build_s": 3.9
+  },
+  {
+   "size": 100000,
+   "name": "FAISS HNSW(M 16, ef 16)",
+   "key": "HNSW M 16 ef 16",
+   "p50": 0.042,
+   "p95": 0.098,
+   "nbytes": 321633274,
+   "build_s": 2.2
+  },
+  {
+   "size": 100000,
+   "name": "FAISS HNSW(M 16, ef 64)",
+   "key": "HNSW M 16 ef 64",
+   "p50": 0.1,
+   "p95": 0.211,
+   "nbytes": 321633274,
+   "build_s": 2.2
+  },
+  {
+   "size": 100000,
+   "name": "FAISS HNSW(M 16, ef 256)",
+   "key": "HNSW M 16 ef 256",
+   "p50": 0.331,
+   "p95": 0.552,
+   "nbytes": 321633274,
+   "build_s": 2.2
+  },
+  {
+   "size": 100000,
+   "name": "FAISS HNSW(M 32, ef 16)",
+   "key": "HNSW M 32 ef 16",
+   "p50": 0.064,
+   "p95": 0.174,
+   "nbytes": 334420834,
+   "build_s": 3.4
+  },
+  {
+   "size": 100000,
+   "name": "FAISS HNSW(M 32, ef 64)",
+   "key": "HNSW M 32 ef 64",
+   "p50": 0.185,
+   "p95": 0.378,
+   "nbytes": 334420834,
+   "build_s": 3.4
+  },
+  {
+   "size": 100000,
+   "name": "FAISS HNSW(M 32, ef 256)",
+   "key": "HNSW M 32 ef 256",
+   "p50": 0.486,
+   "p95": 0.76,
+   "nbytes": 334420834,
+   "build_s": 3.4
+  },
+  {
+   "size": 300000,
+   "name": "전수 768",
+   "key": "전수 768",
+   "p50": 20.351,
+   "p95": 21.774,
+   "nbytes": 921600000,
+   "build_s": 0.0
+  },
+  {
+   "size": 300000,
+   "name": "전수 3072",
+   "key": "전수 3072",
+   "p50": 74.485,
+   "p95": 78.165,
+   "nbytes": 3686400000,
+   "build_s": 0.0
+  },
+  {
+   "size": 300000,
+   "name": "FAISS IVF(nlist 548, nprobe 1)",
+   "key": "IVF nprobe 1",
+   "p50": 0.175,
+   "p95": 0.278,
+   "nbytes": 925687979,
+   "build_s": 10.4
+  },
+  {
+   "size": 300000,
+   "name": "FAISS IVF(nlist 548, nprobe 4)",
+   "key": "IVF nprobe 4",
+   "p50": 0.406,
+   "p95": 0.63,
+   "nbytes": 925687979,
+   "build_s": 10.4
+  },
+  {
+   "size": 300000,
+   "name": "FAISS IVF(nlist 548, nprobe 16)",
+   "key": "IVF nprobe 16",
+   "p50": 1.22,
+   "p95": 1.835,
+   "nbytes": 925687979,
+   "build_s": 10.4
+  },
+  {
+   "size": 300000,
+   "name": "FAISS IVF(nlist 548, nprobe 64)",
+   "key": "IVF nprobe 64",
+   "p50": 4.962,
+   "p95": 6.223,
+   "nbytes": 925687979,
+   "build_s": 10.4
+  },
+  {
+   "size": 300000,
+   "name": "FAISS HNSW(M 16, ef 16)",
+   "key": "HNSW M 16 ef 16",
+   "p50": 0.04,
+   "p95": 0.094,
+   "nbytes": 964883898,
+   "build_s": 7.2
+  },
+  {
+   "size": 300000,
+   "name": "FAISS HNSW(M 16, ef 64)",
+   "key": "HNSW M 16 ef 64",
+   "p50": 0.095,
+   "p95": 0.229,
+   "nbytes": 964883898,
+   "build_s": 7.2
+  },
+  {
+   "size": 300000,
+   "name": "FAISS HNSW(M 16, ef 256)",
+   "key": "HNSW M 16 ef 256",
+   "p50": 0.307,
+   "p95": 0.63,
+   "nbytes": 964883898,
+   "build_s": 7.2
+  },
+  {
+   "size": 300000,
+   "name": "FAISS HNSW(M 32, ef 16)",
+   "key": "HNSW M 32 ef 16",
+   "p50": 0.059,
+   "p95": 0.145,
+   "nbytes": 1003243106,
+   "build_s": 11.3
+  },
+  {
+   "size": 300000,
+   "name": "FAISS HNSW(M 32, ef 64)",
+   "key": "HNSW M 32 ef 64",
+   "p50": 0.103,
+   "p95": 0.238,
+   "nbytes": 1003243106,
+   "build_s": 11.3
+  },
+  {
+   "size": 300000,
+   "name": "FAISS HNSW(M 32, ef 256)",
+   "key": "HNSW M 32 ef 256",
+   "p50": 0.316,
+   "p95": 0.623,
+   "nbytes": 1003243106,
+   "build_s": 11.3
+  },
+  {
+   "size": 1000000,
+   "name": "전수 768",
+   "key": "전수 768",
+   "p50": 69.373,
+   "p95": 88.051,
+   "nbytes": 3072000000,
+   "build_s": 0.0
+  },
+  {
+   "size": 1000000,
+   "name": "FAISS IVF(nlist 1000, nprobe 1)",
+   "key": "IVF nprobe 1",
+   "p50": 0.324,
+   "p95": 0.553,
+   "nbytes": 3083080139,
+   "build_s": 37.5
+  },
+  {
+   "size": 1000000,
+   "name": "FAISS IVF(nlist 1000, nprobe 4)",
+   "key": "IVF nprobe 4",
+   "p50": 0.794,
+   "p95": 1.246,
+   "nbytes": 3083080139,
+   "build_s": 37.5
+  },
+  {
+   "size": 1000000,
+   "name": "FAISS IVF(nlist 1000, nprobe 16)",
+   "key": "IVF nprobe 16",
+   "p50": 2.403,
+   "p95": 3.626,
+   "nbytes": 3083080139,
+   "build_s": 37.5
+  },
+  {
+   "size": 1000000,
+   "name": "FAISS IVF(nlist 1000, nprobe 64)",
+   "key": "IVF nprobe 64",
+   "p50": 11.565,
+   "p95": 14.232,
+   "nbytes": 3083080139,
+   "build_s": 37.5
+  },
+  {
+   "size": 1000000,
+   "name": "FAISS HNSW(M 16, ef 16)",
+   "key": "HNSW M 16 ef 16",
+   "p50": 0.052,
+   "p95": 0.107,
+   "nbytes": 3216258362,
+   "build_s": 24.5
+  },
+  {
+   "size": 1000000,
+   "name": "FAISS HNSW(M 16, ef 64)",
+   "key": "HNSW M 16 ef 64",
+   "p50": 0.118,
+   "p95": 0.269,
+   "nbytes": 3216258362,
+   "build_s": 24.5
+  },
+  {
+   "size": 1000000,
+   "name": "FAISS HNSW(M 16, ef 256)",
+   "key": "HNSW M 16 ef 256",
+   "p50": 0.382,
+   "p95": 0.785,
+   "nbytes": 3216258362,
+   "build_s": 24.5
+  },
+  {
+   "size": 1000000,
+   "name": "FAISS HNSW(M 32, ef 16)",
+   "key": "HNSW M 32 ef 16",
+   "p50": 0.086,
+   "p95": 0.154,
+   "nbytes": 3344129506,
+   "build_s": 38.5
+  },
+  {
+   "size": 1000000,
+   "name": "FAISS HNSW(M 32, ef 64)",
+   "key": "HNSW M 32 ef 64",
+   "p50": 0.142,
+   "p95": 0.272,
+   "nbytes": 3344129506,
+   "build_s": 38.5
+  },
+  {
+   "size": 1000000,
+   "name": "FAISS HNSW(M 32, ef 256)",
+   "key": "HNSW M 32 ef 256",
+   "p50": 0.389,
+   "p95": 0.781,
+   "nbytes": 3344129506,
+   "build_s": 38.5
+  }
+ ],
+ "not_run": [
+  "전수 3072 1,000,000개"
+ ]
+}

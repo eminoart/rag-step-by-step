@@ -1,0 +1,36 @@
+[project]
+name = "ragkit"
+version = "0.1.0"
+description = "한 단계씩 뜯어보는 RAG: 직접 짜는 작은 RAG 패키지"
+# 로컬은 .python-version(3.13), 하한은 코랩 런타임도 받게
+requires-python = ">=3.12"
+dependencies = [
+    "google-genai==3.8.0",
+    "python-dotenv==1.2.4",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "detect-secrets==1.5.0",
+    "pytest==9.2.0",
+]
+
+# torch가 필요한 장(3장 오픈 모델 경로)부터 아래 주석을 푼다.
+# 리눅스 PyPI 기본 torch는 CUDA판이라 가상 환경이 커진다(6.2GB 대 1.2GB).
+# [tool.uv.sources]
+# torch = [{ index = "pytorch-cpu" }]
+#
+# [[tool.uv.index]]
+# name = "pytorch-cpu"
+# url = "https://download.pytorch.org/whl/cpu"
+# explicit = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "live: 실제 Gemini API를 부름(키가 있을 때만 실행)",
+]

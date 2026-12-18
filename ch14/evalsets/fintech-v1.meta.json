@@ -1,0 +1,65 @@
+{
+  "name": "fintech-v1",
+  "status": "frozen",
+  "created": "2026-12-11",
+  "synth_model": "gemini-3.8-flash",
+  "prompt_hash": "5068621293a42af34f0c88278c81dffcde08174b19553a7b5c4c1a020ede696f",
+  "files_hash": "704722b8b177139b5fb777a66550a161517f3fe193f29a24ba33c3c4526ea734",
+  "seed": 0,
+  "candidates": 132,
+  "passed": 104,
+  "review_targets": [
+    "f005",
+    "f045",
+    "f095",
+    "f096",
+    "f097",
+    "f098",
+    "f099",
+    "f100",
+    "f103",
+    "f104",
+    "f110",
+    "f117",
+    "f118",
+    "f119",
+    "f120",
+    "f121",
+    "f122",
+    "f123",
+    "f124",
+    "f125",
+    "f128"
+  ],
+  "reviewer": "작가",
+  "counts": {
+    "items": 76,
+    "answerable": 67,
+    "unanswerable": 9,
+    "real_style": 49,
+    "by_type": {
+      "표 근거": 25,
+      "조항 번호": 11,
+      "사실": 23,
+      "개정 충돌": 8,
+      "답 없음": 9
+    }
+  },
+  "file_hash": "856e3f9c42d33b9fcd20c6d2c6c49b474d417089933849de27fb1658ad469644",
+  "reviewed": "2026-12-11",
+  "review": {
+    "자동 유지": 58,
+    "유지": 15,
+    "버림": 3,
+    "고침": 3
+  },
+  "changes": {
+    "f103": "버림",
+    "f122": "답 없음 → 표 근거",
+    "f123": "버림",
+    "f124": "버림",
+    "f125": "답 없음 → 조항 번호",
+    "f128": "답 없음 → 사실"
+  },
+  "from": "fintech-v1-draft"
+}

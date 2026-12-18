@@ -1,0 +1,44 @@
+[project]
+name = "ragkit"
+version = "0.1.0"
+description = "한 단계씩 뜯어보는 RAG: 직접 짜는 작은 RAG 패키지"
+# 로컬은 .python-version(3.13), 하한은 코랩 런타임도 받게
+requires-python = ">=3.12"
+dependencies = [
+    "google-genai==3.8.0",
+    "numpy==2.5.5",
+    "python-dotenv==1.2.4",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "detect-secrets==1.5.0",
+    "pytest==9.2.0",
+]
+
+# 3장 선택 절(bge-m3)부터: uv sync --group open
+# 오픈 임베딩 모델을 CPU로 돌린다. 설치 약 1.2GB, 모델 내려받기 약 2.3GB
+open = [
+    "sentence-transformers==6.3.0",
+    "torch==2.15.0",
+]
+
+# 리눅스 PyPI 기본 torch는 CUDA판이라 가상 환경이 커진다(6.2GB 대 1.2GB).
+# 그래서 torch만 PyTorch CPU 패키지 인덱스에서 받는다.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "live: 실제 Gemini API를 부름(키가 있을 때만 실행)",
+]

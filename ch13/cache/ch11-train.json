@@ -1,0 +1,28 @@
+{
+ "e5-small-ft": {
+  "seconds": 696.1,
+  "device": "cpu×4",
+  "examples": 343,
+  "pairs": 343,
+  "train_hit": [
+   0.2536443148688047,
+   0.36443148688046645
+  ]
+ },
+ "reranker-a-ft": {
+  "seconds": 181.0,
+  "device": "cpu×4",
+  "examples": 686,
+  "pairs": 343
+ },
+ "e5-small-leak": {
+  "seconds": 605.2,
+  "device": "cpu×4",
+  "examples": 410,
+  "pairs": 410,
+  "train_hit": [
+   0.2536443148688047,
+   0.3819241982507289
+  ]
+ }
+}

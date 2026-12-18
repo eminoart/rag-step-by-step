@@ -1,0 +1,24 @@
+{
+ "e5-small-clean": {
+  "seconds": 537.7,
+  "device": "cpu×4",
+  "examples": 343,
+  "pairs": 343,
+  "train_hit": [
+   0.2536443148688047,
+   0.3819241982507289
+  ],
+  "dropped": 102,
+  "replaced": 102,
+  "removed": 0
+ },
+ "reranker-a-clean": {
+  "seconds": 198.3,
+  "device": "cpu×4",
+  "examples": 686,
+  "pairs": 343,
+  "dropped": 102,
+  "replaced": 102,
+  "removed": 0
+ }
+}

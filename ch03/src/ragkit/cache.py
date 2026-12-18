@@ -1,0 +1,146 @@
+"""응답 캐시: 같은 요청이면 API 대신 저장한 답을 돌려준다.
+
+파일 하나 = 장·용도 하나(예: cache/ch02-rag.jsonl).
+한 줄 = 요청 하나(해시·모델·입력 요약·출력·토큰·끝난 이유·시각).
+키에는 실제로 보내는 것을 모두 넣는다: 생성 설정, 접두어를 붙인
+최종 글, 임베딩 차원. 하나라도 바뀌면 새 요청이다.
+"""
+
+import hashlib
+import json
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+from ragkit.cost import CostLog
+from ragkit.llm import LLM, Embeddings, EmbedTask, Generation, Usage
+
+PREVIEW_CHARS = 60  # 입력 요약 길이
+
+
+def request_key(request: dict) -> str:
+    """요청 내용이 같으면 같은 해시가 나온다."""
+    text = json.dumps(request, ensure_ascii=False, sort_keys=True)
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+class CachedLLM:
+    """LLM을 감싸 캐시와 비용 로그를 붙인다. 쓰는 법은 LLM과 같다."""
+
+    def __init__(self, llm: LLM, path: Path, costs: CostLog | None = None):
+        self.llm = llm
+        self.model = llm.model
+        self.embed_model = llm.embed_model
+        self.gen_config = llm.gen_config
+        self.embed_dim = llm.embed_dim
+        self.path = path
+        self.costs = costs or CostLog()
+        self.records = self._load()
+
+    def generate(
+        self, prompt: str, *, system: str | None = None, attempt: int = 0
+    ) -> Generation:
+        # attempt: 같은 질문을 여러 번 받아 볼 때 몇 번째인지(키에만 쓰임)
+        request = {
+            "kind": "generate", "model": self.model,
+            "config": self.llm.gen_config,
+            "system": system, "prompt": prompt, "attempt": attempt,
+        }
+
+        def call():
+            result = self.llm.generate(prompt, system=system)
+            extra = {
+                "finish_reason": result.finish_reason,
+                "model_version": result.model_version,
+            }
+            return result.text, result.usage, extra
+
+        record = self._get_or_call(request, prompt, call)
+        return Generation(
+            record["output"], self.model, Usage(**record["usage"]),
+            record["finish_reason"], record["model_version"],
+        )
+
+    def embed(
+        self, texts: list[str], *, task: EmbedTask = "document"
+    ) -> Embeddings:
+        request = {
+            "kind": "embed", "model": self.embed_model,
+            "dim": self.llm.embed_dim,
+            "texts": [self.llm.embed_text(t, task) for t in texts],
+        }
+
+        def call():
+            result = self.llm.embed(texts, task=task)
+            return result.vectors, result.usage, {}
+
+        record = self._get_or_call(request, " / ".join(texts), call)
+        usage = Usage(**record["usage"])
+        return Embeddings(record["output"], self.embed_model, usage)
+
+    def embed_text(self, text: str, task: EmbedTask) -> str:
+        return self.llm.embed_text(text, task)
+
+    def _get_or_call(self, request: dict, preview: str, call) -> dict:
+        """캐시에 있으면 꺼내고, 없으면 call()로 API를 불러 저장한다."""
+        key = request_key(request)
+        start = time.perf_counter()
+        record = self.records.get(key)
+        cached = record is not None
+        if not cached:
+            output, usage, extra = call()
+            record = _make_record(key, request, preview, output, usage)
+            record |= extra
+            if _is_complete(record):  # 빈 답·잘린 답은 저장하지 않음
+                self._save(record)
+        usage = Usage(**record["usage"])
+        self.costs.add(
+            request["kind"], request["model"], usage,
+            cached=cached, seconds=time.perf_counter() - start,
+        )
+        return record
+
+    def _save(self, record: dict) -> None:
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        with self.path.open("a", encoding="utf-8") as f:
+            f.write(json.dumps(record, ensure_ascii=False) + "\n")
+        self.records[record["key"]] = record
+
+    def _load(self) -> dict[str, dict]:
+        if not self.path.exists():
+            return {}
+        records = {}
+        with self.path.open(encoding="utf-8") as f:
+            for line in f:
+                if line.strip():
+                    record = json.loads(line)
+                    records[record["key"]] = record
+        return records
+
+
+def _make_record(key, request, preview, output, usage: Usage) -> dict:
+    return {
+        "key": key,
+        "kind": request["kind"],
+        "model": request["model"],
+        "input": preview[:PREVIEW_CHARS],
+        "output": output,
+        "usage": {
+            "input_tokens": usage.input_tokens,
+            "output_tokens": usage.output_tokens,
+        },
+        "created_at": _now(),
+    }
+
+
+def _is_complete(record: dict) -> bool:
+    """생성은 글이 있고 STOP으로 끝났을 때만 캐시할 만하다."""
+    if record["kind"] != "generate":
+        return True
+    return bool(record["output"].strip()) and (
+        record["finish_reason"] == "STOP"
+    )
+
+
+def _now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")

@@ -1,0 +1,137 @@
+{
+ "items": {
+  "c024": {
+   "faithfulness": 1.0,
+   "factual_correctness": 0.0
+  },
+  "c063": {
+   "faithfulness": 1.0,
+   "factual_correctness": 0.8
+  },
+  "q04": {
+   "faithfulness": 1.0,
+   "factual_correctness": 0.0
+  },
+  "c103": {
+   "faithfulness": 0.0,
+   "factual_correctness": 0.67
+  },
+  "c062": {
+   "faithfulness": 1.0,
+   "factual_correctness": 0.67
+  },
+  "c027": {
+   "faithfulness": 1.0,
+   "factual_correctness": 1.0
+  },
+  "q07": {
+   "faithfulness": 1.0,
+   "factual_correctness": 0.0
+  },
+  "c086": {
+   "faithfulness": 1.0,
+   "factual_correctness": 0.0
+  },
+  "c109": {
+   "faithfulness": 0.0,
+   "factual_correctness": 0.67
+  },
+  "c041": {
+   "faithfulness": 1.0,
+   "factual_correctness": 0.67
+  },
+  "c089": {
+   "faithfulness": 1.0,
+   "factual_correctness": 0.67
+  },
+  "q02": {
+   "faithfulness": 1.0,
+   "factual_correctness": 0.0
+  },
+  "c025": {
+   "faithfulness": 1.0,
+   "factual_correctness": 1.0
+  },
+  "q10": {
+   "faithfulness": 1.0,
+   "factual_correctness": 0.67
+  },
+  "c059": {
+   "faithfulness": 1.0,
+   "factual_correctness": 1.0
+  },
+  "c006": {
+   "faithfulness": 1.0,
+   "factual_correctness": 1.0
+  },
+  "c091": {
+   "faithfulness": 1.0,
+   "factual_correctness": 0.0
+  },
+  "c065": {
+   "faithfulness": 1.0,
+   "factual_correctness": 0.5
+  },
+  "c099": {
+   "faithfulness": 1.0,
+   "factual_correctness": 0.67
+  },
+  "c066": {
+   "faithfulness": 1.0,
+   "factual_correctness": 0.8
+  },
+  "c046": {
+   "faithfulness": 1.0,
+   "factual_correctness": 0.67
+  },
+  "c040": {
+   "faithfulness": 1.0,
+   "factual_correctness": 1.0
+  },
+  "c087": {
+   "faithfulness": 1.0,
+   "factual_correctness": 0.0
+  },
+  "c068": {
+   "faithfulness": 1.0,
+   "factual_correctness": 0.5
+  },
+  "c106": {
+   "faithfulness": 1.0,
+   "factual_correctness": 0.67
+  },
+  "c060": {
+   "faithfulness": 1.0,
+   "factual_correctness": 0.5
+  },
+  "q06": {
+   "faithfulness": 0.5,
+   "factual_correctness": 0.67
+  },
+  "q01": {
+   "faithfulness": 1.0,
+   "factual_correctness": 0.0
+  },
+  "c022": {
+   "faithfulness": 1.0,
+   "factual_correctness": 0.0
+  },
+  "c084": {
+   "faithfulness": 1.0,
+   "factual_correctness": 0.0
+  }
+ },
+ "ragas": "0.4.4",
+ "model": "gemini-3.8-flash",
+ "contexts": "검색 상위 5개",
+ "created_at": "2026-12-10T08:45:07+00:00",
+ "usage": [
+  {
+   "items": 30,
+   "calls": 180,
+   "input_tokens": 162304,
+   "output_tokens": 96007,
+   "usd": 0.481754
+  }
+ ]
+}

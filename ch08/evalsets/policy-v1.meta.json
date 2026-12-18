@@ -1,0 +1,37 @@
+{
+  "name": "policy-v1",
+  "status": "frozen",
+  "created": "2026-12-10",
+  "synth_model": "gemini-3.8-flash",
+  "prompt_hash": "e073217833d2d93e6a9573f3a0216e37ca37806f177b92792f7eefbd1a266384",
+  "docs_hash": "e1d9d3ef49fbd880448eb4d52e441c0a9682d278b7f9f8a9982d2b584e026b0d",
+  "seed": 0,
+  "candidates": 120,
+  "passed": 100,
+  "filters": {
+    "easy_overlap": 0.6,
+    "duplicate_cos": 0.92
+  },
+  "reviewer": "작가",
+  "counts": {
+    "items": 60,
+    "answerable": 50,
+    "unanswerable": 10,
+    "real_style": 41,
+    "by_type": {
+      "사실": 18,
+      "절차": 12,
+      "개정 충돌": 10,
+      "답 없음": 10,
+      "비교": 10
+    }
+  },
+  "file_hash": "ed6bb48d24de603b327cf25aae7bc7869798eb6f02befd04306ec0044bd58c7e",
+  "reviewed": "2026-12-10",
+  "review": {
+    "본 고침": 1,
+    "본 유지": 59,
+    "예비 안 씀": 15
+  },
+  "from": "policy-v1-draft"
+}

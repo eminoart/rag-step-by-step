@@ -1,0 +1,37 @@
+# 3장. 임베딩과 유사도를 직접: 코사인·정규화·NumPy 전수 검색
+
+실습 장소: 내 PC(uv·VS Code)
+
+책을 따라 하다 막히면 이 폴더의 정답 파일과 내 코드를 비교해 보세요.
+
+## 이 폴더
+
+- `_steps/` — 본문 단계마다의 중간 상태(본문이 이 파일을 가리킬 때 씀)
+- `cache/` — 응답 캐시(API 키 없이 같은 결과를 재생할 때 읽음)
+- `data/` — 실습 데이터(가상 회사 문서·공개 데이터 사본과 출처)
+- `notebooks/` — 구글 코랩 노트북
+- `runs/` — 실행 기록(점수표를 다시 볼 때 읽음)
+- `scripts/` — 데이터를 받거나 만드는 스크립트
+- `src/` — ragkit 패키지(이 장까지 만든 코드)
+- `tests/` — 테스트(`uv run pytest`)
+- `check.sh` — 이 장 명령을 차례로 돌려 확인하는 스크립트(macOS·리눅스, `bash check.sh`)
+- `pyproject.toml` — 프로젝트 설정과 의존성
+- `uv.lock` — 고정한 패키지 버전(`uv sync --locked`가 읽음)
+
+## 쓰는 법
+
+1. 앞 장까지 따라 한 프로젝트 폴더에 이 폴더를 **숨김 파일(`.gitignore`·`.env.example`·`.python-version`)까지** 덮어씁니다. 0장은 `uv init`으로 만든 `ragkit-book/` 폴더에 덮어씁니다. 받은 폴더에서 바로 실습해도 됩니다.
+   - macOS·리눅스: `cp -r ch03/. 내-프로젝트/`
+   - Windows(PowerShell): `Copy-Item ch03\* 내-프로젝트\ -Recurse -Force`
+2. 프로젝트 폴더에서 `uv sync --locked`로 설치합니다.
+3. 본문의 `uv run …` 명령을 차례로 실행합니다. API 키가 없어도 `cache/`의 응답 캐시로 책과 같은 결과를 재생합니다(0원).
+
+키를 쓸 때는 `.env.example`을 `.env`로 복사하고 `=` 뒤에 키를 넣습니다. `.env`는 커밋하지 않습니다.
+
+## 자주 막히는 곳
+
+오류는 맨 아래 줄부터 읽습니다. 여기에 없으면 책 본문 그 장 끝의 '자주 막히는 곳'도 함께 보세요.
+
+1. **`sentence-transformers가 설치되어 있지 않습니다.`**: `uv sync --group open` 없이 `labs.bge_m3`를 실행했습니다. 해결: 안내대로 `uv sync --locked --group open`.
+2. **설치했는데 다시 같은 오류**: `--group open`으로 설치한 뒤 `uv sync --locked`를 그룹 없이 다시 돌리면 uv가 lock에 맞춰 open 그룹(torch 등)을 지웁니다(`- torch==2.15.0+cpu`). 해결: 이 장에서는 `uv sync --locked --group open`으로만 동기화하거나 다시 설치.
+3. **`모델을 불러오지 못했습니다: We couldn't connect to 'https://huggingface.co' …`**: 모델을 아직 받지 않은 상태에서 Hugging Face 접속이 막혔습니다(회사망 등). 해결: 접속되는 곳에서 한 번 받아 두거나 코랩, 아니면 이 선택 절을 건너뜀.

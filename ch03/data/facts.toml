@@ -1,0 +1,1239 @@
+# 1부 사실표: 사람이 손으로 쓴다. 숫자·날짜·조항은 여기가 기준이다.
+# 가상의 회사 윤슬웍스(책 예제용, 직원 약 300명 B2B SaaS).
+#
+# 문서 초안: scripts/make_policy_docs.py(gemini-3.8-flash)가 이 표로 만든다.
+# 대조:     uv run python -m ragkit.labs.check_docs
+#
+# [[doc]]       문서 하나. file은 data/ 기준 경로.
+# [[doc.fact]]  그 문서에 꼭 들어갈 사실. value는 text 안의 표현이며
+#               문서에 글자 그대로 있어야 한다. also는 답을 판정할 때
+#               같은 뜻으로 받아 주는 다른 표현.
+# 개정 공지(ntc-)가 바꾼 옛 값은 옛 규정·옛 FAQ에 그대로 둔다.
+
+[[no_answer]]
+topic = "스톡옵션"
+words = ["스톡옵션", "주식매수"]
+
+[[no_answer]]
+topic = "주차 지원"
+words = ["주차"]
+
+[[no_answer]]
+topic = "사내 동호회 지원금"
+words = ["동호회"]
+
+# ---------------------------------------------------------------- 규정 18
+
+[[doc]]
+id = "reg-01"
+kind = "규정"
+title = "연차휴가 규정"
+file = "policy/leave.md"
+number = "HR-03"
+effective = "2026-03-01"
+owner = "피플팀"
+draft = "hand"  # 1장 샘플을 그대로 쓴다(생성하지 않음)
+
+[[doc.fact]]
+key = "leave.monthly"
+article = "제2조 1항"
+text = "입사 1년 미만 직원은 한 달 개근할 때마다 연차 1일이 생긴다."
+value = "연차 1일"
+
+[[doc.fact]]
+key = "leave.annual"
+article = "제2조 2항"
+text = "입사 1년이 지나면 매년 1월 1일에 연차 15일이 생긴다."
+value = "연차 15일"
+
+[[doc.fact]]
+key = "leave.max"
+article = "제2조 3항"
+text = "근속 3년부터 2년마다 1일을 더하며 한 해 최대 25일이다."
+value = "최대 25일"
+
+[[doc.fact]]
+key = "leave.half_day"
+article = "제3조 1항"
+text = "연차는 하루, 반차(4시간), 반반차(2시간) 단위로 쓸 수 있다."
+value = "반차(4시간)"
+also = ["4시간"]
+
+[[doc.fact]]
+key = "leave.quarter_day"
+article = "제3조 1항"
+text = "반반차(2시간) 단위로도 쓸 수 있다."
+value = "반반차(2시간)"
+also = ["2시간"]
+
+[[doc.fact]]
+key = "leave.apply_deadline"
+article = "제4조 1항"
+text = "연차는 쓰려는 날의 3영업일 전까지 윤슬피플에서 신청한다."
+value = "3영업일 전"
+also = ["3영업일"]  # "3일 전"은 다르다(영업일 아님)
+
+[[doc.fact]]
+key = "leave.urgent"
+article = "제4조 2항"
+text = "급한 사유로 당일에 쓰면 팀장에게 먼저 알리고 2영업일 안에 입력한다."
+value = "2영업일 안에"
+also = ["2영업일"]
+
+[[doc.fact]]
+key = "leave.long"
+article = "제4조 3항"
+text = "5일 이상 이어서 쓰려면 2주 전까지 신청한다."
+value = "2주 전까지"
+
+[[doc.fact]]
+key = "leave.carryover_old"
+article = "제5조 1항"
+text = "쓰지 못한 연차는 최대 5일까지 다음 해 3월 31일까지 이월한다."
+value = "최대 5일까지"
+also = ["5일까지", "최대 5일"]
+
+[[doc.fact]]
+key = "leave.carryover_until"
+article = "제5조 1항"
+text = "이월한 연차는 다음 해 3월 31일까지 쓴다."
+value = "3월 31일"
+
+[[doc.fact]]
+key = "leave.refresh"
+article = "제6조"
+text = "근속 5년마다 유급 리프레시 휴가 10일을 준다."
+value = "리프레시 휴가 10일"
+
+[[doc]]
+id = "reg-02"
+kind = "규정"
+title = "근무시간·유연근무 규정"
+file = "policy/work-hours.md"
+number = "HR-04"
+effective = "2026-01-01"
+owner = "피플팀"
+outline = "목적, 기본 근무시간, 출근 시간 선택(유연근무), 코어타임, 연장근무, 휴게시간"
+
+[[doc.fact]]
+key = "hours.daily"
+article = "제2조"
+text = "기본 근무시간은 하루 8시간, 주 40시간이다."
+value = "주 40시간"
+
+[[doc.fact]]
+key = "hours.flex_start"
+article = "제3조"
+text = "출근 시각은 오전 8시부터 오전 10시 사이에서 직원이 고른다."
+value = "오전 8시부터 오전 10시 사이"
+
+[[doc.fact]]
+key = "hours.core"
+article = "제4조"
+text = "코어타임은 오전 11시부터 오후 4시까지이며 이 시간에는 자리를 비우지 않는다."
+value = "오전 11시부터 오후 4시까지"
+
+[[doc.fact]]
+key = "hours.overtime"
+article = "제5조"
+text = "연장근무는 팀장의 사전 승인을 받아야 하며 주 12시간을 넘을 수 없다."
+value = "주 12시간"
+
+[[doc.fact]]
+key = "hours.lunch"
+article = "제6조"
+text = "점심 휴게시간은 1시간이다."
+value = "1시간"
+
+[[doc]]
+id = "reg-03"
+kind = "규정"
+title = "재택근무 규정"
+file = "policy/remote-work.md"
+number = "HR-07"
+effective = "2026-03-01"
+owner = "피플팀"
+outline = "목적, 재택 가능 일수, 신청 방법, 재택 중 근무 수칙, 재택이 안 되는 경우, 재택 지원금"
+
+[[doc.fact]]
+key = "remote.days_old"
+article = "제2조"
+text = "재택근무는 주 2일까지 할 수 있다."
+value = "주 2일"
+also = ["2일까지", "이틀"]
+
+[[doc.fact]]
+key = "remote.apply"
+article = "제3조"
+text = "재택근무는 전날 오후 6시까지 윤슬피플에 등록한다."
+value = "전날 오후 6시까지"
+
+[[doc.fact]]
+key = "remote.reply"
+article = "제4조"
+text = "코어타임에는 메신저에 30분 안에 응답한다."
+value = "30분 안에"
+
+[[doc.fact]]
+key = "remote.newcomer"
+article = "제5조"
+text = "입사 후 첫 1개월은 재택근무를 할 수 없다."
+value = "첫 1개월"
+
+[[doc.fact]]
+key = "remote.allowance"
+article = "제6조"
+text = "재택근무 지원금으로 월 3만 원을 급여와 함께 준다."
+value = "월 3만 원"
+
+[[doc]]
+id = "reg-04"
+kind = "규정"
+title = "출장 및 출장비 규정"
+file = "policy/business-trip.md"
+number = "FIN-02"
+effective = "2026-01-01"
+owner = "재무팀"
+outline = "목적, 출장 신청, 교통수단, 국내 출장 일비·숙박비, 해외 출장 일비, 정산"
+
+[[doc.fact]]
+key = "trip.apply"
+article = "제2조"
+text = "출장은 출발 5영업일 전까지 윤슬피플에서 신청하고 팀장 승인을 받는다."
+value = "5영업일 전까지"
+
+[[doc.fact]]
+key = "trip.per_diem_old"
+article = "제4조 1항"
+text = "국내 출장 일비는 하루 3만 원이다."
+value = "하루 3만 원"
+also = ["3만 원", "3만원", "30,000원"]
+
+[[doc.fact]]
+key = "trip.hotel"
+article = "제4조 2항"
+text = "국내 출장 숙박비는 1박 10만 원까지 실비로 준다."
+value = "1박 10만 원"
+
+[[doc.fact]]
+key = "trip.abroad"
+article = "제5조"
+text = "해외 출장 일비는 하루 60달러다."
+value = "하루 60달러"
+
+[[doc.fact]]
+key = "trip.settle"
+article = "제6조"
+text = "출장비는 복귀 후 7일 안에 영수증을 첨부해 정산한다."
+value = "복귀 후 7일 안에"
+
+[[doc]]
+id = "reg-05"
+kind = "규정"
+title = "경비 처리·법인카드 규정"
+file = "policy/expenses.md"
+number = "FIN-01"
+effective = "2026-02-01"
+owner = "재무팀"
+outline = "목적, 법인카드 사용 범위, 팀 식사, 영수증 제출, 주말·심야 사용, 개인 카드 결제 환급"
+
+[[doc.fact]]
+key = "exp.business_only"
+article = "제2조"
+text = "법인카드는 업무 목적으로만 쓰며 개인 용도로 쓰지 않는다."
+value = "업무 목적으로만"
+
+[[doc.fact]]
+key = "exp.team_meal"
+article = "제3조"
+text = "업무 회의를 겸한 팀 식사는 팀장의 사전 승인을 받아 1인당 2만 원까지 법인카드로 결제한다."
+value = "1인당 2만 원"
+also = ["2만 원", "2만원", "20,000원"]
+
+[[doc.fact]]
+key = "exp.receipt"
+article = "제4조"
+text = "영수증은 사용한 날부터 5영업일 안에 윤슬피플 경비 메뉴에 올린다."
+value = "5영업일 안에"
+
+[[doc.fact]]
+key = "exp.late_night"
+article = "제5조"
+text = "주말이나 오후 10시 이후에 쓰면 사용 사유를 적는다."
+value = "오후 10시 이후"
+
+[[doc.fact]]
+key = "exp.refund"
+article = "제6조"
+text = "부득이하게 개인 카드로 결제한 업무 경비는 다음 달 10일 급여와 함께 돌려준다."
+value = "다음 달 10일"
+
+[[doc]]
+id = "reg-06"
+kind = "규정"
+title = "복리후생 규정"
+file = "policy/welfare.md"
+number = "HR-10"
+effective = "2026-01-01"
+owner = "피플팀"
+outline = "목적, 복지 포인트 금액, 지급 시기, 사용처, 사용 기한, 건강검진"
+
+[[doc.fact]]
+key = "welfare.points"
+article = "제2조"
+text = "복지 포인트는 직원 한 명에게 연 120만 원을 준다."
+value = "연 120만 원"
+
+[[doc.fact]]
+key = "welfare.timing_old"
+article = "제3조"
+text = "복지 포인트는 매년 1월에 한꺼번에 지급한다."
+value = "매년 1월에 한꺼번에"
+also = ["매년 1월", "1월에 한꺼번에", "1월에 일괄"]
+
+[[doc.fact]]
+key = "welfare.use"
+article = "제4조"
+text = "복지 포인트는 지정 복지몰에서 쓰거나 개인 카드 결제분을 환급받는 데 쓴다."
+value = "지정 복지몰"
+
+[[doc.fact]]
+key = "welfare.expire"
+article = "제5조"
+text = "그해 포인트는 12월 31일까지 쓰며 남은 포인트는 다음 해로 넘어가지 않는다."
+value = "12월 31일"
+
+[[doc.fact]]
+key = "welfare.checkup"
+article = "제6조"
+text = "건강검진 비용은 연 1회 최대 40만 원까지 지원한다."
+value = "최대 40만 원"
+
+[[doc]]
+id = "reg-07"
+kind = "규정"
+title = "교육·도서 지원 규정"
+file = "policy/learning.md"
+number = "HR-12"
+effective = "2026-01-01"
+owner = "피플팀"
+outline = "목적, 교육비 지원 한도, 신청과 승인, 도서 구입 지원, 수료 후 공유"
+
+[[doc.fact]]
+key = "learn.budget"
+article = "제2조"
+text = "교육비는 직원 한 명당 연 100만 원까지 지원한다."
+value = "연 100만 원"
+
+[[doc.fact]]
+key = "learn.apply"
+article = "제3조"
+text = "교육은 시작 2주 전까지 신청하고 팀장 승인을 받는다."
+value = "시작 2주 전까지"
+
+[[doc.fact]]
+key = "learn.books"
+article = "제4조"
+text = "업무 관련 도서는 월 5만 원까지 사 준다."
+value = "월 5만 원"
+
+[[doc.fact]]
+key = "learn.share"
+article = "제5조"
+text = "교육을 마치면 1개월 안에 팀에 배운 내용을 공유한다."
+value = "1개월 안에"
+
+[[doc]]
+id = "reg-08"
+kind = "규정"
+title = "업무 장비 지급·반납 규정"
+file = "policy/equipment.md"
+number = "IT-02"
+effective = "2026-01-01"
+owner = "IT운영팀"
+outline = "목적, 노트북 지급 기준, 모니터, 교체 주기, 고장 수리, 분실, 반납"
+
+[[doc.fact]]
+key = "equip.laptop"
+article = "제2조"
+text = "개발 직군은 맥북 프로, 그 밖의 직군은 맥북 에어를 받는다."
+value = "맥북 프로"
+
+[[doc.fact]]
+key = "equip.monitor"
+article = "제3조"
+text = "모니터는 1대를 기본으로 주고 1대를 더 신청할 수 있다."
+value = "1대를 더"
+
+[[doc.fact]]
+key = "equip.replace"
+article = "제4조"
+text = "노트북 교체 주기는 4년이다."
+value = "4년"
+also = ["4년마다", "사 년"]
+
+[[doc.fact]]
+key = "equip.it_help"
+article = "제5조"
+text = "장비가 고장 나면 사내 메신저 #it-help 채널에 접수한다."
+value = "#it-help"
+also = ["it-help", "it help", "IT 헬프", "IT헬프"]
+
+[[doc.fact]]
+key = "equip.spare"
+article = "제5조"
+text = "수리하는 동안 1영업일 안에 대체 장비를 준다."
+value = "1영업일 안에"
+
+[[doc.fact]]
+key = "equip.lost"
+article = "제6조"
+text = "장비를 잃어버리면 즉시 보안팀에 알린다."
+value = "즉시 보안팀"
+
+[[doc.fact]]
+key = "equip.return"
+article = "제7조"
+text = "퇴사할 때는 마지막 근무일까지 장비를 반납한다."
+value = "마지막 근무일까지"
+
+[[doc]]
+id = "reg-09"
+kind = "규정"
+title = "정보보안 규정"
+file = "policy/security.md"
+number = "SEC-01"
+effective = "2026-01-01"
+owner = "보안팀"
+outline = "목적, 화면 잠금, 외부 네트워크와 VPN, 이동식 저장장치, 보안 교육, 사고 신고"
+
+[[doc.fact]]
+key = "sec.lock"
+article = "제2조"
+text = "자리를 비울 때는 화면을 잠그고, 5분 동안 쓰지 않으면 자동으로 잠기게 둔다."
+value = "5분"
+
+[[doc.fact]]
+key = "sec.vpn"
+article = "제3조"
+text = "회사 밖 네트워크에서 사내 시스템에 접속할 때는 VPN을 켠다."
+value = "VPN"
+
+[[doc.fact]]
+key = "sec.usb"
+article = "제4조"
+text = "USB 같은 이동식 저장장치는 쓰지 않는다."
+value = "이동식 저장장치"
+
+[[doc.fact]]
+key = "sec.training"
+article = "제5조"
+text = "모든 직원은 보안 교육을 연 1회 이수한다."
+value = "연 1회"
+
+[[doc.fact]]
+key = "sec.incident"
+article = "제6조"
+text = "보안 사고나 의심 메일은 #security 채널로 바로 신고한다."
+value = "#security"
+
+[[doc]]
+id = "reg-10"
+kind = "규정"
+title = "개인정보 처리 지침"
+file = "policy/privacy.md"
+number = "SEC-03"
+effective = "2026-04-01"
+owner = "보안팀"
+outline = "목적, 고객 개인정보 열람 권한, 내려받기 금지, 열람 기록, 유출 의심 보고"
+
+[[doc.fact]]
+key = "privacy.access"
+article = "제2조"
+text = "고객 개인정보는 보안팀이 권한을 승인한 직원만 열람한다."
+value = "권한을 승인한"
+
+[[doc.fact]]
+key = "privacy.download"
+article = "제3조"
+text = "고객 개인정보를 개인 PC로 내려받지 않는다."
+value = "내려받지 않는다"
+
+[[doc.fact]]
+key = "privacy.log"
+article = "제4조"
+text = "열람 기록은 1년 동안 보관한다."
+value = "1년 동안"
+
+[[doc.fact]]
+key = "privacy.report"
+article = "제5조"
+text = "유출이 의심되면 1시간 안에 보안팀에 보고한다."
+value = "1시간 안에"
+
+[[doc]]
+id = "reg-11"
+kind = "규정"
+title = "계정·비밀번호 관리 지침"
+file = "policy/accounts.md"
+number = "IT-03"
+effective = "2026-01-01"
+owner = "IT운영팀"
+outline = "목적, 비밀번호 규칙, 변경 주기, 2단계 인증, 계정 잠금과 해제"
+
+[[doc.fact]]
+key = "acct.length"
+article = "제2조"
+text = "비밀번호는 12자 이상으로 만든다."
+value = "12자 이상"
+
+[[doc.fact]]
+key = "acct.rotate"
+article = "제3조"
+text = "비밀번호는 90일마다 바꾼다."
+value = "90일마다"
+
+[[doc.fact]]
+key = "acct.mfa"
+article = "제4조"
+text = "모든 업무 계정에 2단계 인증을 켠다."
+value = "2단계 인증"
+
+[[doc.fact]]
+key = "acct.lockout"
+article = "제5조"
+text = "비밀번호를 5회 틀리면 계정이 잠기고, #it-help 채널에서 해제를 요청한다."
+value = "5회"
+
+[[doc]]
+id = "reg-12"
+kind = "규정"
+title = "외부 AI 도구 사용 지침"
+file = "policy/ai-tools.md"
+number = "SEC-05"
+effective = "2026-06-01"
+owner = "보안팀"
+outline = "목적, 쓸 수 있는 도구(승인 목록), 넣으면 안 되는 정보, 새 도구 신청, 결과물 책임"
+
+[[doc.fact]]
+key = "ai.approved"
+article = "제2조"
+text = "보안팀 승인 목록에 있는 AI 도구만 업무에 쓴다."
+value = "승인 목록"
+
+[[doc.fact]]
+key = "ai.forbidden"
+article = "제3조"
+text = "고객 정보와 소스 코드는 외부 AI 도구에 넣지 않는다."
+value = "고객 정보와 소스 코드"
+
+[[doc.fact]]
+key = "ai.review"
+article = "제4조"
+text = "새 도구는 보안팀에 신청하며 검토에 10영업일이 걸린다."
+value = "10영업일"
+
+[[doc.fact]]
+key = "ai.owner"
+article = "제5조"
+text = "AI가 만든 결과물의 검토 책임은 그것을 쓴 직원에게 있다."
+value = "검토 책임"
+
+[[doc]]
+id = "reg-13"
+kind = "규정"
+title = "채용 추천 보상 규정"
+file = "policy/referral.md"
+number = "HR-15"
+effective = "2026-01-01"
+owner = "피플팀"
+outline = "목적, 추천 방법, 보상 금액, 지급 시기, 보상 제외 대상"
+
+[[doc.fact]]
+key = "ref.amount"
+article = "제3조"
+text = "추천한 사람이 입사하면 보상금 100만 원을 준다. 개발 직군은 200만 원이다."
+value = "200만 원"
+
+[[doc.fact]]
+key = "ref.timing"
+article = "제4조"
+text = "보상금은 추천받은 사람이 입사 3개월 수습을 마친 다음 달에 준다."
+value = "입사 3개월"
+
+[[doc.fact]]
+key = "ref.exclude"
+article = "제5조"
+text = "채용 담당 팀장과 피플팀 직원이 추천하면 보상하지 않는다."
+value = "보상하지 않는다"
+
+[[doc]]
+id = "reg-14"
+kind = "규정"
+title = "경조사 지원 규정"
+file = "policy/family-events.md"
+number = "HR-11"
+effective = "2026-01-01"
+owner = "피플팀"
+outline = "목적, 경조 휴가 일수, 경조금, 신청 기한과 증빙"
+
+[[doc.fact]]
+key = "family.wedding_leave"
+article = "제2조"
+text = "본인 결혼 시 경조 휴가 5일을 준다."
+value = "경조 휴가 5일"
+also = ["5일"]
+
+[[doc.fact]]
+key = "family.wedding_gift"
+article = "제3조"
+text = "본인 결혼 시 경조금 50만 원을 준다."
+value = "50만 원"
+
+[[doc.fact]]
+key = "family.parent"
+article = "제2조"
+text = "부모상에는 경조 휴가 5일과 조위금 100만 원을 준다."
+value = "조위금 100만 원"
+
+[[doc.fact]]
+key = "family.paternity"
+article = "제2조"
+text = "배우자가 출산하면 휴가 20일을 준다."
+value = "휴가 20일"
+
+[[doc.fact]]
+key = "family.deadline"
+article = "제4조"
+text = "경조사가 생긴 날부터 30일 안에 증빙을 내고 신청한다."
+value = "30일 안에"
+
+[[doc]]
+id = "reg-15"
+kind = "규정"
+title = "휴직 규정"
+file = "policy/leave-of-absence.md"
+number = "HR-08"
+effective = "2026-01-01"
+owner = "피플팀"
+outline = "목적, 육아휴직, 질병휴직, 신청 기한, 복직"
+
+[[doc.fact]]
+key = "loa.parental"
+article = "제2조"
+text = "육아휴직은 자녀 한 명당 최대 1년 6개월까지 쓸 수 있다."
+value = "최대 1년 6개월"
+
+[[doc.fact]]
+key = "loa.sick"
+article = "제3조"
+text = "질병휴직은 최대 6개월까지 쓸 수 있다."
+value = "최대 6개월"
+
+[[doc.fact]]
+key = "loa.apply"
+article = "제4조"
+text = "휴직은 시작 30일 전까지 신청한다."
+value = "30일 전까지"
+
+[[doc.fact]]
+key = "loa.return"
+article = "제5조"
+text = "복직하려면 복직일 2주 전까지 알린다."
+value = "복직일 2주 전까지"
+
+[[doc]]
+id = "reg-16"
+kind = "규정"
+title = "평가·보상 규정"
+file = "policy/performance.md"
+number = "HR-13"
+effective = "2026-01-01"
+owner = "피플팀"
+outline = "목적, 평가 주기, 연봉 조정, 성과급, 이의 신청"
+
+[[doc.fact]]
+key = "perf.cycle"
+article = "제2조"
+text = "성과 평가는 6월과 12월, 연 2회 한다."
+value = "연 2회"
+
+[[doc.fact]]
+key = "perf.raise"
+article = "제3조"
+text = "연봉 조정은 매년 3월 1일에 적용한다."
+value = "3월 1일"
+
+[[doc.fact]]
+key = "perf.bonus"
+article = "제4조"
+text = "성과급은 매년 2월 급여와 함께 준다."
+value = "2월 급여"
+
+[[doc.fact]]
+key = "perf.appeal"
+article = "제5조"
+text = "평가 결과에 이의가 있으면 통보받은 날부터 7일 안에 신청한다."
+value = "7일 안에"
+
+[[doc]]
+id = "reg-17"
+kind = "규정"
+title = "사내 행사·회식 운영 지침"
+file = "policy/team-events.md"
+number = "HR-16"
+effective = "2026-01-01"
+owner = "피플팀"
+outline = "목적, 팀 회식비, 회식 시간, 참석 원칙, 전사 행사"
+
+[[doc.fact]]
+key = "event.dinner"
+article = "제2조"
+text = "팀 회식비는 분기마다 1인당 5만 원까지 지원한다."
+value = "1인당 5만 원"
+
+[[doc.fact]]
+key = "event.end"
+article = "제3조"
+text = "회식은 오후 10시 전에 끝낸다."
+value = "오후 10시 전에"
+
+[[doc.fact]]
+key = "event.optional"
+article = "제4조"
+text = "회식 참석은 강요하지 않으며 2차 비용은 회사가 지원하지 않는다."
+value = "강요하지 않"
+
+[[doc.fact]]
+key = "event.workshop"
+article = "제5조"
+text = "전사 워크숍은 상반기와 하반기에 한 번씩 연다."
+value = "상반기와 하반기"
+
+[[doc]]
+id = "reg-18"
+kind = "규정"
+title = "퇴사 절차 규정"
+file = "policy/offboarding.md"
+number = "HR-18"
+effective = "2026-01-01"
+owner = "피플팀"
+outline = "목적, 퇴사 통보, 인수인계, 장비 반납과 계정 회수, 퇴직금과 남은 연차 정산"
+
+[[doc.fact]]
+key = "off.notice"
+article = "제2조"
+text = "퇴사하려면 퇴사 예정일 30일 전까지 팀장과 피플팀에 알린다."
+value = "30일 전까지"
+
+[[doc.fact]]
+key = "off.account"
+article = "제4조"
+text = "업무 계정은 마지막 근무일 오후 6시에 회수한다."
+value = "오후 6시"
+
+[[doc.fact]]
+key = "off.pay"
+article = "제5조"
+text = "퇴직금은 퇴사 후 14일 안에 지급한다."
+value = "14일 안에"
+
+[[doc.fact]]
+key = "off.leave_pay"
+article = "제5조"
+text = "남은 연차는 마지막 급여와 함께 정산한다."
+value = "마지막 급여"
+
+# -------------------------------------------------------------- 온보딩 8
+
+[[doc]]
+id = "onb-01"
+kind = "온보딩"
+title = "입사 첫 주 체크리스트"
+file = "policy/first-week.html"
+updated = "2026-08-20"
+owner = "피플팀"
+outline = "첫날 할 일, 첫 주 안에 끝낼 일, 버디 소개, 궁금할 때 묻는 곳"
+
+[[doc.fact]]
+key = "onb.first_day"
+text = "첫날 오전 10시에 피플팀 안내 세션에 참석한다."
+value = "오전 10시"
+
+[[doc.fact]]
+key = "onb.contract"
+text = "첫날 윤슬피플에서 근로계약서에 전자 서명한다."
+value = "근로계약서"
+
+[[doc.fact]]
+key = "onb.security_course"
+text = "보안 교육은 첫 주 안에 이수한다."
+value = "첫 주 안에"
+
+[[doc.fact]]
+key = "onb.buddy"
+text = "입사자마다 같은 팀 동료 한 명이 버디로 붙는다."
+value = "버디"
+
+[[doc]]
+id = "onb-02"
+kind = "온보딩"
+title = "계정·업무 도구 신청 안내"
+file = "policy/tool-accounts.md"
+updated = "2026-07-01"
+owner = "IT운영팀"
+outline = "기본으로 받는 계정, 받는 시점, 추가 도구 신청, 처리 기간"
+
+[[doc.fact]]
+key = "tools.basic"
+text = "메일, 메신저, 사내 위키, 윤슬피플 계정은 기본으로 만든다."
+value = "사내 위키"
+
+[[doc.fact]]
+key = "tools.when"
+text = "기본 계정 안내 메일은 입사 전날 개인 메일로 보낸다."
+value = "입사 전날"
+
+[[doc.fact]]
+key = "tools.extra"
+text = "그 밖의 도구는 #it-help 채널에 신청하며 2영업일 안에 처리한다."
+value = "2영업일 안에"
+
+[[doc]]
+id = "onb-03"
+kind = "온보딩"
+title = "개발 환경 준비 가이드"
+file = "policy/dev-setup.html"
+updated = "2026-09-10"
+owner = "엔지니어링팀"
+outline = "저장소 권한 받기, VPN 연결, 개발 서버 접속, 첫 PR과 코드 리뷰 규칙"
+
+[[doc.fact]]
+key = "dev.repo"
+text = "사내 코드 저장소 권한은 팀장 승인 후 받는다."
+value = "팀장 승인"
+
+[[doc.fact]]
+key = "dev.vpn"
+text = "개발 서버는 VPN을 켠 뒤에 접속한다."
+value = "VPN"
+
+[[doc.fact]]
+key = "dev.first_pr"
+text = "첫 주 안에 작은 PR 하나를 올리는 것을 목표로 한다."
+value = "작은 PR"
+
+[[doc.fact]]
+key = "dev.review"
+text = "PR은 동료 2명이 승인해야 합칠 수 있다."
+value = "2명"
+
+[[doc]]
+id = "onb-04"
+kind = "온보딩"
+title = "조직과 팀 소개"
+file = "policy/teams.md"
+updated = "2026-10-01"
+owner = "피플팀"
+outline = "회사 한 줄 소개, 조직 구성, 팀마다 하는 일, 지원 부서 연락처(채널 이름)"
+
+[[doc.fact]]
+key = "org.size"
+text = "윤슬웍스는 직원 약 300명의 B2B SaaS 회사다."
+value = "약 300명"
+
+[[doc.fact]]
+key = "org.groups"
+text = "조직은 제품, 엔지니어링, 영업, 고객성공, 피플, 재무, 보안으로 나뉜다."
+value = "고객성공"
+
+[[doc.fact]]
+key = "org.people_help"
+text = "인사 관련 문의는 #people-help 채널로 한다."
+value = "#people-help"
+
+[[doc]]
+id = "onb-05"
+kind = "온보딩"
+title = "회의·문서 작성 규칙"
+file = "policy/meetings.md"
+updated = "2026-06-15"
+owner = "피플팀"
+outline = "회의 기본 길이, 안건 공유, 회의록, 문서는 결론부터"
+
+[[doc.fact]]
+key = "meet.length"
+text = "회의는 기본 30분으로 잡는다."
+value = "30분"
+
+[[doc.fact]]
+key = "meet.agenda"
+text = "안건은 회의 전날까지 공유한다."
+value = "회의 전날까지"
+
+[[doc.fact]]
+key = "meet.minutes"
+text = "회의록은 회의가 끝나고 24시간 안에 사내 위키에 올린다."
+value = "24시간 안에"
+
+[[doc.fact]]
+key = "meet.conclusion"
+text = "문서는 결론을 첫 문단에 쓴다."
+value = "결론"
+
+[[doc]]
+id = "onb-06"
+kind = "온보딩"
+title = "사내 메신저 채널 안내"
+file = "policy/channels.html"
+updated = "2026-05-02"
+owner = "IT운영팀"
+outline = "꼭 들어갈 채널과 용도, 장애가 났을 때, 근무 시간 밖 알림"
+
+[[doc.fact]]
+key = "ch.it_help"
+text = "#it-help는 장비·계정 문의 채널이다."
+value = "#it-help"
+
+[[doc.fact]]
+key = "ch.announce"
+text = "#announce에는 전사 공지만 올라온다."
+value = "#announce"
+
+[[doc.fact]]
+key = "ch.incident"
+text = "서비스 장애는 #incident 채널에 바로 알린다."
+value = "#incident"
+
+[[doc.fact]]
+key = "ch.quiet"
+text = "근무 시간이 끝나면 메신저 알림을 꺼도 된다."
+value = "알림을 꺼도"
+
+[[doc]]
+id = "onb-07"
+kind = "온보딩"
+title = "고객 문의 응대 기초"
+file = "policy/support-basics.md"
+updated = "2026-09-01"
+owner = "고객성공팀"
+outline = "첫 응답 기준, 장애 문의, 개인정보 요청을 받았을 때, 넘기는 방법"
+
+[[doc.fact]]
+key = "sup.first_reply"
+text = "고객 문의에는 업무 시간 기준 4시간 안에 첫 응답을 한다."
+value = "4시간 안에"
+
+[[doc.fact]]
+key = "sup.incident"
+text = "장애로 보이는 문의는 #incident 채널에 바로 넘긴다."
+value = "#incident"
+
+[[doc.fact]]
+key = "sup.no_pii"
+text = "고객에게 비밀번호나 주민등록번호를 묻지 않는다."
+value = "주민등록번호"
+
+[[doc]]
+id = "onb-08"
+kind = "온보딩"
+title = "첫 달 멘토링 안내"
+file = "policy/mentoring.md"
+updated = "2026-07-20"
+owner = "피플팀"
+outline = "멘토 배정, 만나는 횟수, 첫 달 회고, 멘토 활동비"
+
+[[doc.fact]]
+key = "mentor.weeks"
+text = "멘토링은 입사 후 4주 동안 한다."
+value = "4주 동안"
+
+[[doc.fact]]
+key = "mentor.meeting"
+text = "멘토와는 주 1회 30분씩 일대일로 만난다."
+value = "주 1회"
+
+[[doc.fact]]
+key = "mentor.retro"
+text = "첫 달이 끝나면 팀장, 멘토와 함께 회고한다."
+value = "회고"
+
+[[doc.fact]]
+key = "mentor.budget"
+text = "멘토에게는 활동비 월 10만 원을 준다."
+value = "월 10만 원"
+
+# ----------------------------------------------------------------- FAQ 6
+
+[[doc]]
+id = "faq-01"
+kind = "FAQ"
+title = "휴가 자주 묻는 질문"
+file = "policy/leave-faq.html"
+updated = "2026-04-10"
+owner = "피플팀"
+outline = "반차 시간, 당일 연차, 입사 첫해 연차, 리프레시 휴가. 질문 4개"
+
+[[doc.fact]]
+key = "faq1.half_day"
+text = "반차는 4시간이며 근무 시작이나 종료 시각에 붙여 쓴다."
+value = "4시간"
+
+[[doc.fact]]
+key = "faq1.urgent"
+text = "당일 연차는 급한 사유일 때만 되며 팀장에게 먼저 알리고 2영업일 안에 윤슬피플에 입력한다."
+value = "2영업일 안에"
+
+[[doc.fact]]
+key = "faq1.first_year"
+text = "입사 첫해에는 한 달 개근할 때마다 연차가 1일씩 생긴다."
+value = "1일씩"
+
+[[doc.fact]]
+key = "faq1.refresh"
+text = "리프레시 휴가는 근속 5년마다 10일이 생긴다."
+value = "5년마다"
+
+[[doc]]
+id = "faq-02"
+kind = "FAQ"
+title = "경비·출장 자주 묻는 질문"
+file = "policy/expense-faq.md"
+updated = "2026-04-20"
+owner = "재무팀"
+outline = "영수증을 잃어버렸을 때, 개인 카드로 냈을 때, 야근 택시, 출장 숙소. 질문 4개"
+
+[[doc.fact]]
+key = "faq2.lost_receipt"
+text = "영수증을 잃어버리면 지출 사유서를 함께 낸다."
+value = "지출 사유서"
+
+[[doc.fact]]
+key = "faq2.refund"
+text = "개인 카드로 낸 업무 경비는 다음 달 10일에 돌려받는다."
+value = "다음 달 10일"
+
+[[doc.fact]]
+key = "faq2.taxi"
+text = "오후 10시 이후까지 일하면 귀가 택시비를 경비로 처리할 수 있다."
+value = "오후 10시 이후"
+
+[[doc.fact]]
+key = "faq2.hotel"
+text = "국내 출장 숙소는 1박 10만 원 안에서 고른다."
+value = "1박 10만 원"
+
+[[doc]]
+id = "faq-03"
+kind = "FAQ"
+title = "장비 자주 묻는 질문"
+file = "policy/equipment-faq.md"
+updated = "2026-06-05"
+owner = "IT운영팀"
+outline = "노트북이 고장 났을 때, 모니터 추가, 키보드·마우스, 잃어버렸을 때. 질문 4개"
+
+[[doc.fact]]
+key = "faq3.broken"
+text = "노트북이 고장 나면 #it-help 채널에 증상을 적어 올린다."
+value = "#it-help"
+also = ["it-help", "it help", "IT 헬프", "IT헬프"]
+
+[[doc.fact]]
+key = "faq3.spare"
+text = "수리 기간에는 1영업일 안에 대체 노트북을 받는다."
+value = "1영업일 안에"
+
+[[doc.fact]]
+key = "faq3.peripherals"
+text = "키보드와 마우스는 연 10만 원 안에서 사고 경비로 처리한다."
+value = "연 10만 원"
+
+[[doc.fact]]
+key = "faq3.lost"
+text = "잃어버리면 즉시 보안팀에 알린다."
+value = "즉시 보안팀"
+
+[[doc]]
+id = "faq-04"
+kind = "FAQ"
+title = "재택근무 자주 묻는 질문"
+file = "policy/remote-faq.html"
+updated = "2026-05-12"
+owner = "피플팀"
+outline = "일주일에 며칠, 신청 기한, 카페에서 일해도 되는지, 재택 지원금. 질문 4개"
+
+[[doc.fact]]
+key = "faq4.days_old"
+text = "재택근무는 일주일에 2일까지 할 수 있다."
+value = "2일까지"
+also = ["주 2일", "이틀"]
+
+[[doc.fact]]
+key = "faq4.apply"
+text = "재택은 전날 오후 6시까지 윤슬피플에 등록한다."
+value = "전날 오후 6시까지"
+
+[[doc.fact]]
+key = "faq4.cafe"
+text = "카페 같은 공공장소에서는 재택근무를 하지 않는다."
+value = "공공장소"
+
+[[doc.fact]]
+key = "faq4.allowance"
+text = "재택근무 지원금은 월 3만 원이다."
+value = "월 3만 원"
+
+[[doc]]
+id = "faq-05"
+kind = "FAQ"
+title = "보안 자주 묻는 질문"
+file = "policy/security-faq.md"
+updated = "2026-03-15"
+owner = "보안팀"
+outline = "비밀번호 변경 주기, 의심 메일, 개인 휴대폰으로 업무 메일, 화면 잠금. 질문 4개"
+
+[[doc.fact]]
+key = "faq5.rotate"
+text = "비밀번호는 90일마다 바꾼다."
+value = "90일마다"
+
+[[doc.fact]]
+key = "faq5.phishing"
+text = "의심 메일은 열지 말고 #security 채널에 신고한다."
+value = "#security"
+
+[[doc.fact]]
+key = "faq5.mobile"
+text = "개인 휴대폰으로 업무 메일을 보려면 회사 기기 관리 앱을 먼저 설치한다."
+value = "기기 관리 앱"
+
+[[doc.fact]]
+key = "faq5.lock"
+text = "5분 동안 쓰지 않으면 화면이 자동으로 잠긴다."
+value = "5분"
+
+[[doc]]
+id = "faq-06"
+kind = "FAQ"
+title = "복지 자주 묻는 질문"
+file = "policy/welfare-faq.md"
+updated = "2026-02-10"
+owner = "피플팀"
+outline = "복지 포인트 금액, 남은 포인트, 어디에 쓰는지, 건강검진. 질문 4개. 지급 시기는 다루지 않는다"
+
+[[doc.fact]]
+key = "faq6.points"
+text = "복지 포인트는 1년에 120만 원이다."
+value = "120만 원"
+
+[[doc.fact]]
+key = "faq6.expire"
+text = "남은 포인트는 다음 해로 넘어가지 않는다."
+value = "넘어가지 않"
+
+[[doc.fact]]
+key = "faq6.use"
+text = "포인트는 지정 복지몰에서 쓰거나 개인 카드 결제분을 환급받는다."
+value = "지정 복지몰"
+
+[[doc.fact]]
+key = "faq6.checkup"
+text = "건강검진은 연 1회 최대 40만 원까지 지원한다."
+value = "최대 40만 원"
+
+# ------------------------------------------------------------ 개정 공지 4
+
+[[doc]]
+id = "ntc-01"
+kind = "개정 공지"
+title = "연차 이월 한도 변경 안내"
+file = "policy/notice-leave-carryover.md"
+notice_date = "2026-11-02"
+effective = "2026-12-01"
+owner = "피플팀"
+outline = "무엇이 바뀌는지(변경 전·후), 시행일, 적용 대상, 그대로인 것. 연차휴가 규정 제5조 개정"
+
+[[doc.fact]]
+key = "ntc1.carryover"
+text = "연차 이월 한도를 최대 5일에서 최대 10일로 늘린다."
+value = "최대 10일"
+also = ["10일"]
+
+[[doc.fact]]
+key = "ntc1.target"
+text = "2026년에 생긴 연차부터 적용한다."
+value = "2026년에 생긴 연차부터"
+
+[[doc.fact]]
+key = "ntc1.until"
+text = "이월한 연차를 다음 해 3월 31일까지 쓰는 기한은 그대로다."
+value = "3월 31일"
+
+[[doc]]
+id = "ntc-02"
+kind = "개정 공지"
+title = "재택근무 가능 일수 변경 안내"
+file = "policy/notice-remote-days.md"
+notice_date = "2026-10-15"
+effective = "2026-11-01"
+owner = "피플팀"
+outline = "무엇이 바뀌는지(변경 전·후), 시행일, 신청 방법은 그대로. 재택근무 규정 제2조 개정"
+
+[[doc.fact]]
+key = "ntc2.days"
+text = "재택근무 가능 일수를 주 2일에서 주 3일로 늘린다."
+value = "주 3일"
+also = ["3일까지", "사흘"]
+
+[[doc.fact]]
+key = "ntc2.same"
+text = "전날 오후 6시까지 윤슬피플에 등록하는 신청 방법은 그대로다."
+value = "전날 오후 6시까지"
+
+[[doc]]
+id = "ntc-03"
+kind = "개정 공지"
+title = "국내 출장 일비 인상 안내"
+file = "policy/notice-per-diem.md"
+notice_date = "2026-09-15"
+effective = "2026-10-01"
+owner = "재무팀"
+outline = "무엇이 바뀌는지(변경 전·후), 시행일, 숙박비는 그대로. 출장 및 출장비 규정 제4조 1항 개정"
+
+[[doc.fact]]
+key = "ntc3.per_diem"
+text = "국내 출장 일비를 하루 3만 원에서 하루 4만 원으로 올린다."
+value = "하루 4만 원"
+also = ["4만 원", "4만원", "40,000원"]
+
+[[doc.fact]]
+key = "ntc3.hotel_same"
+text = "숙박비 1박 10만 원 한도는 그대로다."
+value = "1박 10만 원"
+
+[[doc]]
+id = "ntc-04"
+kind = "개정 공지"
+title = "복지 포인트 지급 시기 변경 안내"
+file = "policy/notice-welfare-points.md"
+notice_date = "2026-11-16"
+effective = "2027-01-01"
+owner = "피플팀"
+outline = "무엇이 바뀌는지(변경 전·후), 시행일, 연간 총액은 그대로. 복리후생 규정 제3조 개정"
+
+[[doc.fact]]
+key = "ntc4.quarterly"
+text = "복지 포인트를 매년 1월 한꺼번에 주던 것을 분기마다 30만 원씩 나눠 준다."
+value = "분기마다 30만 원씩"
+also = ["분기마다", "분기별", "매 분기", "30만 원씩"]
+
+[[doc.fact]]
+key = "ntc4.days"
+text = "지급일은 1월, 4월, 7월, 10월의 10일이다."
+value = "10월의 10일"
+also = ["1월 10일"]
+
+[[doc.fact]]
+key = "ntc4.total"
+text = "한 해 총액 120만 원은 그대로다."
+value = "120만 원"

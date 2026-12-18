@@ -1,0 +1,60 @@
+[project]
+name = "ragkit"
+version = "0.1.0"
+description = "한 단계씩 뜯어보는 RAG: 직접 짜는 작은 RAG 패키지"
+# 로컬은 .python-version(3.13), 하한은 코랩 런타임도 받게
+requires-python = ">=3.12"
+dependencies = [
+    "google-genai==3.8.0",
+    "numpy==2.5.5",
+    # 7장: PDF 글 뽑기(pypdf)·표 뽑기(pdfplumber)·쪽 그림(pypdfium2)
+    "pdfplumber==0.11.11",
+    "pypdf==7.3.1",
+    "pypdfium2==5.15.2",
+    "python-dotenv==1.2.4",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "detect-secrets==1.5.0",
+    "pytest==9.2.0",
+]
+
+# 3장 선택 절(bge-m3)부터: uv sync --group open
+# 오픈 임베딩 모델을 CPU로 돌린다. 설치 약 1.2GB, 모델 내려받기 약 2.3GB
+open = [
+    "sentence-transformers==6.3.0",
+    "torch==2.15.0",
+]
+# 6장 상자(Ragas 맞대기)만: uv sync --group ragas
+# 같은 30건을 Ragas로도 채점한다. 기본 설치에는 넣지 않는다
+ragas = [
+    "jsonref==1.1.0",
+    "ragas==0.4.4",
+]
+# 6장 두 번째 채점자(OpenAI GPT)만: uv sync --group gpt
+# 버전은 ragas 그룹이 끌어오는 openai와 같게 둔다
+gpt = [
+    "openai==3.66.0",
+]
+
+# 리눅스 PyPI 기본 torch는 CUDA판이라 가상 환경이 커진다(6.2GB 대 1.2GB).
+# 그래서 torch만 PyTorch CPU 패키지 인덱스에서 받는다.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "live: 실제 Gemini API를 부름(키가 있을 때만 실행)",
+    "live_gpt: 실제 OpenAI API를 부름(OPENAI_API_KEY가 있을 때만)",
+]

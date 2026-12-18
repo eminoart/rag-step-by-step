@@ -1,0 +1,59 @@
+"""실습 명령이 같이 쓰는 준비물: 캐시 붙은 Gemini, 오류 안내."""
+
+import sys
+from contextlib import contextmanager
+from pathlib import Path
+
+from google.genai import errors
+
+from ragkit.cache import CachedLLM
+from ragkit.config import CACHE_DIR, LOG_DIR, MissingApiKeyError
+from ragkit.cost import CostLog
+from ragkit.llm import GeminiLLM
+
+
+def cached_gemini(name: str) -> CachedLLM:
+    """cache/<name>.jsonl에 캐시하는 Gemini. name은 장-용도."""
+    costs = CostLog(LOG_DIR / "costs.jsonl")
+    return CachedLLM(GeminiLLM(), CACHE_DIR / f"{name}.jsonl", costs)
+
+
+def print_cost(llm: CachedLLM) -> None:
+    s = llm.costs.summary()
+    print(f"[비용] API {s['api_calls']}회, 캐시 {s['cache_hits']}회, "
+          f"추정 ${s['usd']:.6f}")
+
+
+def read_doc(path: Path) -> str:
+    """문서 파일을 읽는다. 없으면 경로와 해결법만 찍고 멈춘다."""
+    try:
+        return path.read_text("utf-8")
+    except FileNotFoundError:
+        sys.exit(
+            f"문서 파일을 찾지 못했습니다: {path}\n"
+            f"  지금 폴더: {Path.cwd()}\n"
+            "  경로는 지금 폴더 기준입니다. pyproject.toml이 있는\n"
+            "  프로젝트 폴더로 옮겨 가서 다시 실행하세요."
+        )
+
+
+def require_dir(path: Path) -> Path:
+    """폴더가 없으면 경로와 해결법만 찍고 멈춘다."""
+    if not path.is_dir():
+        sys.exit(
+            f"폴더를 찾지 못했습니다: {path}\n"
+            f"  지금 폴더: {Path.cwd()}\n"
+            "  pyproject.toml이 있는 프로젝트 폴더에서 실행하세요."
+        )
+    return path
+
+
+@contextmanager
+def friendly_errors():
+    """키가 없거나 API가 거절하면 긴 오류 대신 안내만 찍는다."""
+    try:
+        yield
+    except MissingApiKeyError as e:
+        sys.exit(str(e))
+    except errors.APIError as e:
+        sys.exit(f"Gemini API 오류 {e.code}: {e.message}")

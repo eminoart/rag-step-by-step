@@ -1,0 +1,2460 @@
+# 2부 사실표: make_fintech_docs.py가 문서와 함께 만든다.
+# 손으로 고치지 말고 fintech_docs.py를 고쳐 다시 만든다.
+# 기준일 2026-11-01. status = "superseded"는 옛 값(superseded_by가 지금 값).
+
+[[no_answer]]
+topic = "펀드"
+words = ["펀드"]
+
+[[no_answer]]
+topic = "보험"
+words = ["보험"]
+
+[[no_answer]]
+topic = "주택담보대출"
+words = ["주택담보", "주담대"]
+
+[[trap]]
+id = "trap-pdf-merge"
+kind = "pdf-table"
+docs = ["rte-01"]
+note = "합친 상품명 칸을 표를 다 그린 뒤에 그린다. 글자를 그린 순서대로 뽑으면 금리 행이 먼저 나오고 상품명이 맨 끝에 몰린다. 위치로 정렬해 뽑으면 상품명이 묶음의 가운데 행에 붙어, 첫 행 금리가 앞 상품 줄로 보인다."
+
+[[trap]]
+id = "trap-pdf-pagebreak"
+kind = "pdf-table"
+docs = ["rte-01"]
+note = "6행 뒤에서 쪽을 넘기고 머리 행을 다시 그리지 않는다. 정기예금 플러스 24개월 행이 2쪽 맨 위에 상품명·열 이름 없이 나온다."
+
+[[trap]]
+id = "trap-pdf-wrap"
+kind = "pdf-table"
+docs = ["rte-01"]
+note = "상품명 열이 좁아 '여울 정기예금 플러스'가 두 줄로 나뉜다. '여울 정기예금'만 보고 정기예금 행으로 읽기 쉽다."
+
+[[trap]]
+id = "trap-blank-cell"
+kind = "pdf-table"
+docs = ["rte-02", "rte-03", "pds-13", "old-03"]
+note = "빈 칸(비상금대출 수수료율, 500달러 이하 전신료)은 글자가 없어 행을 한 줄로 펴면 열이 한 칸씩 당겨 보인다. 옛 수수료 3,000원과 전신료 3,000원이 같은 숫자다."
+
+[[trap]]
+id = "trap-html-table"
+kind = "html-table"
+docs = ["ter-04", "spc-09", "spc-10", "spc-11", "spc-12", "spc-13", "spc-14"]
+note = "1부 HTML 읽기(pipeline._read_html)는 <td> 사이에 줄을 바꾸지 않아 칸 글자가 붙는다('시행일내용', '2025-03-01제정')."
+
+[[trap]]
+id = "trap-old-version"
+kind = "conflict"
+docs = ["old-01", "old-02", "old-03"]
+note = "같은 문서 번호의 옛 판 PDF가 함께 있다. '판'과 시행일로만 구별된다."
+
+[[trap]]
+id = "trap-stale-faq"
+kind = "conflict"
+docs = ["faq-01", "faq-02", "faq-03", "faq-04", "faq-05", "faq-07"]
+note = "마지막 수정일이 개정 공지보다 앞선 FAQ에 옛 값이 남아 있다(사실표 status = superseded)."
+
+[[trap]]
+id = "trap-multi-hop"
+kind = "multi-hop"
+docs = ["spc-02", "spc-05", "spc-06", "spc-08", "spc-11", "spc-13"]
+note = "특약이 다른 약관의 조항을 가리킨다. 사실표의 hops에 거쳐 가는 조항을 적었다(14장 다중 홉 예고)."
+
+[[trap]]
+id = "trap-near-duplicate"
+kind = "near-duplicate"
+docs = ["spc-02", "spc-03", "pds-02", "pds-03", "spc-09", "spc-10", "spc-11", "spc-12"]
+note = "정기예금/정기예금 플러스, 체크카드/체크카드 플러스, 클래식/프리미엄은 같은 틀로 써서 문장이 거의 같고 숫자만 다르다(9장 리랭커)."
+
+[[doc]]
+id = "ter-01"
+kind = "약관"
+title = "전자금융거래 기본약관"
+file = "fintech/terms-electronic.md"
+format = "md"
+number = "TRM-01"
+effective = "2026-01-01"
+owner = "디지털채널팀"
+
+[[doc.fact]]
+key = "eft.lock"
+article = "제5조 ①"
+text = "앱 비밀번호를 연속 5회 틀리면 전자금융거래가 잠긴다."
+value = "연속 5회"
+
+[[doc.fact]]
+key = "eft.record"
+article = "제8조"
+text = "전자금융거래 기록은 거래일부터 5년 동안 보관한다."
+value = "5년 동안 보관"
+
+[[doc.fact]]
+key = "eft.error"
+article = "제9조 ②"
+text = "오류 정정 요청을 받은 날부터 2주 안에 조사 결과를 알린다."
+value = "2주 안에"
+
+[[doc.fact]]
+key = "eft.limit_basic"
+article = "[별표 1]"
+text = "추가 인증을 등록하지 않으면 이체 1일 한도는 1,000만 원이다."
+value = "1,000만 원"
+table = "표 1"
+row = "추가 인증 미등록"
+col = "1일 한도"
+hops = ["ter-01 제6조 ①", "ter-01 [별표 1]"]
+
+[[doc.fact]]
+key = "eft.limit_otp"
+article = "[별표 1]"
+text = "추가 인증(OTP)을 등록하면 이체 1회 한도는 2,000만 원, 1일 한도는 5,000만 원이다."
+value = "5,000만 원"
+table = "표 1"
+row = "추가 인증(OTP) 등록"
+col = "1일 한도"
+
+[[doc]]
+id = "ter-02"
+kind = "약관"
+title = "수신거래 기본약관"
+file = "fintech/terms-deposit.md"
+format = "md"
+number = "TRM-02"
+effective = "2026-04-01"
+owner = "수신상품팀"
+
+[[doc.fact]]
+key = "dep.interest_day"
+article = "제5조 ①"
+text = "이자는 1년을 365일로 보고 날수로 계산한다."
+value = "1년 365일"
+
+[[doc.fact]]
+key = "dep.retry"
+article = "제8조 ②"
+text = "자동이체가 안 되면 같은 주 일요일 23시까지 다시 출금하고, 그때 출금되면 제날짜 납입으로 본다."
+value = "일요일 23시까지"
+
+[[doc.fact]]
+key = "dep.after_1m"
+article = "제9조 ②"
+text = "만기 후 1개월 이내에는 가입 당시 기본금리의 50%를 준다."
+value = "기본금리의 50%"
+
+[[doc.fact]]
+key = "dep.after_late"
+article = "제9조 ②"
+text = "만기 후 1개월이 지나면 연 0.10%를 준다."
+value = "연 0.10%"
+
+[[doc.fact]]
+key = "dep.early_3m"
+article = "제11조 ②"
+text = "가입 후 3개월 이상 6개월 미만에 해지하면 기본금리의 30%를 준다."
+value = "기본금리 × 30%"
+also = ["30%"]
+table = "표 1"
+row = "3개월 이상 6개월 미만"
+
+[[doc.fact]]
+key = "dep.early_6m"
+article = "제11조 ②"
+text = "가입 후 6개월 이상(만기 전)에 해지하면 기본금리의 50%를 준다."
+value = "기본금리 × 50%"
+also = ["50%"]
+table = "표 1"
+row = "6개월 이상(만기 전)"
+
+[[doc.fact]]
+key = "dep.early_80"
+article = "제11조 ②"
+text = "계약 기간의 80% 이상 지나 해지하면 기본금리의 70%를 준다."
+value = "기본금리 × 70%"
+also = ["70%"]
+table = "표 1"
+row = "계약 기간의 80% 이상 지남"
+
+[[doc.fact]]
+key = "dep.early_no_bonus"
+article = "제11조 ③"
+text = "중도해지하면 우대금리는 주지 않는다."
+value = "우대금리는 주지 않는다"
+
+[[doc.fact]]
+key = "dep.dormant"
+article = "제13조 ①"
+text = "1년 동안 거래가 없고 잔액이 1만 원 미만이면 휴면 계좌가 된다."
+value = "1만 원 미만"
+
+[[doc]]
+id = "ter-03"
+kind = "약관"
+title = "여신거래 기본약관"
+file = "fintech/terms-loan.md"
+format = "md"
+number = "TRM-03"
+effective = "2026-08-01"
+owner = "여신상품팀"
+
+[[doc.fact]]
+key = "loan.late_add"
+article = "제9조 ①"
+text = "연체 이자율은 약정 금리에 연 3.00%p를 더한다."
+value = "연 3.00%p"
+also = ["3%p"]
+
+[[doc.fact]]
+key = "loan.late_cap"
+article = "제9조 ①"
+text = "연체 이자율은 연 15.00%를 넘지 않는다."
+value = "연 15.00%"
+also = ["15%"]
+
+[[doc.fact]]
+key = "loan.accel"
+article = "제10조 ①"
+text = "이자를 2개월 이상 이어서 연체하면 남은 대출금 전부를 갚게 할 수 있다."
+value = "2개월 이상"
+
+[[doc.fact]]
+key = "loan.prepay_formula"
+article = "제12조 ②"
+text = "중도상환수수료는 갚는 금액 × 수수료율 × (남은 대출 기간 ÷ 전체 대출 기간)이다."
+value = "남은 대출 기간 ÷ 전체 대출 기간"
+
+[[doc.fact]]
+key = "loan.prepay_free"
+article = "제12조 ④"
+text = "대출일부터 3년이 지나면 중도상환수수료를 받지 않는다."
+value = "3년이 지난 뒤"
+
+[[doc.fact]]
+key = "loan.withdraw"
+article = "제13조"
+text = "대출 계약서를 받은 날부터 14일 안에 청약을 철회할 수 있다."
+value = "14일 안에"
+
+[[doc]]
+id = "ter-04"
+kind = "약관"
+title = "카드회원 기본약관"
+file = "fintech/terms-card.html"
+format = "html"
+number = "TRM-04"
+effective = "2026-06-01"
+owner = "카드사업팀"
+
+[[doc.fact]]
+key = "card.fee_bill"
+article = "제3조 ①"
+text = "첫해 연회비는 카드를 발급한 다음 달 결제일에 청구한다."
+value = "다음 달 결제일"
+
+[[doc.fact]]
+key = "card.payday_change"
+article = "제5조"
+text = "결제일은 한 해에 두 번까지 바꿀 수 있다."
+value = "두 번까지"
+
+[[doc.fact]]
+key = "card.point_expire"
+article = "제8조 ②"
+text = "포인트 유효기간은 쌓인 날부터 5년이다."
+value = "5년"
+
+[[doc.fact]]
+key = "card.lost"
+article = "제9조 ②"
+text = "분실 신고일부터 거꾸로 60일 안의 부정 사용 금액은 회사가 보상한다."
+value = "60일 안에"
+
+[[doc.fact]]
+key = "card.refund"
+article = "제10조 ②"
+text = "해지하면 남은 날수만큼 계산한 연회비를 10영업일 안에 돌려준다."
+value = "10영업일 안에"
+
+[[doc]]
+id = "ter-05"
+kind = "약관"
+title = "해외송금·환전 이용약관"
+file = "fintech/terms-fx.md"
+format = "md"
+number = "TRM-05"
+effective = "2026-03-16"
+owner = "외환서비스팀"
+
+[[doc.fact]]
+key = "fx.once"
+article = "제3조 ①"
+text = "해외송금은 1회 5,000달러까지 보낼 수 있다."
+value = "5,000달러"
+
+[[doc.fact]]
+key = "fx.year"
+article = "제3조 ②"
+text = "해외송금은 한 해 합쳐서 5만 달러까지 보낼 수 있다."
+value = "5만 달러"
+
+[[doc.fact]]
+key = "fx.cutoff"
+article = "제5조 ①"
+text = "영업일 15시 전에 접수한 송금은 그날 보낸다."
+value = "15시"
+
+[[doc.fact]]
+key = "fx.proof"
+article = "제6조 ①"
+text = "연간 한도를 넘는 유학 비용 송금에는 재학 증명서를 낸다."
+value = "재학 증명서"
+hops = ["spc-13 제3조 ②", "ter-05 제3조 ③", "ter-05 제6조 ①"]
+
+[[doc.fact]]
+key = "fx.wallet_cap"
+article = "제8조 ①"
+text = "환전지갑에는 원화 환산 200만 원어치까지 넣어 둘 수 있다."
+value = "200만 원"
+
+[[doc]]
+id = "ter-06"
+kind = "약관"
+title = "개인(신용)정보 처리 안내"
+file = "fintech/privacy-notice.md"
+format = "md"
+number = "TRM-06"
+effective = "2026-02-01"
+owner = "정보보호팀"
+
+[[doc.fact]]
+key = "priv.keep"
+article = "제2조 ①"
+text = "거래가 끝난 고객의 정보는 5년 동안 보관한 뒤 지운다."
+value = "5년 동안"
+
+[[doc.fact]]
+key = "priv.consult"
+article = "제2조 ②"
+text = "상담만 받은 사람의 정보는 3개월 뒤에 지운다."
+value = "3개월 뒤에"
+
+[[doc.fact]]
+key = "priv.fix"
+article = "제3조"
+text = "정보 열람·정정 요청은 10일 안에 처리한다."
+value = "10일 안에"
+
+[[doc]]
+id = "spc-01"
+kind = "특약"
+title = "여울 하루통장 특약"
+file = "fintech/terms-haru-account.md"
+format = "md"
+number = "SPC-01"
+effective = "2026-07-01"
+owner = "수신상품팀"
+
+[[doc.fact]]
+key = "haru.one"
+article = "제2조"
+text = "하루통장은 한 사람당 한 계좌만 가입할 수 있다."
+value = "한 계좌"
+
+[[doc.fact]]
+key = "haru.pay_day"
+article = "제4조 ①"
+text = "하루통장 이자는 매월 셋째 영업일에 준다."
+value = "셋째 영업일"
+
+[[doc.fact]]
+key = "haru.split"
+article = "제6조 ②"
+text = "잔액이 여러 구간에 걸치면 구간마다 나누어 금리를 적용한다."
+value = "나누어 적용"
+
+[[doc]]
+id = "spc-02"
+kind = "특약"
+title = "여울 정기예금 특약"
+file = "fintech/terms-fixed-deposit.md"
+format = "md"
+number = "SPC-02"
+effective = "2026-04-01"
+owner = "수신상품팀"
+
+[[doc.fact]]
+key = "fixed.amount"
+article = "제3조 ①"
+text = "정기예금 가입 금액은 100만 원 이상 1억 원 이하다."
+value = "100만 원 이상 1억 원 이하"
+
+[[doc.fact]]
+key = "fixed.bonus_salary"
+article = "제5조 ①"
+text = "정기예금 급여 이체 우대는 연 0.15%p다."
+value = "연 0.15%p"
+
+[[doc.fact]]
+key = "fixed.bonus_max"
+article = "제5조 ①"
+text = "정기예금 우대금리는 합쳐서 연 0.30%p까지다."
+value = "연 0.30%p"
+
+[[doc.fact]]
+key = "fixed.card_rule"
+article = "제5조 ③"
+text = "정기예금 카드 우대 실적은 체크카드 특약 제4조 기준으로 월평균 20만 원 이상이어야 한다."
+value = "월평균 20만 원"
+hops = ["spc-02 제5조 ③", "spc-09 제4조"]
+
+[[doc.fact]]
+key = "fixed.early"
+article = "제6조"
+text = "정기예금 중도해지 이율은 수신거래 기본약관 제11조 제2항을 따른다."
+value = "제11조 제2항"
+hops = ["spc-02 제6조", "ter-02 제11조 ②"]
+
+[[doc]]
+id = "spc-03"
+kind = "특약"
+title = "여울 정기예금 플러스 특약"
+file = "fintech/terms-fixed-deposit-plus.md"
+format = "md"
+number = "SPC-03"
+effective = "2026-04-01"
+owner = "수신상품팀"
+
+[[doc.fact]]
+key = "plus.first"
+article = "제2조"
+text = "정기예금 플러스는 예금·적금을 처음 가입하는 사람만 가입할 수 있다."
+value = "처음 가입하는"
+
+[[doc.fact]]
+key = "plus.amount"
+article = "제3조 ①"
+text = "정기예금 플러스 가입 금액은 10만 원 이상 3,000만 원 이하다."
+value = "10만 원 이상 3,000만 원 이하"
+
+[[doc.fact]]
+key = "plus.bonus_max"
+article = "제5조 ①"
+text = "정기예금 플러스 우대금리는 합쳐서 연 0.20%p까지다."
+value = "연 0.20%p"
+
+[[doc.fact]]
+key = "plus.no_renew"
+article = "제7조"
+text = "정기예금 플러스는 자동 재예치가 없다."
+value = "자동 재예치가 없으며"
+
+[[doc]]
+id = "spc-04"
+kind = "특약"
+title = "여울 자유적금 특약"
+file = "fintech/terms-free-savings.md"
+format = "md"
+number = "SPC-04"
+effective = "2026-01-01"
+owner = "수신상품팀"
+
+[[doc.fact]]
+key = "free.accounts"
+article = "제2조"
+text = "자유적금은 한 사람당 세 계좌까지 가입할 수 있다."
+value = "세 계좌까지"
+
+[[doc.fact]]
+key = "free.monthly"
+article = "제3조 ①"
+text = "자유적금은 한 달에 1천 원 이상 100만 원 이하를 넣는다."
+value = "1천 원 이상 100만 원 이하"
+
+[[doc.fact]]
+key = "free.bonus_auto"
+article = "제5조 ①"
+text = "자유적금 자동이체 12회 이상 우대는 연 0.30%p다."
+value = "연 0.30%p"
+
+[[doc.fact]]
+key = "free.bonus_max"
+article = "제5조 ①"
+text = "자유적금 우대금리는 합쳐서 연 0.50%p까지다."
+value = "연 0.50%p"
+
+[[doc]]
+id = "spc-05"
+kind = "특약"
+title = "여울 26주적금 특약"
+file = "fintech/terms-savings-26w.md"
+format = "md"
+number = "SPC-05"
+effective = "2026-11-01"
+owner = "수신상품팀"
+
+[[doc.fact]]
+key = "w26.first_week"
+article = "제3조 ①"
+text = "26주적금은 첫 주에 1천 원 이상 1만 원 이하를 고르고 매주 그만큼 늘린다."
+value = "1천 원 이상 1만 원 이하"
+
+[[doc.fact]]
+key = "w26.bonus"
+article = "제5조 ①"
+text = "26주적금을 26회 모두 넣으면 완주 우대금리 연 0.80%p를 더한다."
+value = "연 0.80%p"
+effective = "2026-11-01"
+replaces = "연 1.00%p"
+
+[[doc.fact]]
+key = "w26.retry"
+article = "제5조 ②"
+text = "26주적금 자동이체가 안 된 주도 같은 주 일요일 23시까지 다시 출금되면 넣은 것으로 본다."
+value = "제8조 제2항"
+hops = ["spc-05 제5조 ②", "ter-02 제8조 ②"]
+
+[[doc]]
+id = "spc-06"
+kind = "특약"
+title = "여울 직장인 신용대출 특약"
+file = "fintech/terms-credit-loan.md"
+format = "md"
+number = "SPC-06"
+effective = "2026-08-01"
+owner = "여신상품팀"
+
+[[doc.fact]]
+key = "credit.target"
+article = "제2조"
+text = "직장인 신용대출은 재직 6개월 이상, 연 소득 2,400만 원 이상이 대상이다."
+value = "2,400만 원"
+
+[[doc.fact]]
+key = "credit.limit"
+article = "제3조"
+text = "직장인 신용대출 한도는 최대 8,000만 원이고 연 소득의 150%를 넘지 않는다."
+value = "8,000만 원"
+
+[[doc.fact]]
+key = "credit.cap_income"
+article = "제3조"
+text = "직장인 신용대출 한도는 연 소득의 150%를 넘지 않는다."
+value = "150%"
+
+[[doc.fact]]
+key = "credit.late"
+article = "제7조"
+text = "직장인 신용대출 연체 이자는 여신거래 기본약관 제9조(약정 금리 + 연 3.00%p, 최고 연 15.00%)를 따른다."
+value = "제9조"
+hops = ["spc-06 제7조", "ter-03 제9조 ①"]
+
+[[doc]]
+id = "spc-07"
+kind = "특약"
+title = "여울 비상금대출 특약"
+file = "fintech/terms-emergency-loan.md"
+format = "md"
+number = "SPC-07"
+effective = "2026-07-01"
+owner = "여신상품팀"
+
+[[doc.fact]]
+key = "mini.limit"
+article = "제3조"
+text = "비상금대출 한도는 50만 원 이상 500만 원 이하다."
+value = "500만 원"
+effective = "2026-07-01"
+replaces = "300만 원"
+
+[[doc.fact]]
+key = "mini.extend"
+article = "제4조 ①"
+text = "비상금대출은 1년씩 연장해 최장 5년까지 쓸 수 있다."
+value = "최장 5년"
+
+[[doc.fact]]
+key = "mini.prepay"
+article = "제6조"
+text = "비상금대출은 중도상환수수료를 받지 않는다."
+value = "중도상환수수료를 받지 않는다"
+
+[[doc]]
+id = "spc-08"
+kind = "특약"
+title = "여울 갈아타기대출 특약"
+file = "fintech/terms-switch-loan.md"
+format = "md"
+number = "SPC-08"
+effective = "2026-08-01"
+owner = "여신상품팀"
+
+[[doc.fact]]
+key = "switch.limit"
+article = "제3조"
+text = "갈아타기대출 한도는 최대 1억 원이다."
+value = "1억 원"
+
+[[doc.fact]]
+key = "switch.period"
+article = "제4조 ①"
+text = "갈아타기대출 기간은 1년에서 10년 사이다."
+value = "10년"
+
+[[doc.fact]]
+key = "switch.prepay_hop"
+article = "제6조"
+text = "갈아타기대출 중도상환수수료는 여신거래 기본약관 제12조의 식과 RTE-02 표 2의 수수료율 1.20%로 계산한다."
+value = "제12조"
+hops = ["spc-08 제6조", "ter-03 제12조 ②", "rte-02 표 2"]
+
+[[doc]]
+id = "spc-09"
+kind = "특약"
+title = "여울 체크카드 특약"
+file = "fintech/terms-check-card.html"
+format = "html"
+number = "SPC-09"
+effective = "2026-01-01"
+owner = "카드사업팀"
+
+[[doc.fact]]
+key = "check.earn"
+article = "제3조"
+text = "체크카드는 국내 가맹점 이용 금액의 0.3%를 쌓는다."
+value = "0.3%"
+
+[[doc.fact]]
+key = "check.exclude"
+article = "제4조 ②"
+text = "대중교통·택시 요금, 공과금, 상품권 구매는 이용 실적에 넣지 않는다."
+value = "대중교통·택시 요금"
+
+[[doc]]
+id = "spc-10"
+kind = "특약"
+title = "여울 체크카드 플러스 특약"
+file = "fintech/terms-check-card-plus.html"
+format = "html"
+number = "SPC-10"
+effective = "2026-09-01"
+owner = "카드사업팀"
+
+[[doc.fact]]
+key = "cplus.perf"
+article = "제3조 ①"
+text = "체크카드 플러스는 전월 실적 20만 원 이상이면 0.5%를 쌓는다."
+value = "20만 원 이상"
+effective = "2026-09-01"
+replaces = "30만 원 이상"
+
+[[doc.fact]]
+key = "cplus.cap"
+article = "제3조 ②"
+text = "체크카드 플러스는 한 달에 1만 포인트까지 쌓는다."
+value = "1만 포인트"
+
+[[doc]]
+id = "spc-11"
+kind = "특약"
+title = "여울 신용카드 클래식 특약"
+file = "fintech/terms-credit-card-classic.html"
+format = "html"
+number = "SPC-11"
+effective = "2026-06-01"
+owner = "카드사업팀"
+
+[[doc.fact]]
+key = "classic.earn"
+article = "제3조 ①"
+text = "신용카드 클래식은 1.0%를 쌓는다."
+value = "1.0%"
+
+[[doc.fact]]
+key = "classic.cap"
+article = "제3조 ②"
+text = "신용카드 클래식은 한 달에 3만 포인트까지 쌓는다."
+value = "3만 포인트"
+
+[[doc.fact]]
+key = "classic.refund_hop"
+article = "제5조"
+text = "신용카드 클래식 해지 때 연회비 반환은 카드회원 기본약관 제10조 제2항(10영업일 안)을 따른다."
+value = "제10조 제2항"
+hops = ["spc-11 제5조", "ter-04 제10조 ②"]
+
+[[doc]]
+id = "spc-12"
+kind = "특약"
+title = "여울 신용카드 프리미엄 특약"
+file = "fintech/terms-credit-card-premium.html"
+format = "html"
+number = "SPC-12"
+effective = "2025-09-01"
+owner = "카드사업팀"
+
+[[doc.fact]]
+key = "premium.earn"
+article = "제3조 ①"
+text = "신용카드 프리미엄은 1.5%를 쌓는다."
+value = "1.5%"
+
+[[doc.fact]]
+key = "premium.cap"
+article = "제3조 ②"
+text = "신용카드 프리미엄은 한 달에 10만 포인트까지 쌓는다."
+value = "10만 포인트"
+
+[[doc.fact]]
+key = "premium.lounge"
+article = "제3조 ③"
+text = "신용카드 프리미엄은 전월 실적 50만 원 이상이면 공항 라운지를 한 해 2회 쓸 수 있다."
+value = "한 해 2회"
+
+[[doc]]
+id = "spc-13"
+kind = "특약"
+title = "여울 해외송금 특약"
+file = "fintech/terms-overseas-remit.html"
+format = "html"
+number = "SPC-13"
+effective = "2026-03-16"
+owner = "외환서비스팀"
+
+[[doc.fact]]
+key = "remit.countries"
+article = "제2조 ①"
+text = "해외송금은 30개 나라의 은행 계좌로 보낼 수 있다."
+value = "30개 나라"
+
+[[doc.fact]]
+key = "remit.favorites"
+article = "제4조"
+text = "자주 보내는 곳은 10곳까지 저장할 수 있다."
+value = "10곳까지"
+
+[[doc]]
+id = "spc-14"
+kind = "특약"
+title = "여울 환전지갑 특약"
+file = "fintech/terms-fx-wallet.html"
+format = "html"
+number = "SPC-14"
+effective = "2025-06-01"
+owner = "외환서비스팀"
+
+[[doc.fact]]
+key = "wallet.currencies"
+article = "제2조"
+text = "환전지갑에는 12개 통화를 넣어 둘 수 있다."
+value = "12개 통화"
+
+[[doc.fact]]
+key = "wallet.no_interest"
+article = "제4조"
+text = "환전지갑의 외화에는 이자가 없다."
+value = "이자가 없다"
+
+[[doc]]
+id = "pds-01"
+kind = "상품설명서"
+title = "여울 하루통장 상품설명서"
+file = "fintech/haru-account-guide.pdf"
+format = "pdf"
+number = "PDS-01"
+effective = "2026-07-01"
+pages = 2
+
+[[doc.fact]]
+key = "haru.rate.1"
+article = "표 2"
+text = "하루통장 잔액 300만 원 이하 구간 금리는 연 1.80%다."
+value = "연 1.80%"
+table = "표 2"
+row = "300만 원 이하"
+col = "금리"
+effective = "2026-07-01"
+value_pages = [1, 2]
+
+[[doc.fact]]
+key = "haru.rate.2"
+article = "표 2"
+text = "하루통장 잔액 300만 원 초과 1,000만 원 이하 구간 금리는 연 1.20%다."
+value = "연 1.20%"
+table = "표 2"
+row = "300만 원 초과 1,000만 원 이하"
+col = "금리"
+effective = "2026-07-01"
+value_pages = [1]
+
+[[doc.fact]]
+key = "haru.rate.3"
+article = "표 2"
+text = "하루통장 잔액 1,000만 원 초과 구간 금리는 연 0.30%다."
+value = "연 0.30%"
+table = "표 2"
+row = "1,000만 원 초과"
+col = "금리"
+effective = "2026-07-01"
+value_pages = [1]
+
+[[doc.fact]]
+key = "haru.example"
+article = "4절"
+text = "하루통장에 500만 원을 30일 두면 세전 이자는 6,410원이다."
+value = "6,410원"
+value_pages = [1]
+
+[[doc]]
+id = "pds-02"
+kind = "상품설명서"
+title = "여울 정기예금 상품설명서"
+file = "fintech/fixed-deposit-guide.pdf"
+format = "pdf"
+number = "PDS-02"
+effective = "2026-10-01"
+pages = 2
+
+[[doc.fact]]
+key = "fixed.rate.6m"
+article = "표 2"
+text = "정기예금 6개월 기본금리는 연 2.85%다(2026-10-01부터)."
+value = "연 2.85%"
+table = "표 2"
+row = "6개월"
+col = "기본금리"
+effective = "2026-10-01"
+replaces = "연 3.00%"
+value_pages = [1]
+
+[[doc.fact]]
+key = "fixed.rate.12m"
+article = "표 2"
+text = "정기예금 12개월 기본금리는 연 3.10%다(2026-10-01부터)."
+value = "연 3.10%"
+table = "표 2"
+row = "12개월"
+col = "기본금리"
+effective = "2026-10-01"
+replaces = "연 3.30%"
+value_pages = [1]
+
+[[doc.fact]]
+key = "fixed.rate.24m"
+article = "표 2"
+text = "정기예금 24개월 기본금리는 연 3.00%다(2026-10-01부터)."
+value = "연 3.00%"
+table = "표 2"
+row = "24개월"
+col = "기본금리"
+effective = "2026-10-01"
+replaces = "연 3.15%"
+value_pages = [1]
+
+[[doc.fact]]
+key = "fixed.rate.36m"
+article = "표 2"
+text = "정기예금 36개월 기본금리는 연 2.95%다(2026-10-01부터)."
+value = "연 2.95%"
+table = "표 2"
+row = "36개월"
+col = "기본금리"
+effective = "2026-10-01"
+replaces = "연 3.05%"
+value_pages = [1]
+
+[[doc.fact]]
+key = "fixed.example"
+article = "5절"
+text = "정기예금에 1,000만 원을 12개월 맡기면 기본금리만으로 세전 이자 31만 원이다."
+value = "31만 원"
+value_pages = [1]
+
+[[doc]]
+id = "pds-03"
+kind = "상품설명서"
+title = "여울 정기예금 플러스 상품설명서"
+file = "fintech/fixed-deposit-plus-guide.pdf"
+format = "pdf"
+number = "PDS-03"
+effective = "2026-04-01"
+pages = 2
+
+[[doc.fact]]
+key = "plus.rate.6m"
+article = "표 2"
+text = "정기예금 플러스 6개월 기본금리는 연 3.05%다."
+value = "연 3.05%"
+table = "표 2"
+row = "6개월"
+col = "기본금리"
+value_pages = [1]
+
+[[doc.fact]]
+key = "plus.rate.12m"
+article = "표 2"
+text = "정기예금 플러스 12개월 기본금리는 연 3.50%다."
+value = "연 3.50%"
+table = "표 2"
+row = "12개월"
+col = "기본금리"
+value_pages = [1]
+
+[[doc.fact]]
+key = "plus.rate.24m"
+article = "표 2"
+text = "정기예금 플러스 24개월 기본금리는 연 3.30%다."
+value = "연 3.30%"
+table = "표 2"
+row = "24개월"
+col = "기본금리"
+value_pages = [1]
+
+[[doc.fact]]
+key = "plus.card_amount"
+article = "표 3"
+text = "정기예금 플러스 카드 우대는 체크카드 플러스 실적 월평균 30만 원 이상이어야 한다."
+value = "월평균 30만 원"
+table = "표 3"
+value_pages = [1]
+
+[[doc.fact]]
+key = "plus.example"
+article = "5절"
+text = "정기예금 플러스에 1,000만 원을 12개월 맡기면 기본금리만으로 세전 이자 35만 원이다."
+value = "35만 원"
+value_pages = [1]
+
+[[doc]]
+id = "pds-04"
+kind = "상품설명서"
+title = "여울 자유적금 상품설명서"
+file = "fintech/free-savings-guide.pdf"
+format = "pdf"
+number = "PDS-04"
+effective = "2026-01-01"
+pages = 2
+
+[[doc.fact]]
+key = "free.rate.12m"
+article = "표 2"
+text = "자유적금 12개월 기본금리는 연 3.40%다."
+value = "연 3.40%"
+table = "표 2"
+row = "12개월"
+col = "기본금리"
+value_pages = [1]
+
+[[doc.fact]]
+key = "free.rate.24m"
+article = "표 2"
+text = "자유적금 24개월 기본금리는 연 3.60%다."
+value = "연 3.60%"
+table = "표 2"
+row = "24개월"
+col = "기본금리"
+value_pages = [1]
+
+[[doc.fact]]
+key = "free.example"
+article = "4절"
+text = "자유적금에 매달 10만 원씩 12개월 넣으면 기본금리만으로 세전 이자 2만 2,100원이다."
+value = "2만 2,100원"
+value_pages = [1]
+
+[[doc]]
+id = "pds-05"
+kind = "상품설명서"
+title = "여울 26주적금 상품설명서"
+file = "fintech/savings-26w-guide.pdf"
+format = "pdf"
+number = "PDS-05"
+effective = "2026-11-01"
+pages = 2
+
+[[doc.fact]]
+key = "w26.base"
+article = "표 1"
+text = "26주적금 기본금리는 연 2.50%다."
+value = "연 2.50%"
+table = "표 1"
+row = "기본금리"
+value_pages = [1]
+
+[[doc.fact]]
+key = "w26.sum_10k"
+article = "표 2"
+text = "26주적금 첫 주 1만 원이면 원금 합계는 351만 원이다."
+value = "351만 원"
+table = "표 2"
+row = "1만 원"
+value_pages = [1]
+
+[[doc]]
+id = "pds-06"
+kind = "상품설명서"
+title = "여울 직장인 신용대출 상품설명서"
+file = "fintech/credit-loan-guide.pdf"
+format = "pdf"
+number = "PDS-06"
+effective = "2026-08-01"
+pages = 2
+
+[[doc.fact]]
+key = "credit.range"
+article = "표 1"
+text = "직장인 신용대출 금리는 연 5.20%~12.40%다."
+value = "연 5.20%~12.40%"
+table = "표 1"
+value_pages = [1]
+
+[[doc.fact]]
+key = "credit.prepay_rate"
+article = "표 1"
+text = "직장인 신용대출 중도상환수수료율은 0.50%다."
+value = "0.50%"
+table = "표 1"
+effective = "2026-08-01"
+replaces = "0.70%"
+value_pages = [1, 2]
+
+[[doc.fact]]
+key = "credit.discount"
+article = "2절"
+text = "직장인 신용대출은 급여 이체 연결 시 연 0.20%p를 깎아 준다."
+value = "연 0.20%p"
+value_pages = [1]
+
+[[doc.fact]]
+key = "credit.example"
+article = "표 2"
+text = "1,000만 원을 3년, 연 6.90%로 빌리면 매달 약 30만 8천 원을 갚는다."
+value = "약 30만 8천 원"
+table = "표 2"
+value_pages = [1]
+
+[[doc]]
+id = "pds-07"
+kind = "상품설명서"
+title = "여울 비상금대출 상품설명서"
+file = "fintech/emergency-loan-guide.pdf"
+format = "pdf"
+number = "PDS-07"
+effective = "2026-07-01"
+pages = 2
+
+[[doc.fact]]
+key = "mini.limit_pds"
+article = "표 1"
+text = "비상금대출 한도는 50만 원~500만 원이다."
+value = "50만 원~500만 원"
+table = "표 1"
+effective = "2026-07-01"
+replaces = "50만 원~300만 원"
+value_pages = [1]
+
+[[doc.fact]]
+key = "mini.range"
+article = "표 1"
+text = "비상금대출 금리는 연 6.50%~15.00%다."
+value = "연 6.50%~15.00%"
+table = "표 1"
+value_pages = [1]
+
+[[doc.fact]]
+key = "mini.example"
+article = "3절"
+text = "비상금대출 300만 원을 연 8.90%로 30일 쓰면 이자는 2만 1,945원이다."
+value = "2만 1,945원"
+value_pages = [1]
+
+[[doc]]
+id = "pds-08"
+kind = "상품설명서"
+title = "여울 갈아타기대출 상품설명서"
+file = "fintech/switch-loan-guide.pdf"
+format = "pdf"
+number = "PDS-08"
+effective = "2025-09-01"
+pages = 1
+
+[[doc.fact]]
+key = "switch.range"
+article = "표 1"
+text = "갈아타기대출 금리는 연 4.80%~11.90%다."
+value = "연 4.80%~11.90%"
+table = "표 1"
+value_pages = [1]
+
+[[doc.fact]]
+key = "switch.prepay_example"
+article = "2절"
+text = "갈아타기대출 5년 1,000만 원을 2년 뒤 갚으면 중도상환수수료는 7만 2천 원이다."
+value = "7만 2천 원"
+value_pages = [1]
+
+[[doc]]
+id = "pds-09"
+kind = "상품설명서"
+title = "여울 체크카드 상품설명서"
+file = "fintech/check-card-guide.pdf"
+format = "pdf"
+number = "PDS-09"
+effective = "2026-01-01"
+pages = 2
+
+[[doc.fact]]
+key = "check.fee"
+article = "표 2"
+text = "체크카드 연회비는 없다."
+value = "없음"
+table = "표 2"
+value_pages = [1]
+
+[[doc.fact]]
+key = "check.example"
+article = "4절"
+text = "체크카드로 국내에서 한 달 100만 원을 쓰면 3,000포인트가 쌓인다."
+value = "3,000포인트"
+value_pages = [1]
+
+[[doc]]
+id = "pds-10"
+kind = "상품설명서"
+title = "여울 체크카드 플러스 상품설명서"
+file = "fintech/check-card-plus-guide.pdf"
+format = "pdf"
+number = "PDS-10"
+effective = "2026-09-01"
+pages = 2
+
+[[doc.fact]]
+key = "cplus.perf_pds"
+article = "표 1"
+text = "체크카드 플러스 적립 조건은 전월 실적 20만 원 이상이다."
+value = "전월 실적 20만 원 이상"
+table = "표 1"
+effective = "2026-09-01"
+value_pages = [1]
+
+[[doc.fact]]
+key = "cplus.example"
+article = "4절"
+text = "체크카드 플러스로 300만 원을 써도 월 한도 때문에 1만 포인트까지 쌓인다."
+value = "1만 포인트(월 한도)"
+value_pages = [1]
+
+[[doc]]
+id = "pds-11"
+kind = "상품설명서"
+title = "여울 신용카드 클래식 상품설명서"
+file = "fintech/credit-card-classic-guide.pdf"
+format = "pdf"
+number = "PDS-11"
+effective = "2026-06-01"
+pages = 2
+
+[[doc.fact]]
+key = "classic.fee_dom"
+article = "표 2"
+text = "신용카드 클래식 국내 전용 연회비는 1만 원이다."
+value = "1만 원"
+table = "표 2"
+row = "국내 전용"
+value_pages = [1]
+
+[[doc.fact]]
+key = "classic.fee_intl"
+article = "표 2"
+text = "신용카드 클래식 해외 겸용 연회비는 1만 5천 원이다(2026-06-01부터)."
+value = "1만 5천 원"
+table = "표 2"
+row = "해외 겸용"
+effective = "2026-06-01"
+replaces = "1만 2천 원"
+value_pages = [1, 2]
+
+[[doc.fact]]
+key = "classic.example"
+article = "4절"
+text = "신용카드 클래식으로 400만 원을 쓰면 월 한도 때문에 3만 포인트가 쌓인다."
+value = "3만 포인트(월 한도)"
+value_pages = [1]
+
+[[doc]]
+id = "pds-12"
+kind = "상품설명서"
+title = "여울 신용카드 프리미엄 상품설명서"
+file = "fintech/credit-card-premium-guide.pdf"
+format = "pdf"
+number = "PDS-12"
+effective = "2025-09-01"
+pages = 2
+
+[[doc.fact]]
+key = "premium.fee_dom"
+article = "표 2"
+text = "신용카드 프리미엄 국내 전용 연회비는 9만 원이다."
+value = "9만 원"
+table = "표 2"
+row = "국내 전용"
+value_pages = [1]
+
+[[doc.fact]]
+key = "premium.fee_intl"
+article = "표 2"
+text = "신용카드 프리미엄 해외 겸용 연회비는 9만 5천 원이다."
+value = "9만 5천 원"
+table = "표 2"
+row = "해외 겸용"
+value_pages = [1]
+
+[[doc.fact]]
+key = "premium.example"
+article = "4절"
+text = "신용카드 프리미엄으로 100만 원을 쓰면 1만 5천 포인트가 쌓인다."
+value = "1만 5천 포인트"
+value_pages = [1]
+
+[[doc]]
+id = "pds-13"
+kind = "상품설명서"
+title = "여울 해외송금 상품설명서"
+file = "fintech/overseas-remit-guide.pdf"
+format = "pdf"
+number = "PDS-13"
+effective = "2026-03-16"
+pages = 2
+
+[[doc.fact]]
+key = "remit.fee_small"
+article = "표 2"
+text = "500달러 이하 해외송금 수수료는 2,500원이다(2026-03-16부터)."
+value = "2,500원"
+table = "표 2"
+row = "500달러 이하"
+col = "송금 수수료"
+effective = "2026-03-16"
+replaces = "3,000원"
+value_pages = [1, 2]
+
+[[doc.fact]]
+key = "remit.fee_mid"
+article = "표 2"
+text = "500달러 초과 3,000달러 이하 송금 수수료는 4,000원, 전신료는 3,000원이다."
+value = "4,000원"
+table = "표 2"
+row = "500달러 초과 3,000달러 이하"
+value_pages = [1]
+
+[[doc.fact]]
+key = "remit.fee_big"
+article = "표 2"
+text = "3,000달러 초과 5,000달러 이하 송금 수수료는 6,000원, 전신료는 5,000원이다."
+value = "6,000원"
+table = "표 2"
+row = "3,000달러 초과 5,000달러 이하"
+value_pages = [1]
+
+[[doc.fact]]
+key = "remit.example"
+article = "3절"
+text = "1,000달러를 보내면 송금 수수료와 전신료를 합쳐 7,000원을 낸다."
+value = "7,000원"
+value_pages = [1]
+
+[[doc]]
+id = "pds-14"
+kind = "상품설명서"
+title = "여울 환전지갑 상품설명서"
+file = "fintech/fx-wallet-guide.pdf"
+format = "pdf"
+number = "PDS-14"
+effective = "2025-06-01"
+pages = 1
+
+[[doc.fact]]
+key = "wallet.usd"
+article = "표 2"
+text = "환전지갑 미국 달러 환율 우대율은 100%다."
+value = "100%"
+table = "표 2"
+row = "미국 달러"
+value_pages = [1]
+
+[[doc.fact]]
+key = "wallet.jpy"
+article = "표 2"
+text = "환전지갑 일본 엔 환율 우대율은 90%다."
+value = "90%"
+table = "표 2"
+row = "일본 엔"
+value_pages = [1]
+
+[[doc.fact]]
+key = "wallet.other"
+article = "표 2"
+text = "환전지갑 그 밖의 통화 환율 우대율은 50%다."
+value = "50%"
+table = "표 2"
+row = "그 밖의 통화"
+value_pages = [1]
+
+[[doc.fact]]
+key = "wallet.reconvert"
+article = "2절"
+text = "환전지갑 재환전 수수료는 바꾸는 금액의 1.0%다."
+value = "1.0%"
+value_pages = [1]
+
+[[doc]]
+id = "rte-01"
+kind = "금리표"
+title = "수신상품 금리 안내"
+file = "fintech/rates-deposit.pdf"
+format = "pdf"
+number = "RTE-01"
+effective = "2026-11-01"
+owner = "수신상품팀"
+trap = "pdf-table"
+pages = 2
+
+[[doc.fact]]
+key = "rte.fixed.6m"
+article = "표 1"
+text = "여울 정기예금 6개월의 기본금리는 연 2.85%, 최고 금리는 연 3.15%다(수신상품 금리 안내)."
+value = "연 3.15%"
+table = "표 1"
+row = "여울 정기예금 · 6개월"
+col = "최고 금리"
+base = "연 2.85%"
+value_pages = [1]
+
+[[doc.fact]]
+key = "rte.fixed.12m"
+article = "표 1"
+text = "여울 정기예금 12개월의 기본금리는 연 3.10%, 최고 금리는 연 3.40%다(수신상품 금리 안내)."
+value = "연 3.40%"
+table = "표 1"
+row = "여울 정기예금 · 12개월"
+col = "최고 금리"
+base = "연 3.10%"
+value_pages = [1, 2]
+
+[[doc.fact]]
+key = "rte.fixed.24m"
+article = "표 1"
+text = "여울 정기예금 24개월의 기본금리는 연 3.00%, 최고 금리는 연 3.30%다(수신상품 금리 안내)."
+value = "연 3.30%"
+table = "표 1"
+row = "여울 정기예금 · 24개월"
+col = "최고 금리"
+base = "연 3.00%"
+value_pages = [1, 2]
+
+[[doc.fact]]
+key = "rte.fixed.36m"
+article = "표 1"
+text = "여울 정기예금 36개월의 기본금리는 연 2.95%, 최고 금리는 연 3.25%다(수신상품 금리 안내)."
+value = "연 3.25%"
+table = "표 1"
+row = "여울 정기예금 · 36개월"
+col = "최고 금리"
+base = "연 2.95%"
+value_pages = [1]
+
+[[doc.fact]]
+key = "rte.plus.6m"
+article = "표 1"
+text = "여울 정기예금 플러스 6개월의 기본금리는 연 3.05%, 최고 금리는 연 3.25%다(수신상품 금리 안내)."
+value = "연 3.25%"
+table = "표 1"
+row = "여울 정기예금 플러스 · 6개월"
+col = "최고 금리"
+base = "연 3.05%"
+value_pages = [1]
+
+[[doc.fact]]
+key = "rte.plus.12m"
+article = "표 1"
+text = "여울 정기예금 플러스 12개월의 기본금리는 연 3.50%, 최고 금리는 연 3.70%다(수신상품 금리 안내)."
+value = "연 3.70%"
+table = "표 1"
+row = "여울 정기예금 플러스 · 12개월"
+col = "최고 금리"
+base = "연 3.50%"
+value_pages = [1]
+
+[[doc.fact]]
+key = "rte.plus.24m"
+article = "표 1"
+text = "여울 정기예금 플러스 24개월의 기본금리는 연 3.30%, 최고 금리는 연 3.50%다(수신상품 금리 안내)."
+value = "연 3.50%"
+table = "표 1"
+row = "여울 정기예금 플러스 · 24개월"
+col = "최고 금리"
+base = "연 3.30%"
+value_pages = [1, 2]
+
+[[doc.fact]]
+key = "rte.free.12m"
+article = "표 1"
+text = "여울 자유적금 12개월의 기본금리는 연 3.40%, 최고 금리는 연 3.90%다(수신상품 금리 안내)."
+value = "연 3.90%"
+table = "표 1"
+row = "여울 자유적금 · 12개월"
+col = "최고 금리"
+base = "연 3.40%"
+value_pages = [2]
+
+[[doc.fact]]
+key = "rte.free.24m"
+article = "표 1"
+text = "여울 자유적금 24개월의 기본금리는 연 3.60%, 최고 금리는 연 4.10%다(수신상품 금리 안내)."
+value = "연 4.10%"
+table = "표 1"
+row = "여울 자유적금 · 24개월"
+col = "최고 금리"
+base = "연 3.60%"
+value_pages = [2]
+
+[[doc.fact]]
+key = "rte.w26.26w"
+article = "표 1"
+text = "여울 26주적금 26주의 기본금리는 연 2.50%, 최고 금리는 연 3.30%다(수신상품 금리 안내)."
+value = "연 3.30%"
+table = "표 1"
+row = "여울 26주적금 · 26주"
+col = "최고 금리"
+base = "연 2.50%"
+value_pages = [1, 2]
+
+[[doc.fact]]
+key = "rte.haru.t1"
+article = "표 1"
+text = "여울 하루통장 300만 원 이하의 기본금리는 연 1.80%, 최고 금리는 연 1.80%다(수신상품 금리 안내)."
+value = "연 1.80%"
+table = "표 1"
+row = "여울 하루통장 · 300만 원 이하"
+col = "최고 금리"
+base = "연 1.80%"
+value_pages = [2]
+
+[[doc.fact]]
+key = "rte.haru.t2"
+article = "표 1"
+text = "여울 하루통장 300만 원 초과 1,000만 원 이하의 기본금리는 연 1.20%, 최고 금리는 연 1.20%다(수신상품 금리 안내)."
+value = "연 1.20%"
+table = "표 1"
+row = "여울 하루통장 · 300만 원 초과 1,000만 원 이하"
+col = "최고 금리"
+base = "연 1.20%"
+value_pages = [2]
+
+[[doc.fact]]
+key = "rte.haru.t3"
+article = "표 1"
+text = "여울 하루통장 1,000만 원 초과의 기본금리는 연 0.30%, 최고 금리는 연 0.30%다(수신상품 금리 안내)."
+value = "연 0.30%"
+table = "표 1"
+row = "여울 하루통장 · 1,000만 원 초과"
+col = "최고 금리"
+base = "연 0.30%"
+value_pages = [1, 2]
+
+[[doc]]
+id = "rte-02"
+kind = "금리표"
+title = "대출금리·수수료 안내"
+file = "fintech/rates-loan.pdf"
+format = "pdf"
+number = "RTE-02"
+effective = "2026-08-01"
+owner = "여신상품팀"
+trap = "pdf-table-blank-cell"
+pages = 1
+
+[[doc.fact]]
+key = "rte.credit.b1"
+article = "표 1"
+text = "여울 직장인 신용대출 신용점수 900점 이상 금리는 연 5.20%다."
+value = "연 5.20%"
+table = "표 1"
+row = "여울 직장인 신용대출 · 900점 이상"
+col = "금리"
+value_pages = [1]
+
+[[doc.fact]]
+key = "rte.credit.b2"
+article = "표 1"
+text = "여울 직장인 신용대출 신용점수 800~899점 금리는 연 6.90%다."
+value = "연 6.90%"
+table = "표 1"
+row = "여울 직장인 신용대출 · 800~899점"
+col = "금리"
+value_pages = [1]
+
+[[doc.fact]]
+key = "rte.credit.b3"
+article = "표 1"
+text = "여울 직장인 신용대출 신용점수 700~799점 금리는 연 9.30%다."
+value = "연 9.30%"
+table = "표 1"
+row = "여울 직장인 신용대출 · 700~799점"
+col = "금리"
+value_pages = [1]
+
+[[doc.fact]]
+key = "rte.credit.b4"
+article = "표 1"
+text = "여울 직장인 신용대출 신용점수 600~699점 금리는 연 12.40%다."
+value = "연 12.40%"
+table = "표 1"
+row = "여울 직장인 신용대출 · 600~699점"
+col = "금리"
+value_pages = [1]
+
+[[doc.fact]]
+key = "rte.mini.b1"
+article = "표 1"
+text = "여울 비상금대출 신용점수 900점 이상 금리는 연 6.50%다."
+value = "연 6.50%"
+table = "표 1"
+row = "여울 비상금대출 · 900점 이상"
+col = "금리"
+value_pages = [1]
+
+[[doc.fact]]
+key = "rte.mini.b2"
+article = "표 1"
+text = "여울 비상금대출 신용점수 800~899점 금리는 연 8.90%다."
+value = "연 8.90%"
+table = "표 1"
+row = "여울 비상금대출 · 800~899점"
+col = "금리"
+value_pages = [1]
+
+[[doc.fact]]
+key = "rte.mini.b3"
+article = "표 1"
+text = "여울 비상금대출 신용점수 700~799점 금리는 연 11.70%다."
+value = "연 11.70%"
+table = "표 1"
+row = "여울 비상금대출 · 700~799점"
+col = "금리"
+value_pages = [1]
+
+[[doc.fact]]
+key = "rte.mini.b4"
+article = "표 1"
+text = "여울 비상금대출 신용점수 600~699점 금리는 연 15.00%다."
+value = "연 15.00%"
+table = "표 1"
+row = "여울 비상금대출 · 600~699점"
+col = "금리"
+value_pages = [1]
+
+[[doc.fact]]
+key = "rte.switch.b1"
+article = "표 1"
+text = "여울 갈아타기대출 신용점수 900점 이상 금리는 연 4.80%다."
+value = "연 4.80%"
+table = "표 1"
+row = "여울 갈아타기대출 · 900점 이상"
+col = "금리"
+value_pages = [1]
+
+[[doc.fact]]
+key = "rte.switch.b2"
+article = "표 1"
+text = "여울 갈아타기대출 신용점수 800~899점 금리는 연 6.30%다."
+value = "연 6.30%"
+table = "표 1"
+row = "여울 갈아타기대출 · 800~899점"
+col = "금리"
+value_pages = [1]
+
+[[doc.fact]]
+key = "rte.switch.b3"
+article = "표 1"
+text = "여울 갈아타기대출 신용점수 700~799점 금리는 연 8.70%다."
+value = "연 8.70%"
+table = "표 1"
+row = "여울 갈아타기대출 · 700~799점"
+col = "금리"
+value_pages = [1]
+
+[[doc.fact]]
+key = "rte.switch.b4"
+article = "표 1"
+text = "여울 갈아타기대출 신용점수 600~699점 금리는 연 11.90%다."
+value = "연 11.90%"
+table = "표 1"
+row = "여울 갈아타기대출 · 600~699점"
+col = "금리"
+value_pages = [1]
+
+[[doc.fact]]
+key = "rte.prepay.credit"
+article = "표 2"
+text = "직장인 신용대출 중도상환수수료율은 0.50%다(2026-08-01부터)."
+value = "0.50%"
+table = "표 2"
+row = "여울 직장인 신용대출"
+effective = "2026-08-01"
+replaces = "0.70%"
+value_pages = [1]
+
+[[doc.fact]]
+key = "rte.prepay.switch"
+article = "표 2"
+text = "갈아타기대출 중도상환수수료율은 1.20%다."
+value = "1.20%"
+table = "표 2"
+row = "여울 갈아타기대출"
+value_pages = [1]
+
+[[doc]]
+id = "rte-03"
+kind = "금리표"
+title = "수수료 안내"
+file = "fintech/fees.pdf"
+format = "pdf"
+number = "RTE-03"
+effective = "2026-03-16"
+owner = "디지털채널팀"
+trap = "pdf-table-blank-cell"
+pages = 1
+
+[[doc.fact]]
+key = "fee.transfer"
+article = "표 1"
+text = "다른 금융회사 이체는 월 30회 무료이고 넘으면 건당 500원이다."
+value = "월 30회"
+table = "표 1"
+row = "다른 금융회사로 이체"
+value_pages = [1]
+
+[[doc.fact]]
+key = "fee.atm"
+article = "표 1"
+text = "제휴 ATM 출금은 월 10회 무료이고 넘으면 건당 800원이다."
+value = "800원"
+table = "표 1"
+row = "제휴 ATM 출금"
+value_pages = [1]
+
+[[doc.fact]]
+key = "fee.cert"
+article = "표 1"
+text = "잔액 증명서 발급 수수료는 2,000원이다."
+value = "2,000원"
+table = "표 1"
+row = "잔액 증명서 발급"
+value_pages = [1]
+
+[[doc.fact]]
+key = "rte.remit.small"
+article = "표 2"
+text = "500달러 이하 해외송금 수수료는 2,500원이고 전신료는 면제다."
+value = "2,500원"
+table = "표 2"
+row = "500달러 이하"
+replaces = "3,000원"
+value_pages = [1]
+
+[[doc.fact]]
+key = "rte.remit.wire_mid"
+article = "표 2"
+text = "500달러 초과 3,000달러 이하 송금의 전신료는 3,000원이다."
+value = "3,000원"
+table = "표 2"
+row = "500달러 초과 3,000달러 이하"
+col = "전신료"
+value_pages = [1]
+
+[[doc]]
+id = "old-01"
+kind = "상품설명서"
+title = "여울 정기예금 상품설명서"
+file = "fintech/fixed-deposit-guide-2026-04.pdf"
+format = "pdf"
+number = "PDS-02"
+effective = "2026-04-01"
+version = "2026-04판"
+status = "superseded"
+superseded_by = "pds-02"
+pages = 2
+
+[[doc.fact]]
+key = "old.fixed.rate.6m"
+article = "표 2"
+text = "(옛 판) 정기예금 6개월 기본금리는 연 3.00%였다(2026-09-30까지)."
+value = "연 3.00%"
+table = "표 2"
+row = "6개월"
+status = "superseded"
+superseded_by = "fixed.rate.6m"
+value_pages = [1]
+
+[[doc.fact]]
+key = "old.fixed.rate.12m"
+article = "표 2"
+text = "(옛 판) 정기예금 12개월 기본금리는 연 3.30%였다(2026-09-30까지)."
+value = "연 3.30%"
+table = "표 2"
+row = "12개월"
+status = "superseded"
+superseded_by = "fixed.rate.12m"
+value_pages = [1]
+
+[[doc.fact]]
+key = "old.fixed.rate.24m"
+article = "표 2"
+text = "(옛 판) 정기예금 24개월 기본금리는 연 3.15%였다(2026-09-30까지)."
+value = "연 3.15%"
+table = "표 2"
+row = "24개월"
+status = "superseded"
+superseded_by = "fixed.rate.24m"
+value_pages = [1]
+
+[[doc.fact]]
+key = "old.fixed.rate.36m"
+article = "표 2"
+text = "(옛 판) 정기예금 36개월 기본금리는 연 3.05%였다(2026-09-30까지)."
+value = "연 3.05%"
+table = "표 2"
+row = "36개월"
+status = "superseded"
+superseded_by = "fixed.rate.36m"
+value_pages = [1]
+
+[[doc.fact]]
+key = "old.fixed.example"
+article = "5절"
+text = "(옛 판) 정기예금 1,000만 원 12개월 기본금리 이자 33만 원"
+value = "33만 원"
+status = "superseded"
+superseded_by = "fixed.example"
+value_pages = [1]
+
+[[doc]]
+id = "old-02"
+kind = "상품설명서"
+title = "여울 비상금대출 상품설명서"
+file = "fintech/emergency-loan-guide-2026-03.pdf"
+format = "pdf"
+number = "PDS-07"
+effective = "2026-03-01"
+version = "2026-03판"
+status = "superseded"
+superseded_by = "pds-07"
+pages = 1
+
+[[doc.fact]]
+key = "old.mini.limit"
+article = "표 1"
+text = "(옛 판) 비상금대출 한도는 50만 원~300만 원이었다(2026-06-30까지)."
+value = "50만 원~300만 원"
+table = "표 1"
+status = "superseded"
+superseded_by = "mini.limit_pds"
+value_pages = [1]
+
+[[doc]]
+id = "old-03"
+kind = "상품설명서"
+title = "여울 해외송금 상품설명서"
+file = "fintech/overseas-remit-guide-2026-01.pdf"
+format = "pdf"
+number = "PDS-13"
+effective = "2026-01-02"
+version = "2026-01판"
+status = "superseded"
+superseded_by = "pds-13"
+pages = 2
+
+[[doc.fact]]
+key = "old.remit.fee_small"
+article = "표 2"
+text = "(옛 판) 500달러 이하 해외송금 수수료는 3,000원이었다(2026-03-15까지)."
+value = "3,000원"
+table = "표 2"
+row = "500달러 이하"
+status = "superseded"
+superseded_by = "remit.fee_small"
+value_pages = [1]
+
+[[doc.fact]]
+key = "old.remit.example"
+article = "3절"
+text = "(옛 판) 400달러 송금 때 3,000원"
+value = "3,000원"
+status = "superseded"
+superseded_by = "remit.example"
+value_pages = [1]
+
+[[doc]]
+id = "faq-01"
+kind = "FAQ"
+title = "예금·통장 자주 묻는 질문"
+file = "fintech/faq-deposit.html"
+format = "html"
+updated = "2026-05-10"
+owner = "고객경험팀"
+
+[[doc.fact]]
+key = "faq.after"
+article = ""
+text = "만기 후 1개월 이내는 기본금리의 50%"
+value = "기본금리의 50%"
+
+[[doc.fact]]
+key = "faq.haru.rate"
+article = ""
+text = "(FAQ 옛 값) 하루통장 300만 원 이하 금리 연 2.00%"
+value = "연 2.00%"
+status = "superseded"
+superseded_by = "haru.rate.1"
+
+[[doc.fact]]
+key = "faq.fixed.12"
+article = ""
+text = "(FAQ 옛 값) 정기예금 12개월 기본금리 연 3.30%"
+value = "연 3.30%"
+status = "superseded"
+superseded_by = "fixed.rate.12m"
+
+[[doc.fact]]
+key = "faq.early"
+article = ""
+text = "중도해지 이율은 수신거래 기본약관 제11조를 따른다."
+value = "제11조"
+
+[[doc.fact]]
+key = "faq.plus.diff"
+article = ""
+text = "정기예금 플러스는 처음 가입하는 사람만, 3,000만 원까지 가입한다."
+value = "3,000만 원까지"
+
+[[doc]]
+id = "faq-02"
+kind = "FAQ"
+title = "적금 자주 묻는 질문"
+file = "fintech/faq-savings.html"
+format = "html"
+updated = "2026-09-02"
+owner = "고객경험팀"
+
+[[doc.fact]]
+key = "faq.w26.bonus"
+article = ""
+text = "(FAQ 옛 값) 26주적금 완주 우대 연 1.00%p"
+value = "연 1.00%p"
+status = "superseded"
+superseded_by = "w26.bonus"
+
+[[doc.fact]]
+key = "faq.free.n"
+article = ""
+text = "자유적금은 세 계좌까지"
+value = "세 계좌까지"
+
+[[doc.fact]]
+key = "faq.free.bonus"
+article = ""
+text = "자유적금 우대 최고 연 0.50%p"
+value = "연 0.50%p"
+
+[[doc.fact]]
+key = "faq.retry"
+article = ""
+text = "자동이체 실패 시 같은 주 일요일 23시까지 다시 출금한다."
+value = "일요일 23시까지"
+
+[[doc]]
+id = "faq-03"
+kind = "FAQ"
+title = "대출 한도·금리 자주 묻는 질문"
+file = "fintech/faq-loan.html"
+format = "html"
+updated = "2026-06-01"
+owner = "고객경험팀"
+
+[[doc.fact]]
+key = "faq.loan.review"
+article = ""
+text = "심사 결과는 다음 영업일 18시까지"
+value = "18시까지"
+
+[[doc.fact]]
+key = "faq.rate_cut"
+article = ""
+text = "금리 인하 요구 결과는 10영업일 안에"
+value = "10영업일"
+
+[[doc.fact]]
+key = "faq.mini.extend"
+article = ""
+text = "비상금대출 연장은 신용점수 600점 이상"
+value = "600점"
+
+[[doc.fact]]
+key = "faq.credit.range"
+article = ""
+text = "직장인 신용대출 금리 연 5.20%~12.40%"
+value = "연 5.20%"
+
+[[doc.fact]]
+key = "faq.switch.limit"
+article = ""
+text = "갈아타기대출 최대 1억 원"
+value = "1억 원"
+
+[[doc.fact]]
+key = "faq.mini.limit"
+article = ""
+text = "(FAQ 옛 값) 비상금대출 최대 300만 원"
+value = "300만 원"
+status = "superseded"
+superseded_by = "mini.limit"
+
+[[doc]]
+id = "faq-04"
+kind = "FAQ"
+title = "중도상환·연체 자주 묻는 질문"
+file = "fintech/faq-repay.html"
+format = "html"
+updated = "2026-06-01"
+owner = "고객경험팀"
+
+[[doc.fact]]
+key = "faq.mini.prepay"
+article = ""
+text = "비상금대출 중도상환수수료 없음"
+value = "수수료를 받지 않습니다"
+
+[[doc.fact]]
+key = "faq.switch.prepay"
+article = ""
+text = "갈아타기대출 중도상환수수료율 1.20%"
+value = "1.20%"
+
+[[doc.fact]]
+key = "faq.late"
+article = ""
+text = "연체 이자율은 약정 금리 + 연 3.00%p, 최고 연 15.00%"
+value = "연 3.00%p"
+
+[[doc.fact]]
+key = "faq.credit.prepay"
+article = ""
+text = "(FAQ 옛 값) 직장인 신용대출 중도상환수수료율 0.70%"
+value = "0.70%"
+status = "superseded"
+superseded_by = "rte.prepay.credit"
+
+[[doc.fact]]
+key = "faq.accel"
+article = ""
+text = "이자 2개월 이상 연체 시 남은 대출금 상환"
+value = "2개월 이상"
+
+[[doc]]
+id = "faq-05"
+kind = "FAQ"
+title = "카드 연회비·실적 자주 묻는 질문"
+file = "fintech/faq-card.html"
+format = "html"
+updated = "2026-04-02"
+owner = "고객경험팀"
+
+[[doc.fact]]
+key = "faq.payday"
+article = ""
+text = "결제일은 한 해 두 번까지 변경"
+value = "두 번까지"
+
+[[doc.fact]]
+key = "faq.perf.exclude"
+article = ""
+text = "교통 요금은 실적에서 뺀다"
+value = "대중교통·택시 요금"
+
+[[doc.fact]]
+key = "faq.lost"
+article = ""
+text = "분실 신고일부터 거꾸로 60일 보상"
+value = "60일"
+
+[[doc.fact]]
+key = "faq.classic.fee"
+article = ""
+text = "(FAQ 옛 값) 신용카드 클래식 해외 겸용 1만 2천 원"
+value = "1만 2천 원"
+status = "superseded"
+superseded_by = "classic.fee_intl"
+
+[[doc.fact]]
+key = "faq.premium.fee"
+article = ""
+text = "프리미엄 해외 겸용 9만 5천 원"
+value = "9만 5천 원"
+
+[[doc.fact]]
+key = "faq.cplus.perf"
+article = ""
+text = "(FAQ 옛 값) 체크카드 플러스 전월 실적 30만 원 이상"
+value = "30만 원 이상"
+status = "superseded"
+superseded_by = "cplus.perf"
+
+[[doc]]
+id = "faq-06"
+kind = "FAQ"
+title = "포인트 자주 묻는 질문"
+file = "fintech/faq-points.html"
+format = "html"
+updated = "2026-09-10"
+owner = "고객경험팀"
+
+[[doc.fact]]
+key = "faq.point.expire"
+article = ""
+text = "포인트 유효기간 5년"
+value = "5년"
+
+[[doc.fact]]
+key = "faq.cplus.cap"
+article = ""
+text = "체크카드 플러스 월 1만 포인트"
+value = "1만 포인트"
+
+[[doc]]
+id = "faq-07"
+kind = "FAQ"
+title = "해외송금 자주 묻는 질문"
+file = "fintech/faq-remit.html"
+format = "html"
+updated = "2026-02-10"
+owner = "고객경험팀"
+
+[[doc.fact]]
+key = "faq.remit.small"
+article = ""
+text = "(FAQ 옛 값) 500달러 이하 송금 수수료 3,000원"
+value = "3,000원"
+status = "superseded"
+superseded_by = "remit.fee_small"
+
+[[doc.fact]]
+key = "faq.remit.time"
+article = ""
+text = "도착까지 1~3영업일"
+value = "1~3영업일"
+
+[[doc.fact]]
+key = "faq.remit.limit"
+article = ""
+text = "1회 5,000달러"
+value = "5,000달러"
+
+[[doc.fact]]
+key = "faq.remit.proof"
+article = ""
+text = "유학비는 재학 증명서"
+value = "재학 증명서"
+
+[[doc]]
+id = "faq-08"
+kind = "FAQ"
+title = "환전지갑 자주 묻는 질문"
+file = "fintech/faq-wallet.html"
+format = "html"
+updated = "2026-03-20"
+owner = "고객경험팀"
+
+[[doc.fact]]
+key = "faq.wallet.cap"
+article = ""
+text = "환전지갑 200만 원어치"
+value = "200만 원"
+
+[[doc.fact]]
+key = "faq.wallet.n"
+article = ""
+text = "환전지갑 12개 통화"
+value = "12개 통화"
+
+[[doc.fact]]
+key = "faq.wallet.jpy"
+article = ""
+text = "엔화 우대 90%"
+value = "90%"
+
+[[doc.fact]]
+key = "faq.wallet.re"
+article = ""
+text = "재환전 수수료 1.0%"
+value = "1.0%"
+
+[[doc]]
+id = "faq-09"
+kind = "FAQ"
+title = "이체·보안 자주 묻는 질문"
+file = "fintech/faq-security.html"
+format = "html"
+updated = "2026-01-15"
+owner = "고객경험팀"
+
+[[doc.fact]]
+key = "faq.fee.transfer"
+article = ""
+text = "31회째부터 건당 500원"
+value = "500원"
+
+[[doc.fact]]
+key = "faq.eft.lock"
+article = ""
+text = "연속 5회 틀리면 잠김"
+value = "5회"
+
+[[doc.fact]]
+key = "faq.eft.limit"
+article = ""
+text = "OTP 등록 시 1일 5,000만 원"
+value = "5,000만 원"
+
+[[doc]]
+id = "faq-10"
+kind = "FAQ"
+title = "우대금리 자주 묻는 질문"
+file = "fintech/faq-bonus.html"
+format = "html"
+updated = "2026-10-20"
+owner = "고객경험팀"
+
+[[doc.fact]]
+key = "faq.bonus.maturity"
+article = ""
+text = "우대금리는 만기 해지 때만"
+value = "만기에 해지할 때만"
+
+[[doc.fact]]
+key = "faq.bonus.card"
+article = ""
+text = "카드 실적 월평균 20만 원"
+value = "월평균 20만 원"
+
+[[doc.fact]]
+key = "faq.bonus.mkt"
+article = ""
+text = "마케팅 수신 동의 우대 연 0.05%p"
+value = "연 0.05%p"
+
+[[doc]]
+id = "ntc-01"
+kind = "공지"
+title = "정기예금 기본금리 변경 안내"
+file = "fintech/notice-fixed-rate.md"
+format = "md"
+number = "NTC-2026-01"
+notice_date = "2026-09-15"
+effective = "2026-10-01"
+
+[[doc.fact]]
+key = "ntc.fixed.12"
+article = ""
+text = "12개월 기본금리가 연 3.30%에서 연 3.10%로 바뀐다."
+value = "연 3.10%"
+effective = "2026-10-01"
+
+[[doc.fact]]
+key = "ntc.fixed.12.date"
+article = ""
+text = "정기예금 기본금리 변경 안내: 2026-10-01부터 적용한다."
+value = "2026-10-01"
+
+[[doc]]
+id = "ntc-02"
+kind = "공지"
+title = "하루통장 금리 변경 안내"
+file = "fintech/notice-haru-rate.md"
+format = "md"
+number = "NTC-2026-02"
+notice_date = "2026-06-20"
+effective = "2026-07-01"
+
+[[doc.fact]]
+key = "ntc.haru"
+article = ""
+text = "하루통장 300만 원 이하 금리가 연 1.80%로 바뀐다."
+value = "연 1.80%"
+effective = "2026-07-01"
+
+[[doc.fact]]
+key = "ntc.haru.date"
+article = ""
+text = "하루통장 금리 변경 안내: 2026-07-01부터 적용한다."
+value = "2026-07-01"
+
+[[doc]]
+id = "ntc-03"
+kind = "공지"
+title = "비상금대출 한도 확대 안내"
+file = "fintech/notice-mini-limit.md"
+format = "md"
+number = "NTC-2026-03"
+notice_date = "2026-06-15"
+effective = "2026-07-01"
+
+[[doc.fact]]
+key = "ntc.mini"
+article = ""
+text = "비상금대출 최대 한도가 500만 원으로 오른다."
+value = "500만 원"
+effective = "2026-07-01"
+
+[[doc.fact]]
+key = "ntc.mini.date"
+article = ""
+text = "비상금대출 한도 확대 안내: 2026-07-01부터 적용한다."
+value = "2026-07-01"
+
+[[doc]]
+id = "ntc-04"
+kind = "공지"
+title = "직장인 신용대출 중도상환수수료율 인하 안내"
+file = "fintech/notice-credit-prepay.md"
+format = "md"
+number = "NTC-2026-04"
+notice_date = "2026-07-10"
+effective = "2026-08-01"
+
+[[doc.fact]]
+key = "ntc.credit"
+article = ""
+text = "직장인 신용대출 중도상환수수료율이 0.50%로 내린다. 8월 1일 전 대출도 8월 1일 뒤 갚으면 0.50%다."
+value = "0.50%"
+effective = "2026-08-01"
+
+[[doc.fact]]
+key = "ntc.credit.date"
+article = ""
+text = "직장인 신용대출 중도상환수수료율 인하 안내: 2026-08-01부터 적용한다."
+value = "2026-08-01"
+
+[[doc]]
+id = "ntc-05"
+kind = "공지"
+title = "신용카드 클래식 해외 겸용 연회비 변경 안내"
+file = "fintech/notice-classic-fee.md"
+format = "md"
+number = "NTC-2026-05"
+notice_date = "2026-05-01"
+effective = "2026-06-01"
+
+[[doc.fact]]
+key = "ntc.classic"
+article = ""
+text = "클래식 해외 겸용 연회비가 1만 5천 원으로 바뀐다."
+value = "1만 5천 원"
+effective = "2026-06-01"
+
+[[doc.fact]]
+key = "ntc.classic.date"
+article = ""
+text = "신용카드 클래식 해외 겸용 연회비 변경 안내: 2026-06-01부터 적용한다."
+value = "2026-06-01"
+
+[[doc]]
+id = "ntc-06"
+kind = "공지"
+title = "체크카드 플러스 적립 조건 완화 안내"
+file = "fintech/notice-check-plus.md"
+format = "md"
+number = "NTC-2026-06"
+notice_date = "2026-08-20"
+effective = "2026-09-01"
+
+[[doc.fact]]
+key = "ntc.cplus"
+article = ""
+text = "체크카드 플러스 전월 실적 기준이 20만 원 이상으로 낮아진다."
+value = "20만 원 이상"
+effective = "2026-09-01"
+
+[[doc.fact]]
+key = "ntc.cplus.date"
+article = ""
+text = "체크카드 플러스 적립 조건 완화 안내: 2026-09-01부터 적용한다."
+value = "2026-09-01"
+
+[[doc]]
+id = "ntc-07"
+kind = "공지"
+title = "해외송금 수수료 인하 안내"
+file = "fintech/notice-remit-fee.md"
+format = "md"
+number = "NTC-2026-07"
+notice_date = "2026-03-02"
+effective = "2026-03-16"
+
+[[doc.fact]]
+key = "ntc.remit"
+article = ""
+text = "500달러 이하 해외송금 수수료가 2,500원으로 내린다."
+value = "2,500원"
+effective = "2026-03-16"
+
+[[doc.fact]]
+key = "ntc.remit.date"
+article = ""
+text = "해외송금 수수료 인하 안내: 2026-03-16부터 적용한다."
+value = "2026-03-16"
+
+[[doc]]
+id = "ntc-08"
+kind = "공지"
+title = "26주적금 완주 우대금리 변경 안내"
+file = "fintech/notice-26w-bonus.md"
+format = "md"
+number = "NTC-2026-08"
+notice_date = "2026-10-05"
+effective = "2026-11-01"
+
+[[doc.fact]]
+key = "ntc.w26"
+article = ""
+text = "26주적금 완주 우대금리가 연 0.80%p로 바뀐다. 11월 1일 전 가입분은 연 1.00%p 그대로다."
+value = "연 0.80%p"
+effective = "2026-11-01"
+
+[[doc.fact]]
+key = "ntc.w26.date"
+article = ""
+text = "26주적금 완주 우대금리 변경 안내: 2026-11-01부터 적용한다."
+value = "2026-11-01"
+
+[[doc]]
+id = "gde-01"
+kind = "안내"
+title = "금리 읽는 법과 우대금리 공통 안내"
+file = "fintech/guide-rates.md"
+format = "md"
+number = "GDE-01"
+updated = "2026-10-20"
+owner = "수신상품팀"
+
+[[doc.fact]]
+key = "gde.pp"
+article = ""
+text = "연 3.10%에 연 0.30%p를 더하면 연 3.40%다."
+value = "연 3.40%"
+
+[[doc.fact]]
+key = "gde.fixed_keep"
+article = ""
+text = "정기예금과 적금은 가입할 때의 금리를 만기까지 준다."
+value = "만기까지"
+
+[[doc]]
+id = "gde-02"
+kind = "안내"
+title = "연체와 신용점수 안내"
+file = "fintech/guide-late.md"
+format = "md"
+number = "GDE-02"
+updated = "2026-08-01"
+owner = "여신상품팀"
+
+[[doc.fact]]
+key = "gde.late_5d"
+article = ""
+text = "연체가 5영업일 넘게 이어지면 신용점수에 불리할 수 있다."
+value = "5영업일"
+
+[[doc.fact]]
+key = "gde.remind"
+article = ""
+text = "갚을 날 3일 전과 당일 아침 9시에 알림을 보낸다."
+value = "3일 전"
+
+[[doc]]
+id = "gde-03"
+kind = "안내"
+title = "중도해지 이율 쉽게 보기"
+file = "fintech/guide-early-termination.md"
+format = "md"
+number = "GDE-03"
+updated = "2026-10-20"
+owner = "수신상품팀"
+
+[[doc.fact]]
+key = "gde.early.20d"
+article = "표 1"
+text = "정기예금 12개월 1,000만 원을 20일 만에 해지하면 세전 이자는 547원이다."
+value = "547원"
+table = "표 1"
+row = "20일"
+hops = ["spc-02 제6조", "ter-02 제11조 ②", "pds-02 표 2"]
+
+[[doc.fact]]
+key = "gde.early.60d"
+article = "표 1"
+text = "정기예금 12개월 1,000만 원을 60일 만에 해지하면 세전 이자는 5,095원이다."
+value = "5,095원"
+table = "표 1"
+row = "60일"
+hops = ["spc-02 제6조", "ter-02 제11조 ②", "pds-02 표 2"]
+
+[[doc.fact]]
+key = "gde.early.120d"
+article = "표 1"
+text = "정기예금 12개월 1,000만 원을 120일 만에 해지하면 세전 이자는 30,575원이다."
+value = "30,575원"
+table = "표 1"
+row = "120일"
+hops = ["spc-02 제6조", "ter-02 제11조 ②", "pds-02 표 2"]
+
+[[doc.fact]]
+key = "gde.early.240d"
+article = "표 1"
+text = "정기예금 12개월 1,000만 원을 240일 만에 해지하면 세전 이자는 101,917원이다."
+value = "101,917원"
+table = "표 1"
+row = "240일"
+hops = ["spc-02 제6조", "ter-02 제11조 ②", "pds-02 표 2"]
+
+[[doc.fact]]
+key = "gde.early.300d"
+article = "표 1"
+text = "정기예금 12개월 1,000만 원을 300일 만에 해지하면 세전 이자는 178,356원이다."
+value = "178,356원"
+table = "표 1"
+row = "300일"
+hops = ["spc-02 제6조", "ter-02 제11조 ②", "pds-02 표 2"]
+
+[[doc]]
+id = "gde-04"
+kind = "안내"
+title = "해외송금 처음 보내기"
+file = "fintech/guide-remit.html"
+format = "html"
+number = "GDE-04"
+updated = "2026-03-16"
+owner = "외환서비스팀"
+
+[[doc.fact]]
+key = "gde.remit.1000"
+article = ""
+text = "1,000달러 송금 때 수수료와 전신료 합계는 7,000원이다."
+value = "7,000원"
+hops = ["gde-04", "rte-03 표 2"]
+
+[[doc.fact]]
+key = "gde.remit.no_fx"
+article = ""
+text = "해외송금에는 환율 우대가 없다."
+value = "환율 우대가 없다"

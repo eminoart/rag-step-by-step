@@ -1,0 +1,35 @@
+# 모델별 단가: 100만 토큰당 미국 달러, 유료 Standard 등급
+# 확인한 날: 2026-12-11
+# 출처: https://aistudio.google.com/docs/pricing
+# 가격은 자주 바뀐다. 바뀌면 이 파일 한 곳만 고친다.
+# 무료 등급으로 써도 "유료였다면 얼마"를 보려고 유료 단가로 계산한다.
+
+[models."gemini-3.5-flash-lite"]
+input = 0.30
+output = 2.50  # 생각 토큰 포함
+
+[models."gemini-3.8-flash"]
+input = 0.75  # 2027-01-01부터 1.50
+output = 3.75  # 2027-01-01부터 7.50
+
+# 정해진 날부터 바뀌는 단가(10장부터 비용 표에 두 열로 찍는다)
+[from."2027-01-01".models."gemini-3.8-flash"]
+input = 1.50
+output = 7.50
+
+[models."gemini-embedding-2"]
+input = 0.20  # 텍스트 입력
+output = 0.0
+
+# 6장 두 번째 채점자(OpenAI). 확인한 날: 2026-12-11
+# 출처: https://developers.openai.com/api/docs/pricing (Standard,
+# 입력 272K 토큰 이하). 출력에 추론(reasoning) 토큰 포함
+[models."gpt-6.2-sol"]
+input = 2.00
+output = 10.00
+
+# 7장 세 번째 모델(사람 표본 10건 라벨). 확인한 날: 2026-12-11
+# 출처: 위 OpenAI 가격 페이지(Standard, 입력 272K 토큰 이하)
+[models."gpt-6.2-astra"]
+input = 8.00
+output = 40.00
