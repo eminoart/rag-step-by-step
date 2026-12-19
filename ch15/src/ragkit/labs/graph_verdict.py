@@ -38,7 +38,7 @@ def counts(items) -> str:
 def score_table(runs: list[CellRun]) -> None:
     print("| 칸 | 다중 홉 근거 전부 회수 | 다중 홉 정답성 | 다중 홉 충실도"
           " | 단일 홉 근거 전부 회수 | 단일 홉 정답성 | 단일 홉 충실도 |"
-          " 답 없음 거절률 | 조각 수 |")
+          " 답 없음 거절률 | 청크 수 |")
     print("|---|---|---|---|---|---|---|---|---|")
     for run in runs:
         cells = [mean(run, m, k) for k in (MULTI, SINGLE)
@@ -116,7 +116,7 @@ def main() -> None:
     check_traces(runs, len(setup.items))
     print(f"[평가 세트] {setup.meta['name']} {len(setup.items)}문항("
           f"{counts(setup.items)}), 칸 {len(runs)}개, k={rules.K}, 시작 "
-          f"{rules.START_K}, 다시 고르기 {rules.EXPAND_CAP}, 상한 "
+          f"{rules.START_K}, 코사인 재선별 {rules.EXPAND_CAP}, 상한 "
           f"{rules.NAIVE_MAX}")
     score_table(runs)
     print("  근거 조문 전부 회수 = 근거 조문이 모두 컨텍스트에 들어옴(0/1). "

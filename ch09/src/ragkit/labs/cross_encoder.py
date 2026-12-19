@@ -5,7 +5,7 @@ uv run python -m ragkit.labs.cross_encoder          # 캐시 재생
 uv run python -m ragkit.labs.cross_encoder --live   # 리랭커 A를 직접
 
 8장 첫 장면의 f089(체크카드 질문에 형제 상품이 1위)를 다시 본다.
-하이브리드 RRF 상위 10개마다 뜻 검색 점수(질문 벡터·청크 벡터의 내적)와
+하이브리드 RRF 상위 10개마다 벡터 검색 점수(질문 벡터·청크 벡터의 내적)와
 리랭커 A 점수(질문과 청크를 함께 읽음)를 찍고, A 점수로 다시 줄 세운다.
 끝에 '청크 전부를 크로스 인코더로 읽으면' 몇 쌍인지 센다.
 """
@@ -38,7 +38,7 @@ def main() -> None:
     after = {n: rank for rank, (n, _) in enumerate(new, 1)}
     print(f"[질문] {item.id} {item.question}")
     print(f"  정답 문서 {', '.join(sorted(gold))}")
-    print("| RRF 순위 | 청크 | 뜻 점수 | A 점수 | A 순위 |")
+    print("| RRF 순위 | 청크 | 벡터 점수 | A 점수 | A 순위 |")
     print("|---|---|---|---|---|")
     for rank, (n, _) in enumerate(pool, 1):
         c = chunks[n]

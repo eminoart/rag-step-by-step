@@ -1,7 +1,7 @@
 """13장 실습이 같이 쓰는 준비: 기준 파이프라인을 추적하며 돌리기.
 
-기준선 = 12장 3부 최종 칸: 뜻 검색(gemini-embedding-2 3,072차원),
-structure-500, 판 필터(질문에 판이 있으면 그 판만, 없으면 최신 판만),
+기준선 = 12장 3부 최종 칸: 벡터 검색(gemini-embedding-2 3,072차원),
+structure-500, 버전 필터(질문에 버전이 있으면 그 버전만, 없으면 최신 버전만),
 전수 검색, 상위 5개로 답 ③ 구조화 출력. 공급자를 바꿀 때는 생성만
 바꾸고 질의 임베딩·검색은 그대로 둔다.
 
@@ -119,7 +119,7 @@ class Pipeline:
             with t.span("embed", log):
                 fresh = embed_texts(self.embed, [question], "query")
             # 실측 때는 임베딩을 실제로 불러 시간을 재되, 검색에는 캐시
-            # 벡터(vector)를 써서 공급자마다 같은 조각을 받게 한다
+            # 벡터(vector)를 써서 공급자마다 같은 청크를 받게 한다
             query = normalize(fresh)[0] if vector is None else vector
             with t.span("search"):
                 hits = self.search(question, query)

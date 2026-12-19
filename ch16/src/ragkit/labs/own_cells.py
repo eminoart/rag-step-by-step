@@ -1,7 +1,7 @@
 """16장 끝 '내 문서로 보고서 한 줄까지': 기준선과 바꾼 설정 하나.
 
-기준선 = 2부 기본(조항 구조 500, 뜻 검색, gemini-embedding-2, 상위 10).
-내 문서(.md·.txt)에는 판 정보가 없어 '최신 판만 검색'은 뺀다.
+기준선 = 2부 기본(조항 구조 500, 벡터 검색, gemini-embedding-2, 상위 10).
+내 문서(.md·.txt)에는 버전 정보가 없어 '최신 버전만 검색'은 뺀다.
 바꿀 설정은 책에서 잰 것 가운데 하나만 고른다(CHANGES).
 검색 지표만 잰다(답·채점 없음). 그래서 드는 것은 임베딩 호출뿐이다.
 """
@@ -33,7 +33,7 @@ TOKENS_PER_CHAR = 0.72  # 임베딩 토큰 / 글자 수(7장 실측)
 class Cell:
     name: str
     chunks: ChunkConfig = ChunkConfig("structure")
-    hybrid: bool = False  # 뜻 검색 + BM25(품사 고르기)를 RRF로 섞기
+    hybrid: bool = False  # 벡터 검색 + BM25(품사 고르기)를 RRF로 섞기
 
 
 BASELINE = Cell("기준선(2부 기본)")
@@ -45,7 +45,7 @@ CHANGES = {
 
 
 def as_docs(docs) -> list[Doc]:
-    """own_docs가 읽은 문서에 빈 문서 정보를 붙인다(청킹이 읽음)."""
+    """own_docs가 읽은 문서에 빈 메타데이터를 붙인다(청킹이 읽음)."""
     return [Doc(d.id, d.title, d.text, {}) for d in docs]
 
 

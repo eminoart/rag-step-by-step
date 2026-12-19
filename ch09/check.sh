@@ -249,7 +249,7 @@ grep -qF "[v0 답 없음 10문항] 거절 8, 답함 2" <<<"$out"
 grep -qF "API 0회" <<<"$out"
 
 q06="올해 연차 8개 남았는데 내년으로 다 넘어가요?"
-echo "== 5장 2·3: 질문 하나를 ①·④로, 1단 거절 =="
+echo "== 5장 2·3: 질문 하나를 ①·④로, 점수 거절 =="
 out="$(nokey uv run python -m ragkit.labs.cite "$q06" --show-prompt)"
 echo "$out"
 grep -qF "[1] ntc-01 연차 이월 한도 변경 안내" <<<"$out"
@@ -267,11 +267,11 @@ grep -qF "[검사] 문제 없음, 재시도 1회" <<<"$out"
 out="$(nokey uv run python -m ragkit.labs.cite "내일 반차 써도 돼요?" \
   --prompt json --threshold 0.69)"
 echo "$out"
-grep -qF "[거절] 예, 1단(검색 점수)" <<<"$out"
+grep -qF "[거절] 예, 점수 거절(검색 점수)" <<<"$out"
 out="$(nokey uv run python -m ragkit.labs.cite "회사에서 주차 지원 돼요?" \
   --prompt json --threshold 0.69)"
 echo "$out"
-grep -qF "[거절] 예, 1단(검색 점수)" <<<"$out"
+grep -qF "[거절] 예, 점수 거절(검색 점수)" <<<"$out"
 grep -qF "API 0회" <<<"$out"
 
 echo "== 5장 4: 프롬프트 안 넷 × 60문항 =="
@@ -297,7 +297,7 @@ echo "$out"
 grep -qF "③ 구조화 출력 → ④ 구조화+결론 먼저: 3개" <<<"$out"
 grep -qF "사실표 맞음 37/40 → 37/40" <<<"$out"
 
-echo "== 5장 7: 거절 2단, 임계값·세 칸·1부 최종 =="
+echo "== 5장 7: 점수 거절과 LLM 거절, 임계값·세 칸·1부 최종 =="
 out="$(nokey uv run python -m ragkit.labs.threshold)"
 echo "$out"
 grep -qF "| 0.690 | 8/10 | 5/50 | 통과 ← 고른 값 |" <<<"$out"
@@ -344,7 +344,7 @@ if grep -qF "쓸 만함" <<<"$out"; then  # 결정 15의 옛 판단
 fi
 grep -qF "API 0회" <<<"$out"
 
-echo "== 6장 4: 길이 쏠림 실험(캐시 재생) =="
+echo "== 6장 4: 길이 편향 실험(캐시 재생) =="
 out="$(nokey uv run python -m ragkit.labs.length_bias)"
 echo "$out"
 grep -qF "| 기대 답 대비 정답성(맞음 비율) |" <<<"$out"
@@ -419,7 +419,7 @@ grep -qF "[f011 답] 신용점수 800~899점 구간의 여울 비상금대출 �
   <<<"$out"
 grep -qF "API 0회" <<<"$out"
 
-echo "== 7장 5: 표 펴는 세 방법 + 그림 경로(그림 응답 재생) =="
+echo "== 7장 5: 표 직렬화 세 방법 + 그림 경로(그림 응답 재생) =="
 out="$(nokey uv run python -m ragkit.labs.tables)"
 echo "$out"
 grep -qF "| (라) 그림 → Markdown 표 |" <<<"$out"
@@ -433,10 +433,10 @@ test "$(grep -c '^| \(fixed\|sentence\|structure\|semantic\)-' \
   <<<"$out")" = 12
 grep -qF "API 0회" <<<"$out"
 
-echo "== 7장 7: 최신 판만 검색 =="
+echo "== 7장 7: 최신 버전만 검색 =="
 out="$(nokey uv run python -m ragkit.labs.latest_only)"
 echo "$out"
-grep -qF "| ⑤ + 최신 판만 검색 |" <<<"$out"
+grep -qF "| ⑤ + 최신 버전만 검색 |" <<<"$out"
 grep -qF "[인용 이름]" <<<"$out"
 grep -qF "API 0회" <<<"$out"
 
@@ -521,17 +521,17 @@ cat "$tmp/err"
 grep -qF "파일 해시 불일치" "$tmp/err"
 rm -rf "$tmp"
 
-echo "== 8장 1: 이름을 물었는데 형제 상품이 위에(뜻 검색, 캐시 재생) =="
+echo "== 8장 1: 이름을 물었는데 형제 상품이 위에(벡터 검색, 캐시 재생) =="
 out="$(nokey uv run python -m ragkit.labs.name_confusion)"
 echo "$out"
 grep -qF "[형제 상품] f089 체크카드로 국내에서" <<<"$out"
-grep -qF "  뜻 1위 0.744 pds-10 여울 체크카드 플러스 상품설명서" <<<"$out"
+grep -qF "  벡터 1위 0.744 pds-10 여울 체크카드 플러스 상품설명서" <<<"$out"
 grep -qF "API 0회" <<<"$out"
 
 echo "== 8장 2: 조항 번호 11문항 가르기(놓침 / 찾고도 틀림) =="
 out="$(nokey uv run python -m ragkit.labs.article_split)"
 echo "$out"
-grep -qF "[뜻 검색(7장 ⑤)] 맞음 9, 놓침 1, 찾고도 틀림 1" <<<"$out"
+grep -qF "[벡터 검색(7장 ⑤)] 맞음 9, 놓침 1, 찾고도 틀림 1" <<<"$out"
 grep -qF "[하이브리드 RRF] 맞음 10, 놓침 0, 찾고도 틀림 1" <<<"$out"
 grep -qF "API 0회" <<<"$out"
 
@@ -550,7 +550,7 @@ echo "== 8장 5: 사다리·태그별·정답성 세 칸·결정 4(캐시 재생
 out="$(nokey uv run python -m ragkit.labs.keyword_ladder)"
 echo "$out"
 grep -qF "| 하이브리드 RRF | 0.60 [0.48, 0.72] |" <<<"$out"
-grep -qF "→ 2부 기본 검색: 뜻 검색 유지" <<<"$out"
+grep -qF "→ 2부 기본 검색: 벡터 검색 유지" <<<"$out"
 grep -qF "API 0회" <<<"$out"
 
 echo "== 8장 6: k1·b·RRF k 민감도(키 불필요) =="

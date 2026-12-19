@@ -1,10 +1,10 @@
 """문서 파싱(7장) 1단계: PDF를 pypdf로 글만 뽑는다(표는 아직 그대로).
 
 1부 read_docs(pipeline.py)는 .md·.html만 읽는다. 여기서는 PDF도 읽고
-문서 정보(문서 번호·판·시행일·상태)를 Doc.meta에 둔다.
+메타데이터(문서 번호·버전·시행일·상태)를 Doc.meta에 둔다.
   pdf     None(읽지 않음, 1부) · basic · layout(pypdf)
   clean   PDF 머리글·쪽 번호 줄 지우기
-표를 칸으로 찾아 글로 펴는 일은 다음 단계(pdfplumber)에서 더한다.
+표를 칸으로 찾아 글로 직렬화하는 일은 다음 단계(pdfplumber)에서 더한다.
 """
 
 import re
@@ -16,7 +16,7 @@ from pypdf import PdfReader
 from ragkit import pipeline
 
 PDF_MODES = (None, "basic", "layout")
-# 본문 머리 줄에서 읽는 문서 정보(md·html·pdf 모두 같은 말을 쓴다)
+# 본문 머리 줄에서 읽는 메타데이터(md·html·pdf 모두 같은 말을 쓴다)
 META_LINES = {"문서 번호": "number", "판": "version", "시행일": "effective",
               "마지막 수정": "updated", "공지일": "notice_date"}
 PAGE_NUMBER = re.compile(r"^- \d+ / \d+ -$")
@@ -24,7 +24,7 @@ PAGE_NUMBER = re.compile(r"^- \d+ / \d+ -$")
 
 @dataclass(frozen=True)
 class Doc(pipeline.Doc):
-    """1부 Doc(id·title·text) + 문서 정보."""
+    """1부 Doc(id·title·text) + 메타데이터."""
 
     meta: dict = field(default_factory=dict, compare=False)
 
@@ -51,7 +51,7 @@ def read_folder(folder: Path,
     return mark_versions(docs)
 
 
-# ---- 문서 정보
+# ---- 메타데이터
 
 def meta_from_text(text: str) -> dict:
     """'- 문서 번호: SPC-02', '시행일: 2026-04-01' 같은 줄을 읽는다."""
@@ -64,7 +64,7 @@ def meta_from_text(text: str) -> dict:
 
 
 def mark_versions(docs: list[Doc]) -> list[Doc]:
-    """같은 문서 번호가 여럿이면 시행일이 가장 늦은 판만 current."""
+    """같은 문서 번호가 여럿이면 시행일이 가장 늦은 버전만 current."""
     latest: dict[str, str] = {}
     for d in docs:
         number, day = d.meta.get("number"), d.meta.get("effective", "")
@@ -94,7 +94,7 @@ def read_html(path: Path) -> Doc:
 # ---- PDF
 
 def read_pdf(path: Path, config: ReadConfig) -> Doc:
-    info = PdfReader(path).metadata  # 제목·문서 id는 문서 정보에 있다
+    info = PdfReader(path).metadata  # 제목·문서 id는 메타데이터에 있다
     keys = dict(p.strip().split("=", 1)
                 for p in info.get("/Keywords", "").split(";") if "=" in p)
     doc_id, title = keys["doc-id"], info.get("/Title", "")

@@ -59,7 +59,7 @@ def ch08(setup) -> tuple[str, str]:
         dense_ranked(setup), bm25_ranked(setup, FUSE_WITH)))
     picked, _ = choose_default(setup.dense, hybrid)
     return "8장 하이브리드", ("넘음" if picked == "hybrid"
-                            else "못 넘음 → 뜻 검색 유지")
+                            else "못 넘음 → 벡터 검색 유지")
 
 
 def ch09(setup, pool) -> tuple[str, str]:

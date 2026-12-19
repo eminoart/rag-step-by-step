@@ -5,7 +5,7 @@ uv run python -m ragkit.labs.finetune_report
 labs.train_embed·labs.train_reranker가 남긴 벡터·점수·시간으로
 표를 만든다(모델·키 없이 재생). 판정 규칙은 결과 전에 정했다.
   효과  원 모델 대비 짝 차이(보고만)
-  채택  2부 기본(Gemini 뜻 검색) 대비 결정 6 규칙
+  채택  2부 기본(Gemini 벡터 검색) 대비 결정 6 규칙
 고친 칸(--drop-shared로 학습한 기록이 있을 때만)은 판정 뒤에 따로
 찍는다. 결과를 본 뒤 고친 칸이라 판정·2부 최종에 쓰지 않는다.
 """
@@ -45,7 +45,7 @@ def main() -> None:
     a = original_a(setup, pool)
     a_ft = tuned_a(setup, pool, device_of(trained["reranker-a-ft"]))
     print(f"[11장 미세조정 전후] 답 있음 "
-          f"{sum(i.answerable for i in setup.items)}문항, 기준 = 뜻 검색"
+          f"{sum(i.answerable for i in setup.items)}문항, 기준 = 벡터 검색"
           f"(2부 기본), 리랭커 후보 = 하이브리드 RRF 상위 {POOL}")
     table(base, [(e5, None, None), (e5_ft, e5, None),
                  (a.run, None, a.p95), (a_ft.run, a.run, a_ft.p95)])
@@ -101,12 +101,12 @@ def decide(base, e5_ft, a_ft) -> str:
         if ok:
             picked.append(run.recipe.name)
     if not picked:
-        return "2부 기본 그대로(뜻 검색, 리랭커 없음)"
+        return "2부 기본 그대로(벡터 검색, 리랭커 없음)"
     return "2부 기본 + " + " + ".join(picked)
 
 
 def training(trained: dict, ps) -> None:
-    print("[학습] 같은 문서 124조각에서 만든 쌍(같은 문서에 맞춘 점수)")
+    print("[학습] 같은 문서 청크 124개에서 만든 쌍(같은 문서에 맞춘 점수)")
     print("| 모델 | 학습 줄 | 학습 시간 | 장비 |")
     print("|---|---|---|---|")
     for key, name in (("e5-small-ft", "e5-small(세 짝)"),
@@ -116,7 +116,7 @@ def training(trained: dict, ps) -> None:
               f"| {t['device']} |")
     hit = trained["e5-small-ft"].get("train_hit")
     if hit:
-        print(f"  학습 질문으로 찾기(외운 것, 판정에 안 씀): 조각 1위 "
+        print(f"  학습 질문으로 찾기(외운 것, 판정에 안 씀): 청크 1위 "
               f"{hit[0]:.2f} → {hit[1]:.2f}")
     now, later = tally(ps.gen), tally(ps.gen, PRICE_DAY)
     embed = tally(ps.embed)
@@ -133,7 +133,7 @@ def reference(setup, e5, a, pool) -> None:
     e5_c, _ = open_run(setup, E5_CLEAN, "미세조정 e5-small(거른 네거티브)")
     a_c = clean_a(setup, pool, device_of(clean["reranker-a-clean"]))
     t = clean["e5-small-clean"]
-    print("[결과를 본 뒤 고친 칸(판정 밖, 참고)] 정답 조각과 줄을 공유한 "
+    print("[결과를 본 뒤 고친 칸(판정 밖, 참고)] 정답 청크와 줄을 공유한 "
           f"네거티브 {t['dropped']}개를 거르고(다음 후보로 바꿈 "
           f"{t['replaced']}, 뺌 {t['removed']}) 같은 설정으로 다시 학습")
     print("| 칸 | Hit@1 | MRR@10 | Recall@5 | 효과 Hit@1 | 효과 MRR@10 "

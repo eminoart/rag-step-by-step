@@ -78,7 +78,7 @@ def run_all(setup) -> dict:
     p = probe(setup)
     sizes = (len(setup.corpus.chunks), *SIZES)
     rows: list = []
-    print(f"[측정] 질의 {len(p.queries)}개 하나씩, 상위 10, 판 필터 포함")
+    print(f"[측정] 질의 {len(p.queries)}개 하나씩, 상위 10, 버전 필터 포함")
     for size in sizes:
         one_size(setup, p, size, rows)
     return {"cpus": os.cpu_count(), "queries": len(p.queries),

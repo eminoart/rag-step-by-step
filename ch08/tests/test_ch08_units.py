@@ -140,7 +140,7 @@ def test_min_max_and_flat_scores():
 def test_weighted_alpha_ends():
     dense = [(1, 0.8), (2, 0.7)]
     keyword = [(2, 9.0), (3, 1.0)]
-    assert weighted(dense, keyword, 1.0)[0][0] == 1  # 뜻만
+    assert weighted(dense, keyword, 1.0)[0][0] == 1  # 벡터만
     assert weighted(dense, keyword, 0.0)[0][0] == 2  # 키워드만
     assert dict(weighted(dense, keyword, 0.5))[3] == 0.0
 

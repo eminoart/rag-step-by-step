@@ -136,7 +136,7 @@ def main() -> None:
           f"{len(rules.NEW_CELLS)}개 × {rules.RUNS}바퀴 = {len(rows)}줄"
           f"(잰 날 {rows[0]['at'][:10]}), 기본 RAG·그래프 1홉은 14장 "
           f"기록 {rules.CH14_RUNS}바퀴")
-    print(f"[긴 문맥] 조문 {len(ch.articles)}개, 조각 글자 "
+    print(f"[긴 문맥] 조문 {len(ch.articles)}개, 청크 글자 "
           f"{context_size(runs[0])[1]:,.0f}자")
     table(runs)
     print("  답 모델 호출·입력 토큰은 질문당 평균(임베딩 빼고, 형식 검사 "

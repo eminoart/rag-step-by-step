@@ -114,8 +114,8 @@ def table(base, default, tuned) -> None:
         print(f"| {label} | " + " | ".join(cells + d) + " |")
     print("  점수 [95% 구간], 차이는 같은 문항끼리 짝지은 부트스트랩"
           "(1,000번·시드 0). 판정 지표는 Hit@1·MRR@10·정답성")
-    print(f"  답에 넣은 조각: 직접 5 · 기본값 {default.k} · 맞춤 {tuned.k}"
-          f" / 검색 대상 조각: 직접 {len(base.chunks)} · 기본값 "
+    print(f"  답에 넣은 청크: 직접 5 · 기본값 {default.k} · 맞춤 {tuned.k}"
+          f" / 검색 대상 청크: 직접 {len(base.chunks)} · 기본값 "
           f"{len(default.chunks)} · 맞춤 {len(tuned.chunks)}")
 
 

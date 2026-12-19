@@ -1,7 +1,7 @@
 """두 검색 결과를 하나로 섞는다(8장).
 
   rrf       순위를 섞는다: 점수 = Σ 1 / (k + 순위)  (Cormack 외 2009)
-  weighted  점수를 섞는다: 각자 0~1로 맞춘 뒤 α × 뜻 + (1 − α) × 키워드
+  weighted  점수를 섞는다: 각자 0~1로 맞춘 뒤 α × 벡터 + (1 − α) × 키워드
 
 입력은 검색기마다 [(청크 번호, 점수), …](위에서부터)이고,
 출력도 같은 모양이다. 한쪽에만 있는 청크는 다른 쪽 몫이 0이다.
@@ -31,7 +31,7 @@ def min_max(ranking: Ranked) -> dict[int, float]:
 
 
 def weighted(dense: Ranked, keyword: Ranked, alpha: float) -> Ranked:
-    """α는 뜻 검색 비중(0이면 키워드만, 1이면 뜻만)."""
+    """α는 벡터 검색 비중(0이면 키워드만, 1이면 벡터만)."""
     a = min_max(dense) if dense else {}
     b = min_max(keyword) if keyword else {}
     fused = {n: alpha * a.get(n, 0.0) + (1 - alpha) * b.get(n, 0.0)

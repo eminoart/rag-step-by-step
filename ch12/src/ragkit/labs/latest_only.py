@@ -1,8 +1,8 @@
-"""'최신 판만 검색' 메타데이터 필터 한 칸(7장, ④ → ⑤).
+"""'최신 버전만 검색' 메타데이터 필터 한 칸(7장, ④ → ⑤).
 
 uv run python -m ragkit.labs.latest_only
 
-같은 문서 번호(PDS-02 등)의 옛 판을 검색에서 뺀다. 판·시행일은
+같은 문서 번호(PDS-02 등)의 이전 버전을 검색에서 뺀다. 버전·시행일은
 parse.py가 문서 머리에서 읽어 청크 메타데이터에 붙여 두었다.
 개정 충돌 문항에서 옛 값이 답에 섞이는지, 옛 값이 어디서 왔는지 본다.
 """
@@ -30,7 +30,7 @@ def main() -> None:
     log = costs()
     jg = judge(log)
     print(f"[평가 세트] {meta['name']}, 개정 충돌 {len(ids)}문항")
-    print(f"[옛 판 문서] {', '.join(sorted(old_docs))} / 옛 값이 남은 "
+    print(f"[이전 버전 문서] {', '.join(sorted(old_docs))} / 옛 값이 남은 "
           f"FAQ {', '.join(stale)}")
     runs = []
     for recipe in (STRUCTURE, LATEST):
@@ -39,7 +39,7 @@ def main() -> None:
         grade_run(jg, run)
         runs.append(run)
         print(f"[{recipe.name}] 검색 청크 {len(run.chunks)}개")
-    print("| 칸 | 정답성(개정 충돌) | 옛 값이 든 답 | 상위 5에 옛 판 | "
+    print("| 칸 | 정답성(개정 충돌) | 옛 값이 든 답 | 상위 5에 이전 버전 | "
           "상위 5에 옛 FAQ | 정답성(전체) |")
     print("|---|---|---|---|---|---|")
     for run in runs:
@@ -71,7 +71,7 @@ def has_old(row, old_value: dict) -> bool:
 
 
 def citations(run, ids: set[str]) -> None:
-    """답 인용에 메타데이터 붙이기: 문서 번호 · 판 · 조항·표 · 쪽."""
+    """답 인용에 메타데이터 붙이기: 문서 번호 · 버전 · 조항·표 · 쪽."""
     row = next(r for r in run.rows if r.item.id in ids and not r.refused)
     print(f"[인용 이름] {row.item.id} {row.item.question}")
     for n, hit in cited(run, row):

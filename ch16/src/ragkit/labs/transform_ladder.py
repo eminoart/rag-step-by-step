@@ -2,7 +2,7 @@
 
 uv run python -m ragkit.labs.transform_ladder
 
-기준은 2부 기본(뜻 검색, 리랭커 없음)이다. 칸마다 하나만 바꾸고 같은
+기준은 2부 기본(벡터 검색, 리랭커 없음)이다. 칸마다 하나만 바꾸고 같은
 평가 세트(fintech-v1 동결본 76문항, 점수는 답 있음 67)로 잰다.
 질문 쪽 칸은 질문마다 더 드는 지연(API 왕복)과 비용을, 문서 쪽 칸은
 색인 때 한 번 드는 비용을 옆에 둔다. 마지막에 결과 전에 정한 규칙으로
@@ -40,7 +40,7 @@ def main() -> None:
     cells = queries + [context, both]
     print(f"[10장 고쳐 묻기·문맥 붙이기] 답 있음 "
           f"{len(metric_values(base.run, 'hit@1'))}문항, 청크 "
-          f"{len(setup.dense.chunks)}개, 기준 = 뜻 검색(2부 기본)")
+          f"{len(setup.dense.chunks)}개, 기준 = 벡터 검색(2부 기본)")
     scores(base, [base] + cells)
     print(f"  겹쳐 쓰기 칸 = 질문 쪽 최고 칸({top.name}) + {CONTEXT}"
           "(Hit@1, 같으면 MRR@10으로 고름)")
@@ -75,7 +75,7 @@ def scores(base: Cell, cells: list[Cell]) -> None:
                  for m in ("hit@1", "mrr@10")]
         print(f"| {cell.name} | {cell.side} | "
               + " | ".join(values + diffs) + " |")
-    print("  점수 [95% 구간], 차이는 뜻 검색 대비 짝 차이(1,000번·시드 0)")
+    print("  점수 [95% 구간], 차이는 벡터 검색 대비 짝 차이(1,000번·시드 0)")
 
 
 def spend(cells: list[Cell]) -> None:
@@ -106,9 +106,9 @@ def decide(base: Cell, singles: list[Cell], both: Cell) -> Cell | None:
               + f"{extra} → {'통과' if ok else '못 넘음'}")
     chosen = choose(base.run, singles, both)
     if chosen is None:
-        print("  → 어느 칸도 넘지 못함: 2부 기본은 뜻 검색 그대로")
+        print("  → 어느 칸도 넘지 못함: 2부 기본은 벡터 검색 그대로")
     else:
-        print(f"  → 2부 기본: 뜻 검색 + {chosen.name}")
+        print(f"  → 2부 기본: 벡터 검색 + {chosen.name}")
     return chosen
 
 

@@ -10,8 +10,8 @@ PDF 읽기(parse)와 평가(eval·judge)는 양쪽 다 같은 것을 쓰므로 �
 import ast
 from importlib.resources import files
 
-# 직접 짠 2부 최종이 쓰는 함수(조항 구조 청킹·접두어 임베딩·전수 뜻
-# 검색·최신 판만·③ 구조화 출력과 검사)
+# 직접 짠 2부 최종이 쓰는 함수(조항 구조 청킹·접두어 임베딩·전수 벡터
+# 검색·최신 버전만·③ 구조화 출력과 검사)
 DIRECT = {
     "chunk.py": ("split", "section_at", "page_at", "make_chunk",
                  "sentences", "packed", "units", "structure_spans",

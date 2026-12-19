@@ -55,7 +55,7 @@ def rule_report(setup: LawSetup) -> None:
     g, edges = setup.graph, setup.edges
     kinds = Counter(e.kind for e in edges)
     _, skipped = rule_edges(setup.docs)
-    print(f"[규칙 그래프] 마디(조문) {g.number_of_nodes()}, 간선 "
+    print(f"[규칙 그래프] 노드(조문) {g.number_of_nodes()}, 간선 "
           f"{len(edges)}(" + ", ".join(f"{k} {kinds[k]}"
                                        for k in ("참조", "위임", "준용"))
           + f"), 조문 짝 {g.number_of_edges()}")

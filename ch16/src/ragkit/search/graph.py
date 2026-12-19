@@ -1,15 +1,15 @@
-"""그래프 확장 검색(14장): 뜻 검색으로 시작 조각 → 간선 따라 넓히기.
+"""그래프 확장 검색(14장): 벡터 검색으로 시드 청크 → 간선 따라 넓히기.
 
-  1) 뜻 검색 상위 start_k개 조각이 시작이다(그 조각의 조문 = 시작 조문)
+  1) 벡터 검색 상위 start_k개 청크가 시드다(그 청크의 조문 = 시작 조문)
   2) 시작 조문의 이웃 조문을 '그래프 차례'로 모은다. 간선 방향은 보지
      않는다. 시작 조문 순위대로, 한 조문의 이웃은 간선 종류 차례 →
      조문 차례(법 → 영 → 규칙, 조 번호 순). 1홉을 다 넣고 2홉
-  3) 넓힌 조문의 조각을 붙인다
-     고치기 전: 그래프 차례대로 조각을 모두, naive_max개에서 멈춤
-     다시 고르기(rerank): 질문과 코사인 유사도가 높은 cap개만
-조문 하나가 마디 하나이고 조각 몇 개를 가진다(units_of). 법령은 조각의
-문서 id가 곧 조문이다. 한 조각에 조문이 여럿이면(8장 약관 조각)
-chunk_units로 조각마다 조문 목록을 준다.
+  3) 넓힌 조문의 청크를 붙인다
+     고치기 전: 그래프 차례대로 청크를 모두, naive_max개에서 멈춤
+     코사인 재선별(rerank): 질문과 코사인 유사도가 높은 cap개만
+조문 하나가 노드 하나이고 청크 몇 개를 가진다(units_of). 법령은 청크의
+문서 id가 곧 조문이다. 한 청크에 조문이 여럿이면(8장 약관 청크)
+chunk_units로 청크마다 조문 목록을 준다.
 """
 
 from dataclasses import dataclass
@@ -27,7 +27,7 @@ class Expand:
     kinds: tuple[str, ...]  # 따라갈 간선 종류(이 차례가 이웃 차례)
     start_k: int
     rerank: bool = False
-    cap: int = 2  # rerank일 때 넣는 조각 수
+    cap: int = 2  # rerank일 때 넣는 청크 수
     naive_max: int = 15  # rerank가 아닐 때 안전 상한
 
 
@@ -64,7 +64,7 @@ def expand(graph: nx.DiGraph, starts: list[str], hops: int,
 
 
 def units_of(chunk_units: list[list[str]]) -> dict[str, list[int]]:
-    """조문 id → 그 조문을 가진 조각 번호들(조각 차례)."""
+    """조문 id → 그 조문을 가진 청크 번호들(청크 차례)."""
     out: dict[str, list[int]] = {}
     for n, units in enumerate(chunk_units):
         for unit in units:
@@ -76,7 +76,7 @@ def graph_search(query: np.ndarray, vectors: np.ndarray, chunks: list,
                  graph: nx.DiGraph, plan: Expand,
                  chunk_units: list[list[str]] | None = None
                  ) -> tuple[list[Hit], list[str]]:
-    """(답에 넣을 조각들, 넓힌 조문들). vectors·query는 길이 1."""
+    """(답에 넣을 청크들, 넓힌 조문들). vectors·query는 길이 1."""
     chunk_units = chunk_units or [[c.doc_id] for c in chunks]
     units = units_of(chunk_units)
     scores = vectors @ query

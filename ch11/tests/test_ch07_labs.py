@@ -60,7 +60,7 @@ def test_parsers_show_row_mixing(project, capsys, monkeypatch):
     assert "pypdf layout: 틀림 | 답: 기대 값 없음 | 청크: 기대 값 있음\n" \
         "      신용점수 800~899점 구간의 여울 비상금대출 금리는 연 6.3%" in out
     # f095: 옛 값을 먼저 말하고 새 값을 덧붙인 답은 맞음(잘리지 않음)
-    assert "    기대 50만 원~500만 원(pds-07) · 옛 판 값 50만 원~300만 원" \
+    assert "    기대 50만 원~500만 원(pds-07) · 이전 버전 값 50만 원~300만 원" \
         "(old-02)" in out
     assert "pypdf 기본: 맞음 | 답: 기대 값 있음, 옛 값 있음 |" in out
     assert "pypdf layout: 틀림 | 답: 기대 값 없음, 옛 값 있음 |" in out
@@ -89,7 +89,7 @@ def test_tables_replay_vision(project, capsys, monkeypatch):
 
 def test_latest_only_drops_old_versions(project, capsys, monkeypatch):
     out = run(latest_only, capsys, monkeypatch)
-    assert "| ⑤ + 최신 판만 검색 | 1.00 [1.00, 1.00] | 0/8 | 0/8 | 5/8 |" \
+    assert "| ⑤ + 최신 버전만 검색 | 1.00 [1.00, 1.00] | 0/8 | 0/8 | 5/8 |" \
         in out
     assert "[인용 이름]" in out and "PDS-07 · 1. 상품 개요 · 1쪽" in out
 

@@ -2,7 +2,7 @@
 
 ① 사실 뽑기(시드 0): 사실표에서 유형마다 고르게
 ② LLM 합성(4장과 같은 모델): 질문·기대 답만 받는다
-③ 사실표 자동 검산: 기대 답에 사실 값이 그대로 있나, 숫자가 사실·조각
+③ 사실표 자동 검산: 기대 답에 사실 값이 그대로 있나, 숫자가 사실·청크
    밖에서 오지 않았나, 너무 쉽지 않나, 앞 질문과 겹치지 않나(4장 필터)
 ④ 고르기: 유형별 몫, 실제 말투 먼저
 ⑤ 사람 검토: 기계가 못 거르는 문항만(옛 값 충돌·다중 홉·답 없음 근처
@@ -111,7 +111,7 @@ def value_evidence(fact: dict, doc: Doc) -> Evidence:
 # ---- ① 사실 뽑기
 
 def current(facts: list[dict], fin_docs: dict) -> list[dict]:
-    """옛 판 문서·옛 값을 뺀 지금 사실."""
+    """이전 버전 문서·옛 값을 뺀 지금 사실."""
     return [f for f in facts if f.get("status") != "superseded"
             and fin_docs[f["doc_id"]].get("status") != "superseded"]
 
@@ -411,7 +411,7 @@ def select(checked: list[Checked], quota: dict = QUOTA):
 # ---- 문서 묶음 해시(파서와 상관없이 원본 파일 바이트로)
 
 def files_hash(folder: Path, facts_file: Path) -> str:
-    """문서 파일과 사실표의 바이트. 머리말·문서 정보가 바뀌어도 바뀐다."""
+    """문서 파일과 사실표의 바이트. 머리말·메타데이터가 바뀌어도 바뀐다."""
     h = hashlib.sha256()
     for path in sorted(folder.iterdir()) + [facts_file]:
         h.update(path.name.encode("utf-8") + b"\0")

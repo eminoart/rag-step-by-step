@@ -34,13 +34,13 @@ def main() -> None:
     run = as_run(setup, "번호 지키기 없이", no_protect(setup))
     print(f"| 1.2 | 0.75 | 조항 번호 지키기 없이 | {means(run)} |")
     dense, keyword = dense_ranked(setup), bm25_ranked(setup, FUSE_WITH)
-    print("[RRF] k를 바꾸면(뜻 상위 50 + BM25 상위 50)")
+    print("[RRF] k를 바꾸면(벡터 상위 50 + BM25 상위 50)")
     print("| k | Hit@1 | MRR@10 |")
     print("|---|---|---|")
     for k in RRF_KS:
         run = as_run(setup, f"k={k}", rrf_ranked(dense, keyword, k))
         print(f"| {k} | {means(run)} |")
-    print(f"  뜻 검색(7장 ⑤): {means(setup.dense)}")
+    print(f"  벡터 검색(7장 ⑤): {means(setup.dense)}")
     print_cost(log)
 
 

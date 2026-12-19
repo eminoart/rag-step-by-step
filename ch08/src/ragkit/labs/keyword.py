@@ -1,6 +1,6 @@
-"""8장 실습이 같이 쓰는 준비: 뜻 검색 위에 키워드 검색과 섞기.
+"""8장 실습이 같이 쓰는 준비: 벡터 검색 위에 키워드 검색과 섞기.
 
-출발점은 7장 ⑤(조항 구조 500 + 최신 판만, 뜻 검색)다. 같은 청크·같은
+출발점은 7장 ⑤(조항 구조 500 + 최신 버전만, 벡터 검색)다. 같은 청크·같은
 평가 세트(fintech-v1 동결본)로 검색기만 바꿔 칸을 만든다.
 BM25와 섞기는 API를 부르지 않는다. 질문 벡터는 7장 캐시에서 꺼낸다.
 """
@@ -26,7 +26,7 @@ from ragkit.search.hybrid import RRF_K, Ranked, rrf, weighted
 
 USER_DICT = Path("data/fintech-user-dict.txt")
 N_FUSE = 50  # 섞기 전에 검색기마다 가져오는 후보 수
-ALPHAS = (0.3, 0.5, 0.7)  # 가중합에서 뜻 검색 비중
+ALPHAS = (0.3, 0.5, 0.7)  # 가중합에서 벡터 검색 비중
 FUSE_WITH = "pos"  # 섞을 BM25: 사다리의 마지막 칸(결과 전에 정함)
 RANK_METRICS = ("hit@1", "mrr@10")  # 8장 주 지표(결정 3)
 TAGS = ("조항 번호", "표 근거", "상품명")
@@ -43,7 +43,7 @@ JUDGE_8 = "ch08-judge"
 class Setup:
     items: list[EvalItem]
     meta: dict
-    dense: Run  # 7장 ⑤ 그대로(뜻 검색)
+    dense: Run  # 7장 ⑤ 그대로(벡터 검색)
     queries: np.ndarray  # 질문 벡터(길이 1), items 차례
 
 
@@ -53,14 +53,14 @@ def prepare(log) -> Setup:
     dense = search_run(LATEST, items, log)
     with friendly_errors():
         queries = question_matrix(embed_llm(log), items)
-    dense = replace(dense, recipe=replace(LATEST, name="뜻 검색(7장 ⑤)"))
+    dense = replace(dense, recipe=replace(LATEST, name="벡터 검색(7장 ⑤)"))
     return Setup(items, meta, dense, queries)
 
 
 # ---- 검색기 하나씩
 
 def dense_ranked(setup: Setup, n: int = N_FUSE) -> dict[str, Ranked]:
-    """뜻 검색 상위 n개: 청크 벡터와 질문 벡터의 내적."""
+    """벡터 검색 상위 n개: 청크 벡터와 질문 벡터의 내적."""
     out = {}
     for item, query in zip(setup.items, setup.queries):
         scores = setup.dense.vectors @ query
@@ -108,7 +108,7 @@ def as_run(setup: Setup, name: str, ranked: dict[str, Ranked]) -> Run:
 
 
 def ladder(setup: Setup) -> list[Run]:
-    """뜻 → BM25 셋 → RRF → 가중합 셋. 한 칸에 하나씩 바꾼다."""
+    """벡터 → BM25 셋 → RRF → 가중합 셋. 한 칸에 하나씩 바꾼다."""
     runs = [setup.dense]
     for how in ("space", "morph", "pos"):
         runs.append(as_run(setup, HOW_NAMES[how],
@@ -153,7 +153,7 @@ def paired_ci(base: Run, new: Run, metric: str,
 
 def choose_default(dense: Run, hybrid: Run) -> tuple[str, dict]:
     """결정 4(결과 전에 정한 규칙): Hit@1·MRR@10 짝 차이 구간의
-    아래 끝이 둘 다 0보다 크면 하이브리드, 아니면 뜻 검색 유지."""
+    아래 끝이 둘 다 0보다 크면 하이브리드, 아니면 벡터 검색 유지."""
     cis = {m: paired_ci(dense, hybrid, m) for m in RANK_METRICS}
     wins = all(ci.low > 0 for ci in cis.values())
     return ("hybrid" if wins else "dense"), cis

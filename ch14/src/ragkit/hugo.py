@@ -5,8 +5,8 @@
 숏코드를 그대로 임베딩하면 틀 글자가 청크마다 들어가므로, 사이트가
 그려 주는 글에 가깝게 바꾼다(자주 쓰는 것만, 나머지는 틀만 지운다).
 
-문서 id는 '<판>/<경로>'(예: v1.36/concepts/workloads/pods/_index).
-같은 경로가 두 판에 있으면 옛 판은 superseded(7장 mark_versions).
+문서 id는 '<버전>/<경로>'(예: v1.36/concepts/workloads/pods/_index).
+같은 경로가 두 버전에 있으면 이전 버전은 superseded(7장 mark_versions).
 """
 
 import re
@@ -14,7 +14,7 @@ from pathlib import Path
 
 from ragkit.parse import Doc, mark_versions
 
-# 판마다 사이트 설정(hugo.toml의 version·githubbranch·latest, 2026-12-15)
+# 버전마다 사이트 설정(hugo.toml의 version·githubbranch·latest, 2026-12-15)
 SITE = {
     "v1.35": {"version": "v1.35", "patch": "1.35.8", "latest": "v1.37"},
     "v1.36": {"version": "v1.36", "patch": "1.36.4", "latest": "v1.37"},
@@ -37,7 +37,7 @@ DOUBLE_HEAD = re.compile(r"^(#{1,6}) ## ", re.M)  # '## {{% heading %}}'
 
 def read_k8s(root: Path, versions: tuple[str, ...] = tuple(SITE)
              ) -> list[Doc]:
-    """root/<판>/**/*.md를 모두 읽는다(경로 차례)."""
+    """root/<버전>/**/*.md를 모두 읽는다(경로 차례)."""
     docs = []
     for version in versions:
         folder = root / version
@@ -52,7 +52,7 @@ def read_page(path: Path, version: str, rel: str) -> Doc:
     title = front.get("title", rel)
     text = f"# {title}\n\n" + render(body, version, front)
     meta = {"number": rel, "version": version, "format": "md",
-            "effective": version}  # 판 이름 순서 = 새것 순서
+            "effective": version}  # 버전 이름 순서 = 새것 순서
     return Doc(f"{version}/{rel}", title, text, meta)
 
 
@@ -136,7 +136,7 @@ def feature_state(a: dict) -> str:
 
 
 def skew(a: dict, site: dict) -> str:
-    """Hugo skew 숏코드(layouts/shortcodes/skew.html)의 판 계산."""
+    """Hugo skew 숏코드(layouts/shortcodes/skew.html)의 버전 계산."""
     current = site["version"].lstrip("v")
     latest = site["latest"].lstrip("v")
     major, cur_minor = current.split(".")

@@ -4,8 +4,9 @@
   search(queries, k, keep)  질문마다 상위 k개의 (번호, 점수). 모자라면 -1
   nbytes()                  인덱스가 차지하는 메모리(바이트, 대략)
 
-keep(판 필터)을 주면 그 청크만 결과에 넣는다. 검색 '안에서' 거른다
+keep(버전 필터)을 주면 그 청크만 결과에 넣는다. 검색 '안에서' 거른다
 (사전 필터). 검색한 뒤에 거르면(사후 필터) 결과가 k개보다 적어진다.
+권한(access.py)도 같은 keep에 AND로 더해 검색 안에서 거른다(narrowed).
 """
 
 import copy
@@ -16,17 +17,18 @@ from typing import Protocol
 import numpy as np
 
 MISSING = -1  # 결과가 k개보다 적을 때 빈자리 번호(FAISS와 같음)
-LATEST = "latest"  # 판을 말하지 않은 질문: 최신 판만(Filter.name)
+LATEST = "latest"  # 버전을 말하지 않은 질문: 최신 버전만(Filter.name)
 
 
 @dataclass(eq=False)
 class Filter:
     """남길 청크 표시. mask[i]가 참이면 i번을 남긴다.
-    version·name은 Qdrant처럼 페이로드로 거르는 저장소가 쓴다."""
+    version·name·groups는 Qdrant처럼 페이로드로 거르는 저장소가 쓴다."""
 
     mask: np.ndarray
     version: str | None = None
     name: str = field(default="")
+    groups: frozenset[str] | None = None  # 권한: 볼 수 있는 공개 범위
 
     @cached_property
     def ids(self) -> np.ndarray:
@@ -36,6 +38,13 @@ class Filter:
     def bits(self) -> np.ndarray:
         """FAISS IDSelectorBitmap용: i번 = bits[i // 8]의 (i % 8)번째 비트."""
         return np.packbits(self.mask, bitorder="little")
+
+
+def narrowed(keep: Filter, allowed: np.ndarray,
+             groups: frozenset[str]) -> Filter:
+    """버전 필터에 권한을 AND로 더한 새 필터(둘 다 맞는 청크만 남김)."""
+    return Filter(keep.mask & allowed, keep.version, keep.name,
+                  frozenset(groups))
 
 
 class VectorIndex(Protocol):

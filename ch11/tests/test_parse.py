@@ -1,4 +1,4 @@
-"""7장 읽기(parse.py): PDF 세 방법, HTML 표, 표 펴기, 판·시행일."""
+"""7장 읽기(parse.py): PDF 세 방법, HTML 표, 표 직렬화, 버전·시행일."""
 
 from pathlib import Path
 

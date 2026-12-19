@@ -14,7 +14,7 @@ from qdrant_client.common import client_warnings
 from ragkit.labs import (
     filter_fail, freeze_techdocs, hnsw_ladder, index_runs, index_verdict,
     ivf_ladder, latency_queries, make_techdocs_evalset, part3_baseline,
-    qdrant_swap, scale, shards, techdocs,
+    permission, qdrant_swap, scale, shards, techdocs,
 )
 
 from test_ch04_labs import ROOT, SKIP, copy_project, run
@@ -113,8 +113,8 @@ def test_latency_queries_replay(project, capsys, monkeypatch):
     unfreeze(project)
     before = (project / index_runs.LATENCY_SET).read_bytes()
     out = run(latency_queries, capsys, monkeypatch)
-    assert "98개 + 변형 392개 = 490개, 판이 든 질의 150개" in out
-    assert "판(또는 판 없음)이 같은 것 392개" in out
+    assert "98개 + 변형 392개 = 490개, 버전이 든 질의 150개" in out
+    assert "버전(또는 버전 없음)이 같은 것 392개" in out
     assert "API 0회" in out
     assert (project / index_runs.LATENCY_SET).read_bytes() == before
 
@@ -127,7 +127,7 @@ def test_part3_baseline_filter_recovers_old_version(project, capsys,
     assert "| Hit@1 | 0.42 [0.32, 0.53] | 0.51 [0.40, 0.62] | " \
         "+0.08 [+0.03, +0.15] |" in out
     assert "| 정답성 | 0.79 [0.70, 0.88] | 0.78 [0.68, 0.88] |" in out
-    assert "  판 v1.35(10문항): 0.00 → 0.60 · 0.00 → 0.67 · " \
+    assert "  버전 v1.35(10문항): 0.00 → 0.60 · 0.00 → 0.67 · " \
         "0.60 → 0.50 |" in out
     assert "② 768차원(인덱스 실험 칸): Hit@1 0.52 [0.41, 0.63]" in out
     assert "API 0회" in out
@@ -174,7 +174,7 @@ def test_index_verdict_flat_now_ivf_at_target(project, capsys,
     assert "세 조건을 넘은 후보 5개 → FAISS IVF(nlist 1000, " \
         "nprobe 64)" in out
     assert "  주의: nprobe 64에서 보는 군집 몫이 지금 64/110(58%)" in out
-    assert "[3부 최종 칸] ② + 판 필터(전수, 3,072차원): Hit@1 0.51 " \
+    assert "[3부 최종 칸] ② + 버전 필터(전수, 3,072차원): Hit@1 0.51 " \
         "[0.40, 0.62]" in out
     assert "API 0회" in out
 
@@ -206,9 +206,23 @@ def test_filter_fail_post_filter_halves_results(project, capsys,
                                                 monkeypatch):
     out = run(filter_fail, capsys, monkeypatch)
     assert SET_LINE in out
-    assert "| 1 | 사후 | 판 v1.35(10) | 5.7 | 4 | 1 | 0 | 0.50 |" in out
-    assert "| 1 | 사전 | 판 v1.35(10) | 10.0 | 10 | 0 | 0 | 0.50 |" in out
-    assert "[까닭] 청크 94%는 다른 판에" in out
+    assert "| 1 | 사후 | 버전 v1.35(10) | 5.7 | 4 | 1 | 0 | 0.50 |" in out
+    assert "| 1 | 사전 | 버전 v1.35(10) | 10.0 | 10 | 0 | 0 | 0.50 |" in out
+    assert "[까닭] 청크 94%는 다른 버전에" in out
+
+
+def test_permission_lab_pre_filter_leaks_nothing(project, capsys,
+                                                 monkeypatch):
+    out = run(permission, capsys, monkeypatch)
+    assert SET_LINE in out
+    assert "| 신입(전체 공개) | 없음 | 43.8% | 67 | 0 | 0.70(43) |" in out
+    assert "| 신입(전체 공개) | 사후 | 0.0% | 0 | 31 | 0.70(43) |" in out
+    assert "| 신입(전체 공개) | 사전 | 0.0% | 0 | 0 | 0.70(43) |" in out
+    assert "| 외부인(없음) | 사전 | 0.0% | 0 | 89 | -(0) |" in out
+    for line in out.splitlines():
+        if "| 사전 |" in line:
+            assert "| 사전 | 0.0% | 0 |" in line
+    assert "API 0회" in out
 
 
 def test_shards_merge_top_k(project, capsys, monkeypatch):

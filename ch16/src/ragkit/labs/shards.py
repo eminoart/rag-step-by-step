@@ -85,7 +85,7 @@ def main() -> None:
         recall = ann_recall(exact[1], ids, vectors, p.queries)
         p50, p95 = latency_ms(index, p)
         print(f"| {index.name} | {recall:.3f} | {p50:.2f} | {p95:.2f} |")
-    print("  판 필터는 묶음마다 그 묶음 몫의 마스크로 건다")
+    print("  버전 필터는 묶음마다 그 묶음 몫의 마스크로 건다")
     print_cost(setup.log)
 
 

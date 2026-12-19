@@ -138,10 +138,10 @@ def run_v0(setup: Setup) -> list[Row]:
 def with_threshold(
     setup: Setup, rows: list[Row], threshold: float
 ) -> list[Row]:
-    """LLM만 쓴 결과에 1단(검색 점수)을 겹친다. 다시 부르지 않는다.
+    """LLM만 쓴 결과에 점수 거절(검색 점수)을 겹친다. 다시 부르지 않는다.
 
-    1단을 통과한 문항은 임계값이 없을 때와 요청이 같아(캐시 키가 같음)
-    답도 같다. 그래서 1위 점수가 낮은 문항만 1단 거절로 바꾸면 된다.
+    점수 거절을 통과한 문항은 임계값이 없을 때와 요청이 같아(캐시 키가 같음)
+    답도 같다. 그래서 1위 점수가 낮은 문항만 점수 거절로 바꾸면 된다.
     """
     out = []
     for row in rows:

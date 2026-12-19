@@ -1,7 +1,7 @@
-"""14장 2단계 실습이 같이 쓰는 준비: 법령 조각·벡터, law-v1, 그래프, 칸.
+"""14장 2단계 실습이 같이 쓰는 준비: 법령 청크·벡터, law-v1, 그래프, 칸.
 
-기준선 = 3부 최종 칸을 법령에 그대로(판 필터는 법령에 판이 없어 끔):
-뜻 검색(gemini-embedding-2 3,072차원) 전수, 상위 5개, 답 ③ 구조화
+기준선 = 3부 최종 칸을 법령에 그대로(버전 필터는 법령에 버전이 없어 끔):
+벡터 검색(gemini-embedding-2 3,072차원) 전수, 상위 5개, 답 ③ 구조화
 출력(gemini-3.5-flash-lite), 채점 judge-v2(정답성·충실도).
 칸 목록·k·상한은 labs/graph_rules.py에 결과 전에 고정한 값을 쓴다.
 
@@ -52,7 +52,7 @@ RECORD = CACHE_DIR / "ch14-latency.jsonl"
 class LawSetup:
     docs: list
     chunks: list
-    vectors: np.ndarray  # 조각 벡터(길이 1)
+    vectors: np.ndarray  # 청크 벡터(길이 1)
     items: list[EvalItem]
     meta: dict
     queries: np.ndarray  # 질문 벡터(길이 1), items 차례
@@ -136,7 +136,7 @@ def dense_hits(setup: LawSetup, query: np.ndarray, k: int) -> list[Hit]:
 
 def hybrid_hits(setup: LawSetup, query: np.ndarray, question: str,
                 k: int) -> list[Hit]:
-    """8장 하이브리드: 뜻 검색·BM25(품사 고르기) 상위 50을 RRF로."""
+    """8장 하이브리드: 벡터 검색·BM25(품사 고르기) 상위 50을 RRF로."""
     if setup.bm25 is None:
         setup.bm25 = BM25([tokenize(c.text) for c in setup.chunks])
     scores = setup.vectors @ query
@@ -147,7 +147,7 @@ def hybrid_hits(setup: LawSetup, query: np.ndarray, question: str,
 
 def search(setup: LawSetup, cell: rules.Cell, question: str,
            query: np.ndarray) -> tuple[list[Hit], list[str]]:
-    """(답에 넣을 조각, 넓힌 조문). 그래프가 없는 칸은 넓힌 조문이 없다."""
+    """(답에 넣을 청크, 넓힌 조문). 그래프가 없는 칸은 넓힌 조문이 없다."""
     if cell.name == rules.BASELINE:
         return dense_hits(setup, query, rules.K), []
     if cell.name == rules.REFERENCE:

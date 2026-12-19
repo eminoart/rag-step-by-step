@@ -39,9 +39,9 @@ def test_threshold_three_columns(project, capsys, monkeypatch):
     assert "| 0.690 | 8/10 | 5/50 | 통과 ← 고른 값 |" in out
     assert "| 0.695 | 8/10 | 11/50 | 넘음 |" in out
     assert ("| ③ 구조화 출력 | 8/10 · 5/50 | 10/10 · 0/50 | "
-            "10/10 · 5/50 (1단 8·2단 2) |") in out
+            "10/10 · 5/50 (점수 8·LLM 2) |") in out
     assert ("| ④ 구조화+결론 먼저 | 8/10 · 5/50 | 9/10 · 0/50 | "
-            "10/10 · 5/50 (1단 8·2단 2) |") in out
+            "10/10 · 5/50 (점수 8·LLM 2) |") in out
     assert "[1부 최종] ③ 구조화 출력, LLM만" in out
     assert "답 없음 거절: v0 8/10 → 10/10, +0.20 [+0.00, +0.50]" in out
     assert "API 0회" in out
@@ -83,7 +83,7 @@ def test_invented(project, capsys, monkeypatch):
     (["내일 반차 써도 돼요?", "--prompt", "json-first"],
      "[첫 시도(검사 실패)]\n{\"sentences\": [{\"text\": \"\\u3143"),
     (["회사에서 주차 지원 돼요?", "--prompt", "json", "--threshold",
-      "0.69"], "[거절] 예, 1단(검색 점수)"),
+      "0.69"], "[거절] 예, 점수 거절(검색 점수)"),
 ])
 def test_cite_one_question(project, capsys, monkeypatch, args, expect):
     out = run(cite, capsys, monkeypatch, *args)
@@ -92,7 +92,7 @@ def test_cite_one_question(project, capsys, monkeypatch, args, expect):
 
 
 def test_threshold_afterwards_equals_threshold_inside(project):
-    """1단을 나중에 겹친 계산(with_threshold) = generate.py 안의 1단."""
+    """점수 거절을 나중에 겹친 계산(with_threshold) = generate.py 안의 점수 거절."""
     from ragkit.labs.answer_runs import prepare, run_variant, with_threshold
 
     setup = prepare()

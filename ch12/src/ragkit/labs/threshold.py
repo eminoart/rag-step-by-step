@@ -1,4 +1,4 @@
-"""거절 2단: 검색 점수 임계값(1단)과 LLM 거절(2단)을 겹쳐 잰다(5장).
+"""점수 거절과 LLM 거절: 검색 점수 임계값과 LLM 거절을 겹쳐 잰다(5장).
 
 uv run python -m ragkit.labs.threshold
 
@@ -8,7 +8,7 @@ uv run python -m ragkit.labs.threshold
    결정 day5-4)으로 임계값 고르기. 이 데이터에서 고른 값이다.
 ④ 안마다 임계값만 / LLM만 / 겹침 세 칸
 ⑤ 같은 기준으로 1부 최종 설정 고르기, v0와 짝지은 차이
-답은 다시 받지 않는다(labs.prompts의 LLM 답에 1단을 겹쳐 계산).
+답은 다시 받지 않는다(labs.prompts의 LLM 답에 점수 거절을 겹쳐 계산).
 """
 
 import numpy as np
@@ -84,7 +84,7 @@ def stage_note(rows) -> str:
     """겹침 칸에서 답 없음 문항을 어느 단계가 걸렀나."""
     no = [r for r in rows if not r.item.answerable and r.refused]
     score = sum(r.stage == "score" for r in no)
-    return f"1단 {score}·2단 {len(no) - score}"
+    return f"점수 {score}·LLM {len(no) - score}"
 
 
 def cell(rows) -> str:
@@ -104,7 +104,7 @@ def settings(setup, threshold: float) -> dict:
 
 
 def threshold_only(setup, threshold: float) -> list[Row]:
-    """1단만: 점수가 낮으면 거절, 나머지는 답한 것으로 센다(답은 안 봄)."""
+    """점수 거절만: 점수가 낮으면 거절, 나머지는 답한 것으로 센다(답은 안 봄)."""
     rows = []
     for item in setup.items:
         no = setup.top1(item) < threshold

@@ -4,7 +4,7 @@ uv run python -m ragkit.labs.parsers
 
 세 칸은 PDF 읽는 법만 다르다(HTML 칸 나누기·잡음 지우기·행 문장·
 청크 500/100은 같음). 검색은 답 있는 문항 전부와 표 근거 문항,
-정답성은 표 근거 문항만 잰다. 판정이 갈린 문항은 답에 기대 값·옛 판
+정답성은 표 근거 문항만 잰다. 판정이 갈린 문항은 답에 기대 값·이전 버전
 값이 있는지, 넣은 청크에 기대 값이 있는지를 함께 찍는다(원인 나누기).
 끝에 실패 장면 질문 하나를 칸마다.
 """
@@ -75,7 +75,7 @@ def differ(runs, ids: set[str]) -> None:
         olds = [facts[k] for k in item.outdated]
         print(f"  {i} {item.question}")
         print(f"    기대 {e.value}({e.doc_id})" + "".join(
-            f" · 옛 판 값 {f['value']}({f['doc_id']})" for f in olds))
+            f" · 이전 버전 값 {f['value']}({f['doc_id']})" for f in olds))
         for run, v in zip(runs, verdicts):
             row = next(r for r in run.rows if r.item.id == i)
             print(f"    {run.recipe.name}: {v[i]} | "

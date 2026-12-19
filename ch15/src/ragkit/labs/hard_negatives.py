@@ -2,11 +2,11 @@
 
 uv run python -m ragkit.labs.hard_negatives
 
-학습 질문마다 2부 기본 검색(뜻 검색) 상위 10을 보고, 정답 문서가
-아닌 조각 하나를 고른다. 형제 상품(체크카드 대 체크카드 플러스)이
+학습 질문마다 2부 기본 검색(벡터 검색) 상위 10을 보고, 정답 문서가
+아닌 청크 하나를 고른다. 형제 상품(체크카드 대 체크카드 플러스)이
 있으면 먼저 고른다. 키 없이 캐시에서 재생한다.
 
---drop-shared(작가 결정 11, 판정 밖 참고): 정답 조각과 12자 넘는
+--drop-shared(작가 결정 11, 판정 밖 참고): 정답 청크와 12자 넘는
 같은 줄을 공유하는 후보(거짓 음성)를 건너뛰고 다음 후보로 바꾼다.
 """
 
@@ -39,7 +39,7 @@ def main() -> None:
         found = clean
     counts = Counter(n.why for n in found)
     print(f"[하드 네거티브] 학습 쌍 {len(ps.kept)}개, 2부 기본 검색 상위 "
-          f"{TOP}에서 정답 문서가 아닌 조각 하나")
+          f"{TOP}에서 정답 문서가 아닌 청크 하나")
     print("  " + " · ".join(f"{w} {counts[w]}" for w in WHY)
           + f" · 못 찾음 {len(ps.kept) - len(found)}")
     show(setup, found, args.doc)
@@ -67,7 +67,7 @@ def print_dropped(d: dict) -> None:
     def parts(counts: Counter) -> str:
         return " · ".join(f"{w} {counts[w]}" for w in WHY)
 
-    print(f"[거짓 음성 거르기] 정답 조각과 {SHARED_MIN}자 넘는 같은 줄을 "
+    print(f"[거짓 음성 거르기] 정답 청크와 {SHARED_MIN}자 넘는 같은 줄을 "
           f"공유한 네거티브 {sum(d['dropped'].values())}개"
           f"({parts(d['dropped'])})")
     print(f"  대체: 상위 {TOP}의 다음 후보로 바꿈 "

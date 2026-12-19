@@ -188,7 +188,7 @@ class Judge:
         return [str(c).strip() for c in data["claims"] if str(c).strip()]
 
     def support(self, claims: list[str], chunks: list[str]) -> list[Check]:
-        """주장마다 근거 조각(인용 청크)에 있나."""
+        """주장마다 인용 청크에 있나."""
         if not claims:
             return []
         prompt = SUPPORT_TEMPLATE.format(
@@ -203,7 +203,7 @@ class Judge:
         return self.support(self.claims(question, answer), chunks)
 
     def citations(self, pairs: list[tuple[str, str]]) -> list[Check]:
-        """(문장, 그 문장이 인용한 조각 글) 목록을 문장마다 대조."""
+        """(문장, 그 문장이 인용한 청크 글) 목록을 문장마다 대조."""
         if not pairs:
             return []
         lines = [f"[문장 {n}] {s}\n인용한 조각:\n{c}"

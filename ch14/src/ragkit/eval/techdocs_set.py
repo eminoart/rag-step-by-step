@@ -1,7 +1,7 @@
 """3부 평가 세트 합성(12장): 4장 절차 ①~⑤를 쿠버네티스 문서로.
 
-① 구간 뽑기(시드 0): 사실·절차는 최신 판(v1.36) 문서에서, '버전 지정'은
-   두 판에서 내용이 다른 구간에서(다른 판 같은 문서와 글자 비슷한 정도
+① 구간 뽑기(시드 0): 사실·절차는 최신 버전(v1.36) 문서에서, '버전 지정'은
+   두 버전에서 내용이 다른 구간에서(다른 버전 같은 문서와 글자 비슷한 정도
    0.7 미만), 답 없음은 주제 근처 문서 + 문서 제목 목록을 준다
 ② LLM(합성 모델, 4장과 같은 gemini-3.8-flash)이 질문·기대 답·인용
 ③ 인용 위치는 코드가 원문에서 찾는다(4장 make_evidence)
@@ -32,9 +32,9 @@ PLAN = {"사실": 66, "절차": 44, f"버전 {OLD}": 36, f"버전 {LATEST}": 36,
 QUOTA = {"사실": 30, "절차": 20, f"버전 {OLD}": 16, f"버전 {LATEST}": 16,
          "답 없음": 18}
 DOC_CAP = 2  # 한 문서를 첫 근거로 삼는 문항은 2개까지
-# 고르는 순서: 쓸 수 있는 문서가 적은 묶음부터(판이 바뀐 문서는 30여 개)
+# 고르는 순서: 쓸 수 있는 문서가 적은 묶음부터(버전이 바뀐 문서는 30여 개)
 ORDER = [f"버전 {OLD}", f"버전 {LATEST}", "절차", "사실", "답 없음"]
-CHANGED = 0.7  # 다른 판 같은 문서 구간과 글자 비슷한 정도가 이 미만
+CHANGED = 0.7  # 다른 버전 같은 문서 구간과 글자 비슷한 정도가 이 미만
 PASSAGE_CHARS = 400
 MIN_DOC_CHARS = 800  # 이보다 짧은 문서(용어집 한 줄 등)는 뽑지 않는다
 SKIP_SECTIONS = ("contribute/",)  # 문서 기여 안내는 질문을 만들지 않음
@@ -47,7 +47,7 @@ class Task:
     style: str  # demo · real
     doc_id: str
     passage: str
-    version: str | None = None  # 버전 지정이면 그 판
+    version: str | None = None  # 버전 지정이면 그 버전
 
 
 @dataclass
@@ -85,7 +85,7 @@ def usable(doc: Doc) -> bool:
 
 def changed_passages(docs: dict[str, Doc], version: str
                      ) -> list[tuple[str, str]]:
-    """version 판에만 있는 내용: 다른 판 같은 문서에 글자 그대로 없고
+    """version 버전에만 있는 내용: 다른 버전 같은 문서에 글자 그대로 없고
     가장 비슷한 구간과도 CHANGED 미만인 구간. [(문서 id, 구간)]"""
     other = OLD if version == LATEST else LATEST
     found = []
@@ -245,7 +245,7 @@ def parse(task: Task, text: str, docs: dict[str, Doc]) -> Candidate:
 # ---- ④ 규칙 필터
 
 def stray_numbers(cand: Candidate) -> set[str]:
-    """기대 답에만 있고 인용에는 없는 숫자(판 번호는 봐준다)."""
+    """기대 답에만 있고 인용에는 없는 숫자(버전 번호는 봐준다)."""
     known = set()
     for e in cand.evidence:
         known |= numbers_with_unit(e.quote)

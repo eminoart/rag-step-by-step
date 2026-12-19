@@ -78,7 +78,7 @@ ANSWER_SCHEMA = {
 @dataclass(frozen=True)
 class Sentence:
     text: str
-    citations: tuple[int, ...]  # 조각 번호(1부터)
+    citations: tuple[int, ...]  # 청크 번호(1부터)
 
 
 @dataclass(frozen=True)

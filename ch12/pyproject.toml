@@ -5,7 +5,7 @@ description = "한 단계씩 뜯어보는 RAG: 직접 짜는 작은 RAG 패키�
 # 로컬은 .python-version(3.13), 하한은 코랩 런타임도 받게
 requires-python = ">=3.12"
 dependencies = [
-    # 12장: 근사 최근접 검색(IVF·HNSW)과 로컬 벡터 DB(판 필터)
+    # 12장: 근사 최근접 검색(IVF·HNSW)과 로컬 벡터 DB(버전 필터)
     "faiss-cpu==1.16.1",
     "google-genai==3.8.0",
     # 8장: 한국어 형태소 분석(BM25 토큰화)

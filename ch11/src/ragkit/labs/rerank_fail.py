@@ -2,7 +2,7 @@
 
 uv run python -m ragkit.labs.rerank_fail
 
-뜻 검색(리랭커 없음)과 리랭커 A 최종 칸(labs.rerank_ladder와 같은 칸)의
+벡터 검색(리랭커 없음)과 리랭커 A 최종 칸(labs.rerank_ladder와 같은 칸)의
 1위가 정답 근거인지(Hit@1)를 문항마다 견준다. 맞음·틀림이 바뀐 문항만
 찍고, 바뀐 1위가 정답 문서의 형제 상품(이름 앞 단어가 같은 다른 상품)이면
 따로 표시한다. 두 칸의 답 판정(정답성, labs.rerank_ladder 캐시)도 붙인다.
@@ -37,7 +37,7 @@ def main() -> None:
     before = metric_values(base, "hit@1")
     after = metric_values(final.run, "hit@1")
     titles = base.titles()
-    print(f"[1위 맞음·틀림이 바뀐 문항] 뜻 검색 → {final.name}(답 있음 문항만)")
+    print(f"[1위 맞음·틀림이 바뀐 문항] 벡터 검색 → {final.name}(답 있음 문항만)")
     counts = {"고침": 0, "망침": 0, "그대로": 0}
     for item in setup.items:
         if item.id not in before:
@@ -52,9 +52,9 @@ def main() -> None:
         note = sibling_note(new.doc_id, gold, titles)
         print(f"[{kind}{note}] {item.id} {item.question}")
         same = old.doc_id == new.doc_id
-        print(f"  정답 {', '.join(gold)} / 뜻 1위 {label(old, titles, same)}"
+        print(f"  정답 {', '.join(gold)} / 벡터 1위 {label(old, titles, same)}"
               f" → A 1위 {label(new, titles, same)}")
-        print(f"  답 판정: 뜻 {verdicts[0][item.id]} → "
+        print(f"  답 판정: 벡터 {verdicts[0][item.id]} → "
               f"A {verdicts[1][item.id]}")
     print(f"  고침 {counts['고침']}, 망침 {counts['망침']}, "
           f"1위 맞음·틀림이 그대로 {counts['그대로']}")

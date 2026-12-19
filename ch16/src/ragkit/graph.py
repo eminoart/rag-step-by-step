@@ -1,6 +1,6 @@
 """조문 그래프(14장): 규칙(정규식)으로 참조·위임·준용 간선을 뽑는다.
 
-마디 = 조문(문서 id 그대로 '법:60', '영:30', '규칙:9'). 간선은 '인용하는
+노드 = 조문(문서 id 그대로 '법:60', '영:30', '규칙:9'). 간선은 '인용하는
 조문 → 인용된 조문' 방향으로 networkx DiGraph에 넣는다. 넓힐 때는
 양방향 이웃을 본다(search/graph.py).
 
@@ -213,7 +213,7 @@ def rule_edges(docs: list[Doc]) -> tuple[list[Edge], Counter]:
 
 
 def build_graph(docs: list[Doc], edges: list[Edge]) -> nx.DiGraph:
-    """조문 마디 + 있는 조문 사이 간선. 간선의 kinds = 종류 집합."""
+    """조문 노드 + 있는 조문 사이 간선. 간선의 kinds = 종류 집합."""
     graph = nx.DiGraph()
     graph.add_nodes_from(d.id for d in docs)
     for e in edges:

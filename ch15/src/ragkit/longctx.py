@@ -4,7 +4,7 @@
 이어 붙인다. 청크(235개)가 아니라 조문 하나가 한 덩어리다. 그다음
 지시, 맨 끝에 질문이 온다. 프롬프트 모양은 5장 ③ 구조화 출력 그대로라
 답·인용·거절·형식 검사를 기본 RAG와 같은 코드로 다룬다. 다른 점은
-넣는 조각이 '검색 상위 5개'가 아니라 '전부'라는 것 하나다.
+넣는 청크가 '검색 상위 5개'가 아니라 '전부'라는 것 하나다.
 """
 
 from ragkit.cache import CachedLLM
@@ -17,7 +17,7 @@ NO_SPLIT = 10**9  # 조문을 항 단위로 나누지 않는다
 
 
 def law_articles(docs: list) -> list[Hit]:
-    """조문 하나 = 조각 하나, 법 → 영 → 규칙·조 번호 순."""
+    """조문 하나 = 청크 하나, 법 → 영 → 규칙·조 번호 순."""
     chunks = split_articles(docs, size=NO_SPLIT)
     chunks.sort(key=lambda c: article_key(c.doc_id))
     return [Hit(c, 0.0) for c in chunks]  # 점수는 쓰지 않는다

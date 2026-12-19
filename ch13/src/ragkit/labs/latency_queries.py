@@ -4,7 +4,7 @@ uv run python -m ragkit.labs.latency_queries
 
 평가 세트 질문 100개에 같은 질문을 다르게 쓴 변형 4개씩을 더해 약
 500개. 100개로는 p95(느린 쪽 5%)가 질문 몇 개에 좌우되어 흔들린다.
-변형은 합성 모델이 만들고(판 번호는 그대로 둔다), 질의 벡터는
+변형은 합성 모델이 만들고(버전 번호는 그대로 둔다), 질의 벡터는
 ch12-embed에 쌓는다. ANN 재현율과 지연만 재고 정답은 매기지 않는다.
 """
 
@@ -58,9 +58,9 @@ def main() -> None:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
     asked = sum(version_of(r["question"]) is not None for r in rows)
     print(f"[질의 묶음] {meta['name']} {len(items)}개 + 변형 "
-          f"{len(rows) - len(items)}개 = {len(rows)}개, 판이 든 질의 "
+          f"{len(rows) - len(items)}개 = {len(rows)}개, 버전이 든 질의 "
           f"{asked}개")
-    print(f"  변형 중 원래 질문과 판(또는 판 없음)이 같은 것 {same}개")
+    print(f"  변형 중 원래 질문과 버전(또는 버전 없음)이 같은 것 {same}개")
     print(f"[저장] {LATENCY_SET}")
     print_cost(llm)
 

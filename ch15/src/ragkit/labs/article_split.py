@@ -2,7 +2,7 @@
 
 uv run python -m ragkit.labs.article_split
 
-7장 ⑤(뜻 검색)에서 조항 번호 문항마다 정답 근거가 몇 위였는지와
+7장 ⑤(벡터 검색)에서 조항 번호 문항마다 정답 근거가 몇 위였는지와
 답이 맞았는지를 함께 본다.
   놓침        상위 5(답에 넣는 청크)에 정답 근거가 없다 → 검색 문제
   찾고도 틀림  상위 5에 있는데 답이 틀렸다 → 읽고 따라가기 문제
@@ -71,7 +71,7 @@ def summary(run, ids: set[str]) -> str:
 
 
 def wrong(run, ids: set[str]) -> None:
-    """뜻 검색에서 틀린 문항의 질문과 채점 이유."""
+    """벡터 검색에서 틀린 문항의 질문과 채점 이유."""
     for item in [i for i in run.items if i.id in ids]:
         grade = next(g for g in run.grades if g.id == item.id)
         if grade.verdict == "맞음":

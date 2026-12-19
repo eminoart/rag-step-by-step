@@ -8,7 +8,7 @@ uv run python -m ragkit.labs.graph_runs --fresh    # 실제로 불러 잼(키)
 한다. 질의 임베딩·검색(넓히기 포함)·생성을 단계로 재고 트레이스를
 cache/ch14-latency.jsonl에 남긴다. 이때 받은 답은 답 캐시(ch14-answers)
 에도 덧붙여, 재생 때 같은 답을 채점한다. 검색에는 캐시의 질문 벡터를
-써서 어느 칸이든 같은 시작 조각에서 출발한다.
+써서 어느 칸이든 같은 시드 청크에서 출발한다.
 채점(judge-v2 정답성·충실도)은 재생 때 한다(ch14-judge 캐시).
 """
 
@@ -167,7 +167,7 @@ def p95_ms(run: CellRun) -> float:
 
 
 def context_size(run: CellRun) -> tuple[float, float]:
-    """컨텍스트 평균 조각 수·글자 수."""
+    """컨텍스트 평균 청크 수·글자 수."""
     hits = list(run.contexts.values())
     return (float(np.mean([len(h) for h in hits])),
             float(np.mean([sum(len(x.chunk.text) for x in h)
@@ -210,7 +210,7 @@ def main() -> None:
     rows = read_traces(RECORD)
     print(f"[환경] law-v1 {len(setup.items)}문항 × {len(runs)}칸 × "
           f"{rules.RUNS}번 = {len(rows)}줄, 잰 날 {rows[0]['at'][:10]}")
-    print("| 칸 | 조각 수 | 글자 수 | p50 ms | p95 ms | 질문당 $ | "
+    print("| 칸 | 청크 수 | 글자 수 | p50 ms | p95 ms | 질문당 $ | "
           "답함·거절·형식 실패·오류 |")
     print("|---|---|---|---|---|---|---|")
     for run in runs:

@@ -115,7 +115,7 @@ class Judge:
         return [str(c).strip() for c in data["claims"] if str(c).strip()]
 
     def support(self, claims: list[str], chunks: list[str]) -> list[Check]:
-        """주장마다 근거 조각(인용 청크)에 있나."""
+        """주장마다 인용 청크에 있나."""
         if not claims:
             return []
         prompt = SUPPORT_TEMPLATE.format(

@@ -43,7 +43,7 @@ def show_example(ps, chunks, doc_id: str) -> None:
         raise SystemExit(f"문서 {doc_id}의 학습 쌍이 없습니다. "
                          "--doc pds-02처럼 청크가 있는 문서를 주세요.")
     head = chunks[first.chunk].text.splitlines()[0]
-    print(f"  예) 정답 조각 {doc_id} '{head}'에서 만든 질문")
+    print(f"  예) 정답 청크 {doc_id} '{head}'에서 만든 질문")
     for p in ps.pairs:
         if p.chunk == first.chunk:
             print(f"    {p.id}  {p.question}")

@@ -5,7 +5,7 @@ uv run python -m ragkit.labs.ivf_ladder --scaled 100000   # 속도만 견줌
 
 청크 벡터(768차원)를 k-means로 √N개 군집에 나누고, 질문마다 가까운
 군집 nprobe개(1·4·16·64)만 본다. 같은 값으로 FAISS IndexIVFFlat도
-돌려 재현율·평가 세트 점수·지연을 견준다. 기준은 판 필터 + 전수.
+돌려 재현율·평가 세트 점수·지연을 견준다. 기준은 버전 필터 + 전수.
 """
 
 import argparse

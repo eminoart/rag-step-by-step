@@ -1,4 +1,4 @@
-"""13장 단위 테스트: 추적, 캐시 두 층, 판만 바꾼 짝, 판정 규칙, 공급자.
+"""13장 단위 테스트: 추적, 캐시 두 층, 버전만 바꾼 짝, 판정 규칙, 공급자.
 
 네트워크·키가 필요 없다(가짜 공급자와 가짜 Ollama 응답).
 """
@@ -115,7 +115,7 @@ def test_semantic_cache_scope_keeps_versions_apart():
     assert cache.get("1.35 버전 파드", unit(1, 0)) is not None
 
 
-# ---- 판만 바꾼 짝
+# ---- 버전만 바꾼 짝
 
 @pytest.mark.parametrize("before, after", [
     ("v1.35에서 되나요?", "v1.36에서 되나요?"),
@@ -145,7 +145,7 @@ def test_kind_splits_wrong_hits():
     assert cs.kind(served("k1-v1", "v1.35", "k1", "v1.35"), same) is None
     assert cs.kind(served("k1", None, "k9", None), same) == "다른 문항"
     assert cs.kind(served("k1-swap", "v1.36", "k1", "v1.35"),
-                   same) == "인용 판 틀림"
+                   same) == "인용 버전 틀림"
     assert cs.kind(served("k2-swap", "v1.36", "k2", "v1.35"),
                    same) == "내용 틀림"
 

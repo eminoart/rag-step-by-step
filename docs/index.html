@@ -144,7 +144,7 @@ uv sync --locked</code></pre>
     <h4>앞 권에서 여기까지: LLM 호출·토큰·임베딩을 한 번에 다시 보기</h4>
     <p class="q">같은 질문을 다섯 번 보내면, 답도 다섯 번 같을까?</p>
     <ul class="chips" aria-label="다루는 기술"><li>LLM 호출</li><li>토큰</li><li>임베딩</li></ul>
-    <ul class="gain"><li>실행마다 바뀌는 답을 캐시로 재생해 조건 맞추기</li><li>규정 문장의 토큰을 세고 임베딩으로 뜻의 거리 재기</li><li>찾기·넣기·답하기 세 단계와 단계마다 파는 장의 지도</li></ul>
+    <ul class="gain"><li>실행마다 바뀌는 답을 캐시로 재생해 조건 맞추기</li><li>규정 문장의 토큰을 세고 임베딩으로 뜻의 거리 재기</li><li>찾기·넣기·답하기와 단계마다 파는 장의 지도</li></ul>
     <p class="prep">준비: 20분 · 0장 다음 · Gemini 키(무료 등급으로 실습 가능)</p>
     <p class="btns"><a class="b2" href="https://github.com/eminoart/rag-step-by-step/tree/main/ch01">ch01 폴더 보기</a></p>
   </div>
@@ -188,7 +188,7 @@ uv sync --locked</code></pre>
     <h4>근거 달고 답하기: 인용 표시와 &quot;문서에 없으면 모릅니다&quot;</h4>
     <p class="q">규정에 없는 예외를 자신 있게 덧붙이는 답, 어떻게 막을까?</p>
     <ul class="chips" aria-label="다루는 기술"><li>근거 기반 생성</li><li>인용</li><li>거절</li></ul>
-    <ul class="gain"><li>번호 붙인 청크로 문장마다 근거 인용 받기</li><li>구조화 출력으로 문장·번호·거절을 칸으로 받아 코드로 검사</li><li>답 없음 거절·답 있음 오거절 두 숫자로 거절 기준 고르기</li></ul>
+    <ul class="gain"><li>번호 붙인 청크로 문장마다 근거 인용 받기</li><li>구조화 출력으로 문장·번호·거절을 나눠 받아 코드로 검사</li><li>답 없음 거절·답 있음 오거절로 거절 기준 고르기</li></ul>
     <p class="prep">준비: 50분 · 2·4장 다음 · 키 없어도 됨(캐시 재생)</p>
     <p class="btns"><a class="b2" href="https://github.com/eminoart/rag-step-by-step/tree/main/ch05">ch05 폴더 보기</a></p>
   </div>
@@ -210,7 +210,7 @@ uv sync --locked</code></pre>
     <h4>약관은 표와 조항으로 되어 있다: 파싱·청킹 실험과 새 평가 세트</h4>
     <p class="q">PDF 표의 금리가 다른 행에 붙어도, 점수표에서 보일까?</p>
     <ul class="chips" aria-label="다루는 기술"><li>문서 파싱</li><li>청킹 전략</li><li>표 처리</li></ul>
-    <ul class="gain"><li>4장 절차를 다시 돌려 만든 핀테크 약관 평가 세트</li><li>PDF부터 읽히고, 표는 행 이름을 붙여 글로 펴기</li><li>청킹 네 방식·세 크기를 같은 점수표로 견주기</li></ul>
+    <ul class="gain"><li>4장 절차를 다시 돌려 만든 핀테크 약관 평가 세트</li><li>PDF부터 읽히고, 표는 행 이름을 붙여 글로 바꾸는 표 직렬화</li><li>청킹 방식과 크기를 같은 점수표로 견주기</li></ul>
     <p class="prep">준비: 70분 · 4·6장 다음 · 키 없어도 됨(캐시 재생)</p>
     <p class="btns"><a class="b2" href="https://github.com/eminoart/rag-step-by-step/tree/main/ch07">ch07 폴더 보기</a></p>
   </div>
@@ -230,9 +230,9 @@ uv sync --locked</code></pre>
   <div class="body">
     <p class="no">9장</p>
     <h4>다시 고르기: 오픈 cross-encoder 리랭커</h4>
-    <p class="q">정답이 후보 안에 들어왔는데, 다시 고르면 1위가 바뀔까?</p>
+    <p class="q">정답이 후보 안에 들어왔는데, 리랭킹하면 1위가 바뀔까?</p>
     <ul class="chips" aria-label="다루는 기술"><li>리랭커</li><li>cross-encoder</li></ul>
-    <ul class="gain"><li>크로스 인코더로 후보를 다시 줄 세우기</li><li>후보 수별 점수와 p50·p95 지연을 한 표에</li><li>숫자로 이긴 LLM 순위도 비용·지시 어김·API 의존까지 따져 고르기</li></ul>
+    <ul class="gain"><li>크로스 인코더로 후보를 리랭킹하기</li><li>후보 수별 점수와 p50·p95 지연을 한 표에</li><li>숫자로 이긴 LLM 순위도 비용·지시 어김·API 의존까지 따져 고르기</li></ul>
     <p class="prep">준비: 50분 · 3·4·8장 다음 · 키 없어도 됨(캐시 재생)</p>
     <p class="btns"><a class="b2" href="https://github.com/eminoart/rag-step-by-step/tree/main/ch09">ch09 폴더 보기</a><a class="b1" href="https://colab.research.google.com/github/eminoart/rag-step-by-step/blob/main/ch09/notebooks/ch09_reranker_colab.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="" width="117" height="20"> <span>코랩에서 열기</span></a></p>
   </div>
@@ -241,7 +241,7 @@ uv sync --locked</code></pre>
   <div class="body">
     <p class="no">10장</p>
     <h4>질문을 고쳐 묻고 조각에 문맥 붙이기: 질의 변환과 컨텍스트 검색</h4>
-    <p class="q">조각만 봐서는 공지인지 상품설명서인지 모른다면?</p>
+    <p class="q">청크만 봐서는 공지인지 상품설명서인지 모른다면?</p>
     <ul class="chips" aria-label="다루는 기술"><li>질의 변환</li><li>HyDE</li><li>멀티쿼리</li><li>Contextual Retrieval</li></ul>
     <ul class="gain"><li>청크마다 &#x27;어느 문서의 어느 부분&#x27; 문장을 붙여 다시 색인</li><li>재작성·멀티쿼리·HyDE를 한 사다리로 재기</li><li>색인 때 한 번 드는 비용과 질문마다 드는 비용 따로 셈하기</li></ul>
     <p class="prep">준비: 60분 · 8·9장 다음 · 키 없어도 됨(캐시 재생)</p>
@@ -254,7 +254,7 @@ uv sync --locked</code></pre>
     <h4>임베딩 모델 고르기와 미세조정: Gemini 대 bge-m3, 임베딩·리랭커를 우리 문서에 맞추기</h4>
     <p class="q">임베딩 모델을 바꾸거나 우리 문서로 더 학습시키면, 순위가 오를까?</p>
     <ul class="chips" aria-label="다루는 기술"><li>임베딩 모델 선택</li><li>미세조정</li></ul>
-    <ul class="gain"><li>Gemini·bge-m3·e5-small을 같은 평가 세트로 견주기</li><li>미세조정 결과를 &#x27;효과&#x27;와 &#x27;채택&#x27; 두 줄로 읽기</li><li>8~11장 판정을 한 장에 모은 2부 판단표</li></ul>
+    <ul class="gain"><li>Gemini·bge-m3·e5-small을 같은 평가 세트로 견주기</li><li>미세조정 결과를 &#x27;효과&#x27;와 &#x27;채택&#x27;으로 나눠 읽기</li><li>8~11장 판정을 한 장에 모은 2부 판단표</li></ul>
     <p class="prep">준비: 30분 · 3·4·7·9·10장 다음 · 키 없음(캐시 재생)</p>
     <p class="btns"><a class="b2" href="https://github.com/eminoart/rag-step-by-step/tree/main/ch11">ch11 폴더 보기</a></p>
   </div>
@@ -276,7 +276,7 @@ uv sync --locked</code></pre>
     <h4>벡터 인덱스 뜯어보기: IVF·HNSW를 작게 직접 짜고 FAISS·Qdrant로 갈아 끼우기</h4>
     <p class="q">1만 2천 청크를 전수로 찾아도 몇 ms라면, 인덱스는 언제 필요할까?</p>
     <ul class="chips" aria-label="다루는 기술"><li>벡터 DB</li><li>ANN 인덱스</li><li>IVF</li><li>HNSW</li><li>FAISS</li><li>Qdrant</li></ul>
-    <ul class="gain"><li>판이 든 질문은 검색 안에서 그 판으로 거르기</li><li>늘린 벡터로 전수 검색이 버거워지는 규모 재기</li><li>IVF·HNSW를 직접 짜고 &#x27;잃지 않기&#x27; 규칙으로 FAISS·Qdrant 고르기</li></ul>
+    <ul class="gain"><li>버전이 든 질문은 검색 안에서 그 버전으로 거르기</li><li>늘린 벡터로 전수 검색이 버거워지는 규모 재기</li><li>IVF·HNSW를 직접 짜고 &#x27;잃지 않기&#x27; 규칙으로 FAISS·Qdrant 고르기</li></ul>
     <p class="prep">준비: 75분 · 3·4·7·11장 다음 · 키 없어도 됨(캐시 재생)</p>
     <p class="btns"><a class="b2" href="https://github.com/eminoart/rag-step-by-step/tree/main/ch12">ch12 폴더 보기</a></p>
   </div>
@@ -287,7 +287,7 @@ uv sync --locked</code></pre>
     <h4>운영 직전에 재야 할 것: 관측·비용·지연·캐싱, 그리고 공급자 바꾸기</h4>
     <p class="q">답 하나의 시간과 돈은 어디서 새고, 같은 질문엔 또 만들어야 할까?</p>
     <ul class="chips" aria-label="다루는 기술"><li>LLMOps</li><li>관측</li><li>OpenTelemetry</li><li>의미 캐시</li><li>비용·지연</li></ul>
-    <ul class="gain"><li>단계별 시간·토큰·비용을 남기는 질문당 트레이스 한 줄</li><li>p50·p95와 질문당 비용을 함께 보는 운영 점수표</li><li>판을 키에 넣은 의미 캐시와 공급자 바꿔 끼우기</li></ul>
+    <ul class="gain"><li>단계별 시간·토큰·비용을 남기는 질문당 트레이스 한 줄</li><li>p50·p95와 질문당 비용을 함께 보는 운영 점수표</li><li>버전을 키에 넣은 의미 캐시와 공급자 바꿔 끼우기</li></ul>
     <p class="prep">준비: 약 50분(재생 경로) · 0·12장 다음 · 키 없어도 됨(기록·캐시 재생)</p>
     <p class="btns"><a class="b2" href="https://github.com/eminoart/rag-step-by-step/tree/main/ch13">ch13 폴더 보기</a></p>
   </div>
@@ -309,7 +309,7 @@ uv sync --locked</code></pre>
     <h4>검색을 몇 번 할 것인가: 긴 문맥·기본 RAG·에이전틱 RAG 비교</h4>
     <p class="q">검색을 여러 번 하거나 문서를 통째로 넣으면, 한 번 찾는 RAG보다 나을까?</p>
     <ul class="chips" aria-label="다루는 기술"><li>에이전틱 RAG</li><li>Adaptive RAG(라우터)</li><li>긴 문맥 LLM</li><li>함수 호출</li></ul>
-    <ul class="gain"><li>모델이 검색 도구를 골라 부르는 에이전트 루프와 통째로 넣는 긴 문맥 칸</li><li>정답성·비용·지연을 결과 전에 정한 규칙으로 판정한 4부 판단표</li><li>질문 종류로 길을 고르는 라우터와 근거 위치 실험</li></ul>
+    <ul class="gain"><li>모델이 검색 도구를 골라 부르는 에이전트 루프와 통째로 넣는 긴 문맥 방식</li><li>정답성·비용·지연을 결과 전에 정한 규칙으로 판정한 4부 판단표</li><li>질문 종류로 길을 고르는 라우터와 근거 위치 실험</li></ul>
     <p class="prep">준비: 70분 · 5·6·14장 다음 · 키 없어도 됨(재생 0원)</p>
     <p class="btns"><a class="b2" href="https://github.com/eminoart/rag-step-by-step/tree/main/ch15">ch15 폴더 보기</a></p>
   </div>

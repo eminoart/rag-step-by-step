@@ -3,8 +3,8 @@
 uv sync --locked --group finetune
 uv run python -m ragkit.labs.train_reranker
 
-9장 리랭커 A를 (질문, 조각, 1 또는 0)으로 이진 분류 학습한다.
-정답 조각은 1, 하드 네거티브는 0이다. 모델은 models/에 저장하고
+9장 리랭커 A를 (질문, 청크, 1 또는 0)으로 이진 분류 학습한다.
+정답 청크는 1, 하드 네거티브는 0이다. 모델은 models/에 저장하고
 (커밋하지 않음), 9장과 같은 후보(하이브리드 RRF 상위 10)를 다시
 고른 점수·시간을 cache/ch11-rerank.jsonl에 새로 쓴다.
 --drop-shared는 정답과 줄을 공유하는 네거티브를 거르고 같은 설정으로

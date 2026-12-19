@@ -1,6 +1,6 @@
 """7장 실습이 같이 쓰는 준비: 핀테크 평가 세트, 실험 칸, 검색·답·채점.
 
-실험 칸(Recipe) 하나 = 읽기(parse) + 청크(chunk) + 최신 판만 검색 여부.
+실험 칸(Recipe) 하나 = 읽기(parse) + 청크(chunk) + 최신 버전만 검색 여부.
 임베딩·답변·채점은 1부 최종 그대로(gemini-embedding-2 3,072차원, 상위
 5개, gemini-3.5-flash-lite ③ 구조화 출력, 채점은 6장 judge-v2).
 캐시: 임베딩 ch07-embed(.jsonl.gz), 답 ch07-answers, 채점 ch07-judge·ch07-gpt.
@@ -57,16 +57,16 @@ class Recipe:
     name: str
     read: ReadConfig | None = ReadConfig()
     chunks: ChunkConfig = ChunkConfig()
-    latest_only: bool = False  # 같은 문서 번호면 최신 판만 검색
+    latest_only: bool = False  # 같은 문서 번호면 최신 버전만 검색
     images: bool = False  # 표를 그림으로 읽힌 글로 바꿈(labs.tables)
 
 
 BASELINE = Recipe("① 1부 최종 그대로", None)
 PDF_BASIC = Recipe("② + PDF 기본 추출", ReadConfig("basic", False, "rows",
                                                  False))
-PARSED = Recipe("③ + 표 펴기·칸 나누기·잡음 지우기")
+PARSED = Recipe("③ + 표 직렬화·칸 나누기·잡음 지우기")
 STRUCTURE = Recipe("④ + 조항 구조 청킹", chunks=ChunkConfig("structure"))
-LATEST = Recipe("⑤ + 최신 판만 검색", chunks=ChunkConfig("structure"),
+LATEST = Recipe("⑤ + 최신 버전만 검색", chunks=ChunkConfig("structure"),
                 latest_only=True)
 LADDER = (BASELINE, PDF_BASIC, PARSED, STRUCTURE, LATEST)
 
@@ -171,7 +171,7 @@ def make_chunks(recipe: Recipe, docs: list, llm) -> list:
 
 
 def latest(chunks: list) -> list[int]:
-    """최신 판 청크의 번호(상태가 superseded인 문서는 뺀다)."""
+    """최신 버전 청크의 번호(상태가 superseded인 문서는 뺀다)."""
     return [n for n, c in enumerate(chunks)
             if getattr(c, "meta", {}).get("status") != "superseded"]
 
@@ -212,7 +212,7 @@ def ask(run: Run, question: str) -> tuple[list[Hit], object]:
 
 def answer_run(run: Run, only: set[str] | None = None,
                llm: CachedLLM | None = None) -> list[Row]:
-    """1부 최종 답(③ 구조화 출력, 1단 임계값 없음). only면 그 문항만.
+    """1부 최종 답(③ 구조화 출력, 점수 거절 임계값 없음). only면 그 문항만.
     llm을 주면 그 캐시로 답한다(8장은 ch08-answers)."""
     llm = llm or answer_llm(run.log)
     titles = run.titles()

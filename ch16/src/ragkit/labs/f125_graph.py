@@ -5,10 +5,10 @@ uv run python -m ragkit.labs.f125_graph
 f125('26주적금 중도해지 금리 몇 %?')는 근거(특약 제6조)를 찾고도
 '기본약관 제11조 제2항의 이율을 준다'에서 멈춰 틀렸다(8장). 같은
 정규식으로 약관의 '「수신거래 기본약관」 제11조 제2항'·'제N조'를 간선으로
-만들고, 2부 최종 검색(뜻 검색, structure-500, 최신 판만) 위에 법령에서
-쓴 고침 칸(참조·위임만, 2홉, 넓힌 조각은 질문 유사도로 다시 골라 2개)을
+만들고, 2부 최종 검색(벡터 검색, structure-500, 최신 버전만) 위에 법령에서
+쓴 고침 칸(참조·위임만, 2홉, 넓힌 청크는 질문 유사도로 다시 골라 2개)을
 그대로 얹는다. 풀리면 풀린 대로, 안 풀리면 안 풀린 대로 찍는다.
-약관 조각은 '## 제N조' 제목으로 조문을 나눈다(한 조각에 조문이 여럿).
+약관 청크는 '## 제N조' 제목으로 조문을 나눈다(한 청크에 조문이 여럿).
 """
 
 import re
@@ -34,7 +34,7 @@ FIXED = rules.CELLS[4]  # 그래프 2홉 + 고침
 
 
 def sections(doc_id: str, text: str) -> list[tuple[str, str]]:
-    """조각 글을 '## 제N조' 제목으로 나눠 (조문 id, 글)."""
+    """청크 글을 '## 제N조' 제목으로 나눠 (조문 id, 글)."""
     found = list(HEADING.finditer(text))
     out = []
     for m, nxt in zip(found, found[1:] + [None]):
@@ -46,7 +46,7 @@ def sections(doc_id: str, text: str) -> list[tuple[str, str]]:
 
 
 def terms_graph(chunks: list, docs: dict) -> tuple[nx.DiGraph, list]:
-    """약관 조문 그래프와 조각마다 조문 목록. 「제목」은 문서 id로."""
+    """약관 조문 그래프와 청크마다 조문 목록. 「제목」은 문서 id로."""
     names = {docs[c.doc_id].title: c.doc_id for c in chunks}
     graph, chunk_units = nx.DiGraph(), []
     for chunk in chunks:
@@ -69,26 +69,26 @@ def terms_graph(chunks: list, docs: dict) -> tuple[nx.DiGraph, list]:
 def show(label: str, hits, answer, verdict) -> None:
     where = ", ".join(f"{h.chunk.doc_id}({h.chunk.meta.get('section')})"
                       for h in hits)
-    print(f"[{label}] 조각 {len(hits)}개: {where}")
+    print(f"[{label}] 청크 {len(hits)}개: {where}")
     print(f"  답: {answer.text()[:240]}")
     print(f"  정답성: {verdict.label or '거절'} — {verdict.reason[:160]}")
 
 
 def why(run, item, graph, chunk_units, query) -> None:
-    """넓히지 못했으면 까닭: 시작 조각의 조문, 근거 조각의 순위, 간선."""
+    """넓히지 못했으면 까닭: 시드 청크의 조문, 근거 청크의 순위, 간선."""
     scores = run.vectors @ query
     order = sorted(range(len(scores)), key=lambda n: -scores[n])
     start = order[:rules.START_K]
     units = [u for n in start for u in chunk_units[n]]
-    print(f"  시작 조각 {rules.START_K}개의 조문: "
-          + (", ".join(units) if units else "없음(제N조 제목 없는 조각)"))
+    print(f"  시드 청크 {rules.START_K}개의 조문: "
+          + (", ".join(units) if units else "없음(제N조 제목 없는 청크)"))
     ev = item.evidence[0]
     rank = next(r for r, n in enumerate(order, 1)
                 if run.chunks[n].doc_id == ev.doc_id
                 and run.chunks[n].start <= ev.start < run.chunks[n].end)
     source = article_id(ev.doc_id, int(ev.where[1:-1]), None)
     targets = [b for _, b in graph.out_edges(source)]
-    print(f"  근거 조각 순위 {rank}위(시작 밖이면 넓히지 못함), 그래프의 "
+    print(f"  근거 청크 순위 {rank}위(시작 밖이면 넓히지 못함), 그래프의 "
           f"{source} → " + ", ".join(targets))
 
 
@@ -100,7 +100,7 @@ def main() -> None:
     with friendly_errors():
         query = question_matrix(embed_llm(log), [item])[0]
     graph, chunk_units = terms_graph(run.chunks, run.docs)
-    print(f"[약관 그래프] 조각 {len(run.chunks)}개, 조문 마디 "
+    print(f"[약관 그래프] 청크 {len(run.chunks)}개, 조문 노드 "
           f"{graph.number_of_nodes()}, 간선 {graph.number_of_edges()}")
     print(f"[{ITEM}] {item.question}")
     print(f"  근거: {item.evidence[0].doc_id} {item.evidence[0].where} → "
@@ -111,7 +111,7 @@ def main() -> None:
         base = run.hits(item)
         a = answer_with_citations(answer_llm(log), FINAL, item.question,
                                   base, titles)
-        show("2부 최종(뜻 검색 상위 5, 7장 답 캐시)", base, a,
+        show("2부 최종(벡터 검색 상위 5, 7장 답 캐시)", base, a,
              jg.correctness(item, a.text()))
         plan = Expand(FIXED.hops, FIXED.edges, rules.START_K,
                       FIXED.rerank, rules.EXPAND_CAP, rules.NAIVE_MAX)

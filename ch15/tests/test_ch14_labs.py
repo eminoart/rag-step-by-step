@@ -210,5 +210,5 @@ def test_graph_fail_scene_and_handover(project, capsys, monkeypatch):
 def test_f125_graph(project, capsys, monkeypatch):
     out = run(f125_graph, capsys, monkeypatch)
     assert "그래프의 spc-05:6 → ter-02:11" in out
-    assert "[그래프 2홉 + 고침] 조각 3개" in out
+    assert "[그래프 2홉 + 고침] 청크 3개" in out
     assert "API 0회" in out

@@ -4,7 +4,7 @@
   FaissIVF    IndexIVFFlat: k-means 군집 + nprobe(기본값 1)
   FaissHNSW   IndexHNSWFlat: M은 꼭 넘긴다(기본값 없음), 거리 기본이
               L2라 METRIC_INNER_PRODUCT를 준다. efSearch 기본값 16
-판 필터는 검색 매개변수의 sel(IDSelectorBitmap)로 검색 안에서 거른다.
+버전 필터는 검색 매개변수의 sel(IDSelectorBitmap)로 검색 안에서 거른다.
 메모리는 인덱스를 직렬화한 바이트 수로 잰다.
 """
 

@@ -33,7 +33,7 @@ def main() -> None:
     print(f"  정답 근거: {', '.join(gold) or '없음(답 없는 문항)'}")
     n = setup.items.index(item)
     first = ranked_by(setup.dense.vectors, setup.queries[n][None, :])
-    show("뜻 검색(질문 그대로)", first, chunks, titles, gold)
+    show("벡터 검색(질문 그대로)", first, chunks, titles, gold)
     with friendly_errors():
         for kind, name in KINDS.items():
             tf = QueryTransformer(kind, embedder(log), log)

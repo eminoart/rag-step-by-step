@@ -1,6 +1,6 @@
-"""9장 실습이 같이 쓰는 준비: 하이브리드 RRF 후보 → 다시 고르기.
+"""9장 실습이 같이 쓰는 준비: 하이브리드 RRF 후보 → 리랭킹.
 
-2부 기본 검색은 뜻 검색이다(8장 결정 4 결과). 리랭커의 후보 풀은
+2부 기본 검색은 벡터 검색이다(8장 결정 4 결과). 리랭커의 후보 풀은
 하이브리드 RRF(k 60, 8장과 같음) 상위 10·20·50이다. 후보 100은
 청크 124개의 80%라 '넓게 찾고 좁게 고르기'가 되지 않아 뺀다.
 점수는 8장과 같은 평가 세트·같은 짝지은 부트스트랩으로 잰다.
@@ -53,7 +53,7 @@ class Cell:
 
 
 def candidates(setup: Setup) -> dict[str, Ranked]:
-    """8장 하이브리드 RRF: 뜻 상위 50 + BM25 상위 50을 섞은 순위."""
+    """8장 하이브리드 RRF: 벡터 상위 50 + BM25 상위 50을 섞은 순위."""
     return rrf_ranked(dense_ranked(setup), bm25_ranked(setup, FUSE_WITH))
 
 
@@ -86,7 +86,7 @@ def rerank_cell(setup: Setup, pool: dict[str, Ranked], ranker,
 
 def candidate_seconds(setup: Setup) -> list[float]:
     """후보 만들기에 더 드는 시간(BM25 + RRF, 질문마다 이 장비에서 잼).
-    뜻 검색은 리랭커가 없어도 하므로 뺀다."""
+    벡터 검색은 리랭커가 없어도 하므로 뺀다."""
     index = bm25_index(setup.dense.chunks, FUSE_WITH)
     dense = dense_ranked(setup)
     out = []

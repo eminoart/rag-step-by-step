@@ -133,7 +133,7 @@ def framework(result: Result, lines: tuple[int, int, int],
     ratio = answer_usd(result.default) / answer_usd(result.base)
     out.append("- 기본값 − 직접: " + " · ".join(
         f"{NAMES[m]} {fmt(first[m])}" for m in JUDGED)
-        + f". 기본값 칸은 조각 {len(result.default.chunks)}개(문서 "
+        + f". 기본값 칸은 청크 {len(result.default.chunks)}개(문서 "
         f"{len(result.base.docs)}개)라 문서가 통째로 문맥에 들어가고, "
         f"답 비용은 {ratio:.2f}배. 규칙은 재현만 판정하므로 이 칸은 "
         "채택 후보로 보지 않았다")
@@ -170,7 +170,7 @@ def render(numbers: dict, result: Result, usd: dict[str, str],
         "채점 judge-v2(gemini-3.8-flash)", "",
         "## 한 쪽 요약", "",
         "**결론** 네 종류 문서에서 점수를 움직인 것은 데이터와 규칙"
-        "(PDF 읽기·판 필터)이었다. 1부 거절 규칙은 답 없음 "
+        "(PDF 읽기·버전 필터)이었다. 1부 거절 규칙은 답 없음 "
         "거절률을 0.80에서 1.00으로 올렸지만 답 없음이 10문항뿐이라 "
         "짝 차이 구간이 0에 닿아 '구분 안 됨'이다. 검색·답 쪽 고급 "
         "기법(하이브리드·오픈 리랭커·질의 변환·미세조정·그래프·에이전트·"

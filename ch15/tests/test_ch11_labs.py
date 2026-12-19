@@ -58,7 +58,7 @@ def test_finetune_report_effect_and_adoption(project, capsys,
     assert "| 미세조정 e5-small | 0.43 [0.31, 0.55] |" in out
     assert "  미세조정 e5-small: 채택 Hit@1 -0.24 [-0.37, -0.10]" in out
     assert "→ 못 넘음" in out
-    assert "  → 2부 최종: 2부 기본 그대로(뜻 검색, 리랭커 없음)" in out
+    assert "  → 2부 최종: 2부 기본 그대로(벡터 검색, 리랭커 없음)" in out
     assert "| e5-small(세 짝) | 343 |" in out
     assert "API 0회" in out
 
@@ -90,7 +90,7 @@ def test_leak_check_needs_leak_training(project, capsys, monkeypatch):
 
 def test_part2_report_scoreboard(project, capsys, monkeypatch):
     out = run(part2_report, capsys, monkeypatch)
-    assert "  8장 하이브리드: 못 넘음 → 뜻 검색 유지" in out
+    assert "  8장 하이브리드: 못 넘음 → 벡터 검색 유지" in out
     assert "  11장 미세조정: e5-small·리랭커 A 모두 못 넘음 → " \
         "2부 기본 그대로" in out
     assert "| 정답성 | 0.60 [0.48, 0.72] | 0.93 [0.87, 0.99] | " \
@@ -115,11 +115,11 @@ def test_hard_negatives_drop_shared(project, capsys, monkeypatch):
 def test_finetune_report_reference_is_outside_verdict(project, capsys,
                                                        monkeypatch):
     out = run(finetune_report, capsys, monkeypatch)
-    head, tail = out.split("  → 2부 최종: 2부 기본 그대로(뜻 검색, "
+    head, tail = out.split("  → 2부 최종: 2부 기본 그대로(벡터 검색, "
                            "리랭커 없음)\n")
     assert "거른 네거티브" not in head  # 판정 구역에는 없다
     assert tail.startswith("[결과를 본 뒤 고친 칸(판정 밖, 참고)] "
-                           "정답 조각과 줄을 공유한 네거티브 102개")
+                           "정답 청크와 줄을 공유한 네거티브 102개")
     assert "| 미세조정 e5-small(거른 네거티브) | " in tail
     assert "| 미세조정 리랭커 A(거른 네거티브) | " in tail
     assert "API 0회" in tail
@@ -130,4 +130,4 @@ def test_finetune_report_without_reference(project, capsys, monkeypatch):
     out = run(finetune_report, capsys, monkeypatch)
     assert "고친 칸" not in out
     assert out.splitlines()[-2] == \
-        "  → 2부 최종: 2부 기본 그대로(뜻 검색, 리랭커 없음)"
+        "  → 2부 최종: 2부 기본 그대로(벡터 검색, 리랭커 없음)"

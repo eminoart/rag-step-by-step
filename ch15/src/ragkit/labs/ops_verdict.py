@@ -38,7 +38,7 @@ def cache_candidates(results) -> list[Candidate]:
 
 def board(candidates: list[Candidate]) -> None:
     print("| 후보 | ① 정답성 위 끝 | ② 질문당 비용(기준선) | ③ p95 ms"
-          "(기준선) | ④ 판 짝·전체 잘못 적중 | 넘음 |")
+          "(기준선) | ④ 버전 짝·전체 잘못 적중 | 넘음 |")
     print("|---|---|---|---|---|---|")
     for c in candidates:
         ok = checks(c)
@@ -57,7 +57,7 @@ def main() -> None:
     cells = cache_stream.measure(stream)
     candidates = provider_candidates(measured) + cache_candidates(cells)
     print("[규칙] ① 정답성 짝 차이 위 끝 ≥ 0 ② 질문당 비용 ≤ 기준선 "
-          "③ p95 ≤ 기준선 ④(캐시) 판 짝 0건·전체 1% 이하 → 넘은 것 중 "
+          "③ p95 ≤ 기준선 ④(캐시) 버전 짝 0건·전체 1% 이하 → 넘은 것 중 "
           "질문당 비용 최소")
     board(candidates)
     chosen = choose(candidates)

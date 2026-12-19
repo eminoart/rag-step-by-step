@@ -1,11 +1,11 @@
 """벡터 인덱스(12장)와 검색 색인 저장(2장).
 
-  base         공통 인터페이스(add·search·nbytes)와 판 필터(Filter)
+  base         공통 인터페이스(add·search·nbytes)와 버전 필터(Filter)
   flat         numpy 전수 검색(3장 dense_search를 인터페이스에 맞춤)
   ivf          IVF 직접 짜기: k-means로 군집을 나누고 nprobe개만 본다
   hnsw         HNSW 교육용 단순판: 층 고르기·탐욕 탐색·M·ef
   faiss_store  FAISS(IndexFlatIP·IndexIVFFlat·IndexHNSWFlat)
-  qdrant_store Qdrant 로컬 모드(내부는 전수 검색) + 판 필터
+  qdrant_store Qdrant 로컬 모드(내부는 전수 검색) + 버전 필터
   saved        2장 색인 파일 저장·읽기(옛 ragkit/index.py)
 """
 

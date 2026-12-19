@@ -4,7 +4,7 @@ uv sync --locked --group open
 uv run python -m ragkit.labs.rerank_ladder          # 캐시 재생
 uv run python -m ragkit.labs.rerank_ladder --live   # A를 내 CPU로 다시 잼
 
-기준은 2부 기본 검색인 뜻 검색(7장 ⑤, 리랭커 없음)이다. 후보는 8장
+기준은 2부 기본 검색인 벡터 검색(7장 ⑤, 리랭커 없음)이다. 후보는 8장
 하이브리드 RRF 상위 n개, 다시 고른 뒤 상위 10으로 점수를 매긴다.
 리랭커 A는 로컬 CPU 기본 경로, B는 비교 칸이다(이 장비 CPU 시간,
 코랩 GPU 시간은 labs.rerank_colab). 마지막에 결과 전에 정한 규칙
@@ -41,7 +41,7 @@ def main() -> None:
         b = [rerank_cell(setup, pool, large, n, f"B 후보 {n}")
              for n in POOLS]
     plain = [pool_cell(setup, pool, n) for n in POOLS]
-    print(f"[9장 다시 고르기] 답 있음 {len(metric_values(base.run, 'hit@1'))}"
+    print(f"[9장 리랭킹] 답 있음 {len(metric_values(base.run, 'hit@1'))}"
           f"문항, 청크 {len(setup.dense.chunks)}개, 후보 = 하이브리드 RRF")
     scores(base, [base, plain[0]] + a + b)
     speed(a + b, small)
@@ -69,11 +69,11 @@ def scores(base: Cell, cells: list[Cell]) -> None:
                  ci_text(paired_ci(base.run, cell.run, m))
                  for m in ("hit@1", "mrr@10")]
         print(f"| {cell.name} | " + " | ".join(values + diffs) + " |")
-    print("  점수 [95% 구간], 차이는 뜻 검색 대비 짝 차이(1,000번·시드 0)")
+    print("  점수 [95% 구간], 차이는 벡터 검색 대비 짝 차이(1,000번·시드 0)")
 
 
 def speed(cells: list[Cell], small: Reranker) -> None:
-    print("[지연] 질문당 다시 고르기 시간(76문항, 초)")
+    print("[지연] 질문당 리랭킹 시간(76문항, 초)")
     print("| 칸 | p50 | p95 | 장비 |")
     print("|---|---|---|---|")
     for c in cells:
@@ -101,10 +101,10 @@ def decide(base: Cell, a: list[Cell], b: list[Cell]) -> None:
               + f", p95 {cell.p95:.2f}초 → {'통과' if ok else '못 넘음'}")
     chosen = choose_reranker(base.run, a)  # 기본 경로(로컬 CPU)는 A
     if chosen is None:
-        print("  → 리랭커 A의 어느 칸도 넘지 못함: 2부 기본은 뜻 검색 그대로"
+        print("  → 리랭커 A의 어느 칸도 넘지 못함: 2부 기본은 벡터 검색 그대로"
               "(리랭커 없음)")
     else:
-        print(f"  → 2부 기본: 뜻 검색 + RRF 후보 + {chosen.name}")
+        print(f"  → 2부 기본: 벡터 검색 + RRF 후보 + {chosen.name}")
 
 
 def correctness(base: Cell, a: list[Cell], log) -> None:

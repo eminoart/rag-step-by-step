@@ -3,7 +3,7 @@
 uv run python -m ragkit.labs.llm_rank
 
 후보는 리랭커와 같은 하이브리드 RRF 상위 20이다. gemini-3.5-flash-lite에
-번호 붙인 조각 20개를 한 번에 넘기고 번호 목록(JSON)을 받는다.
+번호 붙인 청크 20개를 한 번에 넘기고 번호 목록(JSON)을 받는다.
 점수·질문당 지연·비용을 리랭커 A·B의 후보 20 칸 옆에 둔다.
 응답은 cache/ch09-llmrank.jsonl에서 재생한다(키 없이 됨).
 """
@@ -38,7 +38,7 @@ def main() -> None:
     print("|---|---|---|---|---|---|---|---|")
     for cell in [base] + cells:
         print(row(base, cell))
-    print("  차이는 뜻 검색 대비 짝 차이, 지연은 질문당 초"
+    print("  차이는 벡터 검색 대비 짝 차이, 지연은 질문당 초"
           "(A·B는 이 장비 CPU, LLM은 API 왕복)")
     per = llm.usd / len(llm.seconds)
     print(f"  LLM 칸 비용: 76문항 ${llm.usd:.4f}, 질문당 ${per:.6f}"

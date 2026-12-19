@@ -23,7 +23,7 @@ from ragkit.pipeline import (
 
 
 def print_hits(hits, titles) -> None:
-    print(f"[검색] 상위 {len(hits)}개(번호 = 프롬프트의 조각 번호)")
+    print(f"[검색] 상위 {len(hits)}개(번호 = 프롬프트의 청크 번호)")
     for n, hit in enumerate(hits, 1):
         c = hit.chunk
         print(f"  [{n}] {c.doc_id} {titles[c.doc_id]} {c.start}–{c.end} "
@@ -32,7 +32,7 @@ def print_hits(hits, titles) -> None:
 
 def print_answer(a) -> None:
     if a.stage == "score":
-        print("[1단 거절] 1위 점수가 임계값보다 낮아 LLM을 부르지 않음")
+        print("[점수 거절] 1위 점수가 임계값보다 낮아 LLM을 부르지 않음")
     else:
         if a.first:  # 검사에 걸려 다시 받았다
             print(f"[첫 시도(검사 실패)]\n{a.first.strip()}")
@@ -43,7 +43,7 @@ def print_answer(a) -> None:
             print(f"  {n}. {s.text}  {marks}")
         problems = ", ".join(a.problems) or "문제 없음"
         print(f"[검사] {problems}, 재시도 {a.retries}회")
-    stage = {"score": "1단(검색 점수)", "llm": "2단(LLM)",
+    stage = {"score": "점수 거절(검색 점수)", "llm": "LLM 거절",
              "check": "검증 실패(다시 받아도 검사에 걸림)"}.get(a.stage)
     print(f"[거절] {'예, ' + stage if a.refused else '아니요'}")
     print(f"[답] {a.text()}")
@@ -54,7 +54,7 @@ def main() -> None:
     parser.add_argument("question")
     parser.add_argument("--prompt", choices=PROMPTS, default="instruct")
     parser.add_argument("--threshold", type=float,
-                        help="1단: 1위 점수가 이보다 낮으면 거절")
+                        help="점수 거절: 1위 점수가 이보다 낮으면 거절")
     parser.add_argument("--show-prompt", action="store_true")
     args = parser.parse_args()
     llm = answer_llm(args.prompt, CostLog(LOG_DIR / "costs.jsonl"))

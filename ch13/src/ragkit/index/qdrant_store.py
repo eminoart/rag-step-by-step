@@ -1,4 +1,4 @@
-"""Qdrant 벡터 DB(12장): 같은 인터페이스로 갈아 끼우고 판으로 거른다.
+"""Qdrant 벡터 DB(12장): 같은 인터페이스로 갈아 끼우고 버전으로 거른다.
 
 로컬 모드(QdrantClient(":memory:") 또는 path=)는 서버 없이 파이썬
 안에서 돈다. 로컬 모드의 검색은 HNSW가 아니라 전수 검색이다:
@@ -26,8 +26,9 @@ from qdrant_client import QdrantClient, models
 from ragkit.index.base import LATEST, Filter, best_k
 
 COLLECTION = "k8s-ko"
-FIELD = "version"  # 판 페이로드 이름
-LATEST_FIELD = "latest"  # 최신 판이면 True
+FIELD = "version"  # 버전 페이로드 이름
+LATEST_FIELD = "latest"  # 최신 버전이면 True
+GROUP_FIELD = "group"  # 공개 범위(권한, access.py)
 
 
 class QdrantStore:
@@ -39,6 +40,7 @@ class QdrantStore:
                  recreate: bool = False):
         self.client = client or QdrantClient(":memory:")
         self.payloads = payloads  # 점마다 {"version": …, "latest": …}
+        # 권한으로 거르려면 "group"도(access.payload_of)
         self.version_index = version_index  # 서버 모드에서만 효과
         self.hnsw_ef = hnsw_ef  # 서버 모드 HNSW 탐색 폭(로컬은 무시)
         self.recreate = recreate  # 있던 컬렉션을 지워도 되는지
@@ -73,16 +75,14 @@ class QdrantStore:
         self.client.delete_collection(COLLECTION)
 
     def condition(self, keep: Filter | None):
-        """판 필터를 Qdrant 페이로드 조건으로. 둘 다 아니면 번호 목록
-        (로컬 모드에서는 번호 수천 개 목록이 아주 느리다)."""
+        """버전 필터(+권한)를 Qdrant 페이로드 조건으로."""
         if keep is None:
             return None
-        if keep.version is not None:
-            return match(FIELD, keep.version)
-        if keep.name == LATEST:
-            return match(LATEST_FIELD, True)
-        ids = keep.ids.tolist()
-        return models.Filter(must=[models.HasIdCondition(has_id=ids)])
+        if keep.groups is None:
+            return self.version_condition(keep)
+        groups = match_any(GROUP_FIELD, sorted(keep.groups))
+        # 버전 조건 AND 권한 조건
+        return models.Filter(must=[self.version_condition(keep), groups])
 
     def search(self, queries: np.ndarray, k: int,
                keep: Filter | None = None):
@@ -99,6 +99,16 @@ class QdrantStore:
             scores.append(top[1])
         return np.array(ids), np.array(scores)
 
+    def version_condition(self, keep: Filter) -> models.Filter:
+        """버전 필터. 버전도 최신 버전도 아니면 번호 목록
+        (로컬 모드에서는 번호 수천 개 목록이 아주 느리다)."""
+        if keep.version is not None:
+            return match(FIELD, keep.version)
+        if keep.name == LATEST:
+            return match(LATEST_FIELD, True)
+        ids = keep.ids.tolist()
+        return models.Filter(must=[models.HasIdCondition(has_id=ids)])
+
     def search_params(self):
         if self.hnsw_ef is None:
             return None
@@ -114,6 +124,12 @@ def match(key: str, value) -> models.Filter:
         key=key, match=models.MatchValue(value=value))])
 
 
+def match_any(key: str, values: list) -> models.Filter:
+    """values 가운데 하나와 같으면(빈 목록이면 아무것도 안 맞음)."""
+    return models.Filter(must=[models.FieldCondition(
+        key=key, match=models.MatchAny(any=values))])
+
+
 def server_client(url: str = "http://localhost:6333") -> QdrantClient:
     """서버 모드(선택, 미실행). 내 컴퓨터에서만 열리게 띄운다:
       docker run -p 127.0.0.1:6333:6333 qdrant/qdrant:v1.20.3
@@ -122,14 +138,14 @@ def server_client(url: str = "http://localhost:6333") -> QdrantClient:
     QDRANT__SERVICE__API_KEY를 주고 QdrantClient(url, api_key=...)로
     연결한다(키는 환경 변수에서 읽고 코드에 쓰지 않는다).
     그 뒤 QdrantStore(server_client(), payloads, version_index=True,
-    hnsw_ef=64). 판 필터용 페이로드 인덱스는 점을 넣기 전에 만든다
+    hnsw_ef=64). 버전 필터용 페이로드 인덱스는 점을 넣기 전에 만든다
     (필터용 간선이 그 뒤에 만든 그래프에만 생긴다, Qdrant 문서
     Indexing)."""
     return QdrantClient(url=url)
 
 
 def add_version_index(client: QdrantClient) -> None:
-    """서버 모드에서 판 필드에 페이로드 인덱스(로컬 모드에선 효과 없음)."""
+    """서버 모드에서 버전 필드에 페이로드 인덱스(로컬 모드에선 효과 없음)."""
     client.create_payload_index(COLLECTION, FIELD,
                                 models.PayloadSchemaType.KEYWORD)
     client.create_payload_index(COLLECTION, LATEST_FIELD,

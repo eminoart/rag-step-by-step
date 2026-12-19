@@ -29,19 +29,19 @@ def test_tokenize_shows_spacing_failure(project, capsys, monkeypatch):
 
 def test_ladder_and_decision(project, capsys, monkeypatch):
     out = run(keyword_ladder, capsys, monkeypatch)
-    assert "| 뜻 검색(7장 ⑤) | 0.67 [0.55, 0.78] | 0.79 [0.72, 0.86] | " \
+    assert "| 벡터 검색(7장 ⑤) | 0.67 [0.55, 0.78] | 0.79 [0.72, 0.86] | " \
         "0.97 [0.93, 1.00] | - | - |" in out
     assert "| BM25 공백 분리 | 0.45 [0.33, 0.57] |" in out
     assert "| BM25 형태소 | 0.30 [0.19, 0.40] |" in out
     assert "| 하이브리드 RRF | 0.60 [0.48, 0.72] | 0.75 [0.67, 0.82] | " \
         "1.00 [1.00, 1.00] | -0.07 [-0.16, +0.01] | " \
         "-0.04 [-0.10, +0.01] |" in out
-    assert "  → 2부 기본 검색: 뜻 검색 유지, 9장 리랭커 후보 풀은 " \
+    assert "  → 2부 기본 검색: 벡터 검색 유지, 9장 리랭커 후보 풀은 " \
         "하이브리드 RRF로 넓혀 다시 잰다" in out
     assert "같은 규칙을 넘은 칸: 없음" in out
     assert "| 하이브리드 RRF | 0.96 [0.90, 1.00] | 0.91 [0.73, 1.00] |" \
         in out
-    assert "  RRF − 뜻 짝 차이: +0.03 [-0.01, +0.09]" in out
+    assert "  RRF − 벡터 짝 차이: +0.03 [-0.01, +0.09]" in out
     assert "API 0회" in out
 
 
@@ -50,7 +50,7 @@ def test_article_split(project, capsys, monkeypatch):
     assert "| f045 | 7 · 틀림 · 놓침 | 7 · 틀림 · 놓침 | 5 · 맞음 · 맞음 |" \
         in out
     assert "| f125 | 5 · 틀림 · 찾고도 틀림 |" in out
-    assert "[뜻 검색(7장 ⑤)] 맞음 9, 놓침 1, 찾고도 틀림 1" in out
+    assert "[벡터 검색(7장 ⑤)] 맞음 9, 놓침 1, 찾고도 틀림 1" in out
     assert "[하이브리드 RRF] 맞음 10, 놓침 0, 찾고도 틀림 1" in out
     assert "API 0회" in out
 
@@ -58,10 +58,10 @@ def test_article_split(project, capsys, monkeypatch):
 def test_name_confusion_finds_sibling(project, capsys, monkeypatch):
     out = run(name_confusion, capsys, monkeypatch)
     assert "[형제 상품] f089 체크카드로 국내에서" in out
-    assert "  뜻 1위 0.744 pds-10 여울 체크카드 플러스 상품설명서" in out
-    assert "  정답 근거 순위: 뜻 5 · BM25 품사 3 · BM25 + 사전 2 · " \
+    assert "  벡터 1위 0.744 pds-10 여울 체크카드 플러스 상품설명서" in out
+    assert "  정답 근거 순위: 벡터 5 · BM25 품사 3 · BM25 + 사전 2 · " \
         "RRF 3 · RRF + 사전 3" in out
-    assert "  뜻 검색 답(맞음): 여울 체크카드 플러스는 전월 실적 충족 시" \
+    assert "  벡터 검색 답(맞음): 여울 체크카드 플러스는 전월 실적 충족 시" \
         in out  # 묻지 않은 형제 상품을 먼저 말한다
     assert "[찾은 문항] 7개" in out
     assert "API 0회" in out
@@ -71,4 +71,4 @@ def test_params_do_not_flip_conclusion(project, capsys, monkeypatch):
     out = run(keyword_params, capsys, monkeypatch)
     assert "| 1.2 | 0.75 | Lucene·이 책 | 0.48 | 0.63 |" in out
     assert "| 60 | 0.60 | 0.75 |" in out
-    assert "  뜻 검색(7장 ⑤): 0.67 | 0.79" in out
+    assert "  벡터 검색(7장 ⑤): 0.67 | 0.79" in out

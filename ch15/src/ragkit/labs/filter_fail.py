@@ -1,10 +1,10 @@
-"""실패 사례(12장): nprobe를 낮추고 판 필터를 검색 '뒤에' 걸면.
+"""실패 사례(12장): nprobe를 낮추고 버전 필터를 검색 '뒤에' 걸면.
 
 uv run python -m ragkit.labs.filter_fail
 
 FAISS IVF(nlist √N)에서 두 방법을 견준다.
-  사전 필터  검색 안에서 그 판 청크만 본다(sel, 이 장의 기본)
-  사후 필터  판을 가리지 않고 상위 10개를 찾은 뒤 다른 판을 버린다
+  사전 필터  검색 안에서 그 버전 청크만 본다(sel, 이 장의 기본)
+  사후 필터  버전을 가리지 않고 상위 10개를 찾은 뒤 다른 버전을 버린다
 묶음마다 남은 결과 수(평균·최소), 답에 넣을 5개를 못 채운 문항,
 결과가 하나도 없는 문항, Hit@1·MRR@10·Recall@5.
 """
@@ -60,7 +60,7 @@ def line(run: Run, ids: set[str]) -> str:
 
 
 def twin_share(chunks) -> float:
-    """다른 판에 글이 똑같은 청크가 있는 비율."""
+    """다른 버전에 글이 똑같은 청크가 있는 비율."""
     seen: dict[str, set] = {}
     for c in chunks:
         seen.setdefault(c.text, set()).add(c.meta["version"])
@@ -74,9 +74,9 @@ def main() -> None:
     ivf = FaissIVF(nlist_for(len(vectors)))
     ivf.add(vectors)
     answerable = {i.id for i in setup.items if i.answerable}
-    groups = {f"판 {v}": tagged_ids(setup.items, v) & answerable
+    groups = {f"버전 {v}": tagged_ids(setup.items, v) & answerable
               for v in VERSIONS}
-    groups["판 없음(최신 판만)"] = tagged_ids(setup.items, "-") & answerable
+    groups["버전 없음(최신 버전만)"] = tagged_ids(setup.items, "-") & answerable
     print(f"[실패 사례] FAISS IVF nlist {ivf.nlist}, 상위 {K_RUN}개, "
           "답 있는 문항만")
     print(f"| nprobe | 필터 | 묶음 | 남은 결과 평균 | 최소 | {K}개 미만 "
@@ -90,9 +90,9 @@ def main() -> None:
             for name, ids in groups.items():
                 print(f"| {n} | {how} | {name}({len(ids)}) | "
                       + line(run, ids))
-    print(f"[까닭] 청크 {twin_share(setup.corpus.chunks):.0%}는 다른 판에 "
+    print(f"[까닭] 청크 {twin_share(setup.corpus.chunks):.0%}는 다른 버전에 "
           "글이 똑같은 짝이 있다(벡터도 같아 같은 군집에 든다). 사후 "
-          "필터는 그 짝을 버려 결과가 반쯤 줄지만 한 판이 통째로 "
+          "필터는 그 짝을 버려 결과가 반쯤 줄지만 한 버전이 통째로 "
           "빠지지는 않았다")
     print_cost(setup.log)
 

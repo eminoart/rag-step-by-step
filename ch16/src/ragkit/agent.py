@@ -8,7 +8,7 @@
 labs/ch15_rules.py에 결과 전에 고정한 값을 쓴다. 조건에 닿으면 도구를
 끄고(mode NONE) 모은 근거로 마지막 답을 한 번 받는다.
 
-도구가 돌려준 조각에는 대화 전체에서 이어지는 번호 [1], [2]…를 붙인다.
+도구가 돌려준 청크에는 대화 전체에서 이어지는 번호 [1], [2]…를 붙인다.
 답의 citations는 이 번호다. 그래서 답 읽기·형식 검사·채점은 5장
 answer_with_citations와 같은 코드(read_reply)를 쓴다.
 
@@ -105,7 +105,7 @@ class Step:
 @dataclass
 class AgentResult:
     answer: Answer
-    context: list[Hit]  # 본 조각(번호 차례). 인용 번호가 가리킴
+    context: list[Hit]  # 본 청크(번호 차례). 인용 번호가 가리킴
     steps: list[Step]
     stop: str  # 멈춘 까닭(ch15_rules의 ANSWERED 등)
     model_calls: int = 0
@@ -230,11 +230,11 @@ def read_record(record: dict) -> Reply:
 # ---- 도구
 
 class Toolbox:
-    """도구 실행. 받은 조각에 대화 전체에서 이어지는 번호를 붙인다."""
+    """도구 실행. 받은 청크에 대화 전체에서 이어지는 번호를 붙인다."""
 
     def __init__(self, search, articles: dict[str, Hit], graph,
                  titles: dict[str, str]):
-        self.search = search  # query → 조각(Hit) K개
+        self.search = search  # query → 청크(Hit) K개
         self.articles = articles  # 조문 id → 조문 전문(Hit)
         self.graph = graph  # 14장 규칙 그래프
         self.titles = titles
@@ -242,7 +242,7 @@ class Toolbox:
         self.numbers: dict[tuple, int] = {}
 
     def number(self, hit: Hit) -> tuple[int, bool]:
-        """(번호, 처음 본 조각인가)."""
+        """(번호, 처음 본 청크인가)."""
         c = hit.chunk
         key = (c.doc_id, c.start, c.end)
         if key in self.numbers:

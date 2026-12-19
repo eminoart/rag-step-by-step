@@ -1,4 +1,4 @@
-"""12장 단위 테스트(키·네트워크 없이): Hugo 읽기, 판 필터, 인덱스, 규칙."""
+"""12장 단위 테스트(키·네트워크 없이): Hugo 읽기, 버전 필터, 인덱스, 규칙."""
 
 import importlib.util
 import warnings
@@ -59,7 +59,7 @@ def test_read_k8s_two_versions():
                   for v in ("v1.35", "v1.36")}
     assert len(by_version["v1.35"]) == 537
     assert len(by_version["v1.36"]) == 545
-    # 두 판에 같은 경로가 있으면 옛 판이 superseded
+    # 두 버전에 같은 경로가 있으면 이전 버전이 superseded
     assert all(d.meta["status"] == "superseded"
                for d in by_version["v1.35"])
     assert all(d.meta["status"] == "current" for d in by_version["v1.36"])
@@ -82,11 +82,11 @@ def test_fetch_script_matches_data_readme():
 @pytest.mark.parametrize("question, version", [
     ("v1.35에서 사이드카는?", "v1.35"),
     ("쿠버네티스 1.36 문서 기준으로 알려 줘", "v1.36"),
-    ("1.36.4 패치에서는?", "v1.36"),  # 패치 번호는 그 판으로
+    ("1.36.4 패치에서는?", "v1.36"),  # 패치 번호는 그 버전으로
     ("릴리스 v1.35.0의 변경점", "v1.35"),
     ("버전1.35 기준", "v1.35"),
     ("이 기능은 1.36.", "v1.36"),  # 문장 끝 마침표
-    ("v1.24부터 stable인 기능", None),  # 이 묶음에 없는 판
+    ("v1.24부터 stable인 기능", None),  # 이 묶음에 없는 버전
     ("파드가 안 떠요", None),
     ("이미지가 1.36GB예요", None),  # 단위가 붙은 숫자
     ("로그가 1.35 GB 넘으면?", None),
@@ -197,7 +197,7 @@ def test_qdrant_local_equals_flat_with_version_filter():
     by_payload = Filter(np.array([v == "v1.35" for v in versions]),
                         "v1.35")
     latest = Filter(~by_payload.mask, name=LATEST)  # latest = True
-    by_ids = Filter(by_payload.mask)  # 판 이름 없이 번호로
+    by_ids = Filter(by_payload.mask)  # 버전 이름 없이 번호로
     for keep in (None, by_payload, latest, by_ids):
         a = store.search(q, 10, keep)[0]
         b = flat.search(q, 10, keep)[0]

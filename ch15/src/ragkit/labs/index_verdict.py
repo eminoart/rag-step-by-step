@@ -136,7 +136,7 @@ def main() -> None:
 def final_cell(setup, chosen: str, vectors) -> None:
     """지금 규모의 판정이 3부 최종 칸(13장 기준선). 정답성도 매긴다."""
     if chosen == rules.FLAT:
-        run = flat_run(setup, "② + 판 필터(전수, 3,072차원)", True)
+        run = flat_run(setup, "② + 버전 필터(전수, 3,072차원)", True)
     else:
         index = next(i for i in candidates(vectors) if i.name == chosen)
         run = run_of(setup, index, f"② + {chosen}")

@@ -1,6 +1,6 @@
 """12장 인덱스 실험이 같이 쓰는 준비: 768차원 칸, 재현율, 지연, 규모.
 
-모든 인덱스 칸은 '② + 판 필터' 칸 위에서 잰다(같은 판 필터를 검색
+모든 인덱스 칸은 '② + 버전 필터' 칸 위에서 잰다(같은 버전 필터를 검색
 안에서 건다). 차원은 3,072의 앞 768개(index_rules.DIM).
   ANN 재현율@10  지연 측정 질의 묶음(약 500개)마다 전수 상위 10과
                  겹친 비율의 평균(동점은 같은 것으로 셈)
@@ -55,7 +55,7 @@ def nlist_for(n: int) -> int:
 
 @dataclass
 class Probe:
-    """지연·재현율용 질의 묶음: 벡터와 질의마다의 판 필터."""
+    """지연·재현율용 질의 묶음: 벡터와 질의마다의 버전 필터."""
 
     queries: np.ndarray  # DIM차원, 길이 1
     keeps: list[Filter]
@@ -68,7 +68,7 @@ def read_latency_set() -> list[dict]:
 
 
 def probe(setup: Setup) -> Probe:
-    """질의 벡터(캐시)를 DIM으로 자르고, 질의마다 판 필터를 붙인다."""
+    """질의 벡터(캐시)를 DIM으로 자르고, 질의마다 버전 필터를 붙인다."""
     rows = read_latency_set()
     texts = [r["question"] for r in rows]
     with friendly_errors():
@@ -128,8 +128,8 @@ def eval_diffs(setup: Setup, base, run) -> dict[str, tuple]:
 
 
 def flat768(setup: Setup):
-    """인덱스 실험의 기준: 판 필터 + 전수, 768차원."""
-    return flat_run(setup, f"전수 {DIM}차원 + 판 필터", True, DIM)
+    """인덱스 실험의 기준: 버전 필터 + 전수, 768차원."""
+    return flat_run(setup, f"전수 {DIM}차원 + 버전 필터", True, DIM)
 
 
 def run_of(setup: Setup, index, name: str | None = None):
@@ -160,7 +160,7 @@ def scaled(vectors: np.ndarray, size: int, seed: int = 0) -> np.ndarray:
 
 
 def scaled_keeps(setup: Setup, size: int) -> dict[str, Filter]:
-    """복제본은 원본의 판을 물려받는다(필터 마스크도 늘린다)."""
+    """복제본은 원본의 버전을 물려받는다(필터 마스크도 늘린다)."""
     out = {}
     for name in (LATEST, *VERSIONS):
         base = setup.corpus.keep(None if name == LATEST else name)

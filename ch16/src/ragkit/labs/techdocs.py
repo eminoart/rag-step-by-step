@@ -1,13 +1,13 @@
-"""12장 실습이 같이 쓰는 준비: 3부 문서, 평가 세트, 판 필터, 실험 칸.
+"""12장 실습이 같이 쓰는 준비: 3부 문서, 평가 세트, 버전 필터, 실험 칸.
 
-3부 데이터는 쿠버네티스 한국어 문서 두 판(v1.35·v1.36, CC BY 4.0,
+3부 데이터는 쿠버네티스 한국어 문서 두 버전(v1.35·v1.36, CC BY 4.0,
 data/k8s-ko/README.md). 청크는 2부 최종과 같은 규칙(structure-500:
 Markdown 제목에서 자르고 500자까지 합침), 임베딩도 같다
 (gemini-embedding-2 3,072차원). 인덱스 실험은 앞 768개만 쓴다.
 
 실험 칸
-  ① 2부 최종 그대로: 같은 문서 번호면 최신 판만 검색(7장 ⑤)
-  ② + 판 필터: 질문에 판(v1.35·1.36 등)이 있으면 그 판만, 없으면 ①
+  ① 2부 최종 그대로: 같은 문서 번호면 최신 버전만 검색(7장 ⑤)
+  ② + 버전 필터: 질문에 버전(v1.35·1.36 등)이 있으면 그 버전만, 없으면 ①
 캐시: 임베딩 ch12-embed(.jsonl.gz), 답 ch12-answers, 채점 ch12-judge.
 """
 
@@ -44,8 +44,8 @@ CHUNKS = ChunkConfig("structure")  # 2부 최종과 같은 structure-500
 VERSIONS = ("v1.35", "v1.36")
 K = 5  # 답에 넣는 청크 수(앞 부와 같음)
 K_RUN = 10  # 검색 지표는 상위 10개(MRR@10)
-# 질문 속 판: 'v1.35', '1.36 버전', '버전1.35', '1.35.2에서'(패치는
-# 그 판으로), 문장 끝 '1.36.'. '1.36GB'·'1.5배'처럼 단위가 붙으면 뺀다
+# 질문 속 버전: 'v1.35', '1.36 버전', '버전1.35', '1.35.2에서'(패치는
+# 그 버전으로), 문장 끝 '1.36.'. '1.36GB'·'1.5배'처럼 단위가 붙으면 뺀다
 VERSION_IN_TEXT = re.compile(
     r"(?<![0-9A-Za-z.])[vV]?(1\.\d{1,2})(?:\.\d+)?"  # 앞: 숫자·영문 아님
     r"(?!\.?\d)"  # 뒤: 숫자가 더 붙지 않음
@@ -53,7 +53,7 @@ VERSION_IN_TEXT = re.compile(
 
 
 def version_of(question: str) -> str | None:
-    """질문에 이 문서 묶음의 판이 있으면 'v1.35'처럼, 없으면 None."""
+    """질문에 이 문서 묶음의 버전이 있으면 'v1.35'처럼, 없으면 None."""
     for found in VERSION_IN_TEXT.finditer(question):
         version = "v" + found.group(1)
         if version in VERSIONS:
@@ -71,7 +71,7 @@ class Corpus:
     filters: dict = field(default_factory=dict)
 
     def keep(self, version: str | None) -> Filter:
-        """판이 있으면 그 판, 없으면 최신 판만(2부 '최신 판만' 규칙)."""
+        """버전이 있으면 그 버전, 없으면 최신 버전만(2부 '최신 버전만' 규칙)."""
         name = version or LATEST
         if name not in self.filters:
             if version:
@@ -211,7 +211,7 @@ def flat_run(setup: Setup, name: str, use_filter: bool,
 
 
 def tagged_ids(items: list[EvalItem], version: str | None) -> set[str]:
-    """판 지정 태그로 문항 고르기. version='-'이면 판 없는 문항."""
+    """버전 지정 태그로 문항 고르기. version='-'이면 버전 없는 문항."""
     if version == "-":
         return {i.id for i in items if not i.tags.get("version")}
     return {i.id for i in items if i.tags.get("version") == version}

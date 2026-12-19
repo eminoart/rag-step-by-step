@@ -5,8 +5,8 @@
   example     ② ①에 예시 하나
   json        ③ 구조화 출력(JSON 스키마): sentences·refused
   json-first  ④ ③에 '결론 먼저' 규칙
-거절은 두 단계다. 1단: 검색 1위 점수가 임계값보다 낮으면 LLM을 부르지
-않는다. 2단: LLM이 거절한다(①② 거절 문장, ③④ refused = true).
+거절은 두 가지다. 점수 거절: 검색 1위 점수가 임계값보다 낮으면 LLM을
+부르지 않는다. LLM 거절: LLM이 거절한다(①② 거절 문장, ③④ refused = true).
 검사 넷: 인용 없는 문장, 없는 번호, 깨진 JSON, 인용한 청크와 거의 안
 겹치는 문장(깨진 글). 걸리면 한 번 다시 받고, 또 걸리면 거절로 돌린다.
 """
@@ -82,7 +82,7 @@ ANSWER_SCHEMA = {
 @dataclass(frozen=True)
 class Sentence:
     text: str
-    citations: tuple[int, ...]  # 조각 번호(1부터)
+    citations: tuple[int, ...]  # 청크 번호(1부터)
 
 
 @dataclass(frozen=True)
@@ -92,7 +92,7 @@ class Answer:
     stage: str | None = None  # 거절한 단계: "score"·"llm"·"check"
     problems: tuple[str, ...] = ()  # 재시도 뒤에도 남은 검사 문제
     retries: int = 0
-    raw: str = ""  # 모델이 준 글 그대로(1단 거절이면 빈 글)
+    raw: str = ""  # 모델이 준 글 그대로(점수 거절이면 빈 글)
     first: str = ""  # 다시 받았으면 첫 시도에 받은 글
 
     def text(self) -> str:
@@ -271,7 +271,7 @@ def answer_with_citations(
     llm: CachedLLM, variant: str, question: str, hits: list[Hit],
     titles: dict[str, str], threshold: float | None = None,
 ) -> Answer:
-    """1단 임계값 → 생성 → 검사 넷(하나라도 걸리면 1회 재시도)."""
+    """점수 거절 임계값 → 생성 → 검사 넷(하나라도 걸리면 1회 재시도)."""
     if llm.gen_config != gen_config(variant):
         raise ValueError(f"{variant} 안에 맞는 gen_config가 아닙니다")
     if threshold is not None and hits[0].score < threshold:

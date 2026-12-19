@@ -129,7 +129,7 @@ def chunks_and_vectors():
 
 def test_graph_search_naive_and_rerank(small):
     chunks, vectors = chunks_and_vectors()
-    query = vectors[3]  # 영:1 조각이 1위
+    query = vectors[3]  # 영:1 청크가 1위
     naive = Expand(2, ("참조", "위임", "준용"), 1, False, 1, 15)
     hits, grown = graph_search(query, vectors, chunks, small, naive)
     assert hits[0].chunk.doc_id == "영:1"
@@ -167,7 +167,7 @@ def test_concept_graph_links_articles_sharing_a_concept():
     assert isinstance(g, nx.DiGraph)
 
 
-# ---- f125: 약관 조각을 조문으로 나눠 같은 정규식으로
+# ---- f125: 약관 청크를 조문으로 나눠 같은 정규식으로
 
 def test_terms_sections_and_edges():
     text = ("## 제6조 (중도해지)\n\n만기 전에 해지하면 「수신거래 기본약관」 "

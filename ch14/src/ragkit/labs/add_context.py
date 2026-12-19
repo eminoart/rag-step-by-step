@@ -1,10 +1,10 @@
-"""조각에 문맥 붙이기 한 번 보기(10장): 9장이 넘긴 f099로.
+"""청크에 문맥 붙이기 한 번 보기(10장): 9장이 넘긴 f099로.
 
 uv run python -m ragkit.labs.add_context
 
 f099는 정기예금 6개월 기본금리를 묻는다. 9장 리랭커 A는 상품설명서
 대신 '정기예금 기본금리 변경 안내' 공지를 1위로 올렸다. 두 문서의
-청크에 붙은 문맥 문장을 보이고, 문맥을 붙이기 전후 뜻 검색 순위를
+청크에 붙은 문맥 문장을 보이고, 문맥을 붙이기 전후 벡터 검색 순위를
 견준다. 마지막에 청크 124개 전부의 색인 비용을 찍는다.
 """
 
@@ -35,7 +35,7 @@ def main() -> None:
         if chunk.doc_id not in DOCS or k not in after[:10]:
             continue
         head = chunk.text.splitlines()[0]
-        print(f"\n[{chunk.doc_id} '{head}'] 뜻 검색 {rank(before, k)}"
+        print(f"\n[{chunk.doc_id} '{head}'] 벡터 검색 {rank(before, k)}"
               f" → 문맥 붙인 뒤 {rank(after, k)}")
         shown = with_context(index.added[k], chunk.text)
         lines = [ln for ln in shown.splitlines() if ln.strip()]

@@ -3,9 +3,9 @@
 1부 read_docs(pipeline.py)는 .md·.html만 읽고 HTML 표 칸 글자를 붙인다.
 여기서는 형식마다 읽는 법을 고를 수 있게 한다(ReadConfig).
   pdf     None(읽지 않음, 1부) · basic · layout(pypdf) · plumber
-  tables  표를 글로 펴는 법: rows(행마다 문장) · markdown · html
+  tables  표 직렬화 방법: rows(행마다 문장) · markdown · html
   clean   PDF 머리글·쪽 번호 줄 지우기
-문서 정보(문서 번호·판·시행일·상태)는 Doc.meta에 둔다(메타데이터).
+메타데이터(문서 번호·버전·시행일·상태)는 Doc.meta에 둔다.
 """
 
 import re
@@ -21,7 +21,7 @@ from ragkit import pipeline
 
 PDF_MODES = (None, "basic", "layout", "plumber")
 TABLE_STYLES = ("rows", "markdown", "html")
-# 본문 머리 줄에서 읽는 문서 정보(md·html·pdf 모두 같은 말을 쓴다)
+# 본문 머리 줄에서 읽는 메타데이터(md·html·pdf 모두 같은 말을 쓴다)
 META_LINES = {"문서 번호": "number", "판": "version", "시행일": "effective",
               "마지막 수정": "updated", "공지일": "notice_date"}
 PAGE_NUMBER = re.compile(r"^- \d+ / \d+ -$")
@@ -29,7 +29,7 @@ PAGE_NUMBER = re.compile(r"^- \d+ / \d+ -$")
 
 @dataclass(frozen=True)
 class Doc(pipeline.Doc):
-    """1부 Doc(id·title·text) + 문서 정보."""
+    """1부 Doc(id·title·text) + 메타데이터."""
 
     meta: dict = field(default_factory=dict, compare=False)
 
@@ -66,7 +66,7 @@ def read_folder(folder: Path, config: ReadConfig = ReadConfig(),
     return mark_versions(docs)
 
 
-# ---- 문서 정보
+# ---- 메타데이터
 
 def meta_from_text(text: str) -> dict:
     """'- 문서 번호: SPC-02', '시행일: 2026-04-01' 같은 줄을 읽는다."""
@@ -79,7 +79,7 @@ def meta_from_text(text: str) -> dict:
 
 
 def mark_versions(docs: list[Doc]) -> list[Doc]:
-    """같은 문서 번호가 여럿이면 시행일이 가장 늦은 판만 current."""
+    """같은 문서 번호가 여럿이면 시행일이 가장 늦은 버전만 current."""
     latest: dict[str, str] = {}
     for d in docs:
         number, day = d.meta.get("number"), d.meta.get("effective", "")
@@ -162,7 +162,7 @@ def read_html(path: Path, config: ReadConfig) -> Doc:
     return Doc(m["doc-id"], m["doc-title"], text, meta)
 
 
-# ---- 표를 글로 펴는 세 방법
+# ---- 표 직렬화 세 방법
 
 def serialize(table: Table, style: str) -> str:
     if style == "rows":
@@ -209,7 +209,7 @@ def html_table(table: Table) -> str:
 # ---- PDF
 
 def read_pdf(path: Path, config: ReadConfig, page_tables: dict) -> Doc:
-    info = PdfReader(path).metadata  # 제목·문서 id는 문서 정보에 있다
+    info = PdfReader(path).metadata  # 제목·문서 id는 메타데이터에 있다
     keys = dict(p.strip().split("=", 1)
                 for p in info.get("/Keywords", "").split(";") if "=" in p)
     doc_id, title = keys["doc-id"], info.get("/Title", "")

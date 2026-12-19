@@ -1,9 +1,9 @@
 """학습(부록 ①): 임베딩은 대조 학습, 리랭커는 이진 분류.
 
-임베딩  (질문, 정답 조각, 하드 네거티브) 세 짝으로
-        MultipleNegativesRankingLoss: 정답 조각은 가깝게, 같은 배치의
-        다른 조각과 하드 네거티브는 멀게
-리랭커  (질문, 조각, 1 또는 0)으로 BinaryCrossEntropyLoss
+임베딩  (질문, 정답 청크, 하드 네거티브) 세 짝으로
+        MultipleNegativesRankingLoss: 정답 청크는 가깝게, 같은 배치의
+        다른 청크와 하드 네거티브는 멀게
+리랭커  (질문, 청크, 1 또는 0)으로 BinaryCrossEntropyLoss
 
 설정은 결과를 보기 전에 정했고, 평가 점수를 보며 고치지 않았다.
 """
@@ -33,8 +33,8 @@ TRAIN_HELP = """\
 @dataclass(frozen=True)
 class Example:
     query: str
-    positive: str  # 정답 조각 글
-    negative: str  # 하드 네거티브 조각 글
+    positive: str  # 정답 청크 글
+    negative: str  # 하드 네거티브 청크 글
 
 
 @dataclass(frozen=True)
@@ -63,7 +63,7 @@ def train_embedder(base: OpenModel, examples: list[Example],
         "negative": [base.doc_prefix + e.negative for e in examples],
     })
     args = SentenceTransformerTrainingArguments(
-        # 같은 배치에 같은 조각이 두 번 들면 서로 오답 취급되므로 막는다
+        # 같은 배치에 같은 청크가 두 번 들면 서로 오답 취급되므로 막는다
         batch_sampler=BatchSamplers.NO_DUPLICATES,
         num_train_epochs=EMBED_EPOCHS, **common_args(folder))
     loss = MultipleNegativesRankingLoss(model)

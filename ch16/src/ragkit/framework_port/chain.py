@@ -24,7 +24,7 @@ from ragkit.labs.ch16_rules import Settings
 from ragkit.pipeline import SYSTEM, Hit
 
 # langchain-classic 1.1.0 chains/question_answering/stuff_prompt.py의
-# CHAT_PROMPT. 원본은 조각을 "\n\n"으로만 잇고, 여기서는 앞에 [번호]를 붙인다
+# CHAT_PROMPT. 원본은 청크를 "\n\n"으로만 잇고, 여기서는 앞에 [번호]를 붙인다
 CLASSIC_SYSTEM = (
     "Use the following pieces of context to answer the user's question."
     "\nIf you don't know the answer, just say that you don't know, "
@@ -46,7 +46,7 @@ class Port:
     titles: dict[str, str]
 
     def search(self, question: str) -> list[tuple[Document, float]]:
-        """뜻 검색 상위 10개. 판 필터는 검색 전에 거른다."""
+        """벡터 검색 상위 10개. 버전 필터는 검색 전에 거른다."""
         latest = is_latest if self.settings.latest_only else None
         return self.store.similarity_search_with_score(
             question, k=K_SEARCH, filter=latest)
@@ -89,7 +89,7 @@ class Port:
 
 def build(settings: Settings, docs: list, embeddings: CachedEmbeddings,
           cache: JsonlChatCache) -> Port:
-    """ragkit 문서 → 조각 → 색인, 그리고 답 모델."""
+    """ragkit 문서 → 청크 → 색인, 그리고 답 모델."""
     if settings.ragkit_chunks:
         pieces = ragkit_pieces(docs)
     else:

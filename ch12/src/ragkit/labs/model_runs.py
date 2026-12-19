@@ -1,6 +1,6 @@
 """11장·부록 ① 실습이 같이 쓰는 준비: 모델 칸, 학습 쌍, 판정.
 
-출발점은 2부 기본(뜻 검색 gemini-embedding-2, structure-500, 최신 판만,
+출발점은 2부 기본(벡터 검색 gemini-embedding-2, structure-500, 최신 버전만,
 ③ 읽기, 리랭커 없음)이다. 10장에서 통과한 칸이 없어 9장과 같다.
 같은 평가 세트(fintech-v1 76문항)·같은 짝지은 부트스트랩으로 잰다.
 
@@ -150,7 +150,7 @@ def examples(setup: Setup, found: list[Negative]) -> list[Example]:
                     chunks[n.negative].text) for n in found]
 
 
-# ---- 일부러 섞는 칸: 평가 질문 + 그 정답 조각
+# ---- 일부러 섞는 칸: 평가 질문 + 그 정답 청크
 
 def gold_chunk(item, chunks: list) -> int:
     """평가 문항의 첫 근거와 가장 많이 겹치는 청크 번호."""
@@ -186,7 +186,7 @@ class EvalPair:
 # ---- 학습 기록(시간·장비·줄 수)
 
 def train_hit(model: OpenModel, setup: Setup, pairs: list[Pair]) -> float:
-    """학습 질문으로 찾았을 때 그 질문을 만든 조각이 1위인 비율.
+    """학습 질문으로 찾았을 때 그 질문을 만든 청크가 1위인 비율.
     학습에 쓴 질문이라 실력 점수가 아니다(판정에 쓰지 않음)."""
     with friendly_errors():
         encoder = load_model(model)

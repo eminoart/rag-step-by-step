@@ -27,7 +27,7 @@ def test_rerank_ladder_and_decision(project, capsys, monkeypatch):
     assert "| B 후보 50 | 21.48 | 23.62 | cpu×4 |" in out
     assert "  A 후보 10: Hit@1 -0.04 [-0.15, +0.07], MRR@10 -0.03 " \
         "[-0.10, +0.05], p95 0.48초 → 못 넘음" in out
-    assert "  → 리랭커 A의 어느 칸도 넘지 못함: 2부 기본은 뜻 검색 그대로" \
+    assert "  → 리랭커 A의 어느 칸도 넘지 못함: 2부 기본은 벡터 검색 그대로" \
         in out
     assert "  A 후보 20: 0.94 [0.88, 0.99]" in out
     assert "API 0회" in out

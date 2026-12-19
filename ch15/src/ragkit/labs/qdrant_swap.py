@@ -1,9 +1,9 @@
-"""Qdrant 로컬 모드로 갈아 끼우기(12장): 같은 인터페이스 + 판 필터.
+"""Qdrant 로컬 모드로 갈아 끼우기(12장): 같은 인터페이스 + 버전 필터.
 
 uv run python -m ragkit.labs.qdrant_swap
 
 QdrantStore를 FlatIndex 자리에 넣고 같은 평가 세트·질의 묶음을 돌린다.
-판 필터는 Qdrant 페이로드 조건(version = v1.35, 판이 없으면
+버전 필터는 Qdrant 페이로드 조건(version = v1.35, 버전이 없으면
 latest = True)으로 건다. 로컬 모드는
 안에서 전수 검색을 하므로 결과가 전수와 같아야 한다(같은 목록 수를
 센다). HNSW 매개변수(hnsw_ef)를 주면 로컬 모드가 내는 경고도 본다
@@ -46,7 +46,7 @@ def main() -> None:
     same = np.all(got == exact[0], axis=1)
     ties = np.all(np.abs(got_scores - exact[1]) <= TIE, axis=1)
     print(f"[Qdrant 로컬] 점 {store.size:,}개 {DIM}차원, 페이로드 "
-          "version(v1.35·v1.36), latest(최신 판이면 True)")
+          "version(v1.35·v1.36), latest(최신 버전이면 True)")
     print(f"[같은 결과] 질의 {len(same)}개 중 상위 10 목록이 전수와 같음 "
           f"{int(same.sum())}개, ANN 재현율@10 "
           f"{ann_recall(exact[1], got, vectors, p.queries):.3f}")

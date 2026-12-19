@@ -33,7 +33,7 @@ PROMPT = """\
 class Pair:
     id: str  # 청크 번호-질문 번호(예: c012-1)
     question: str
-    chunk: int  # 2부 기본 청크 목록에서의 번호(정답 조각)
+    chunk: int  # 2부 기본 청크 목록에서의 번호(정답 청크)
     doc_id: str
 
 

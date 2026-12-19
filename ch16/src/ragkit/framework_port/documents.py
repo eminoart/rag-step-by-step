@@ -18,7 +18,7 @@ ARTICLE_SEPARATORS = [rf"\n(?={HEAD})", r"\n\n", r"\n", r" ", r""]
 
 
 def to_documents(docs: list[Doc]) -> list[Document]:
-    """ragkit이 읽은 문서(7장 표 펴기 결과)를 그대로 Document로."""
+    """ragkit이 읽은 문서(7장 표 직렬화 결과)를 그대로 Document로."""
     out = []
     for doc in docs:
         meta = {k: doc.meta[k] for k in DOC_FIELDS if k in doc.meta}
@@ -76,5 +76,5 @@ def to_chunk(piece: Document) -> Chunk:
 
 
 def is_latest(piece: Document) -> bool:
-    """판 필터: 상태가 superseded(옛 판)인 문서의 조각은 뺀다."""
+    """버전 필터: 상태가 superseded(이전 버전)인 문서의 청크는 뺀다."""
     return piece.metadata.get("status") != "superseded"

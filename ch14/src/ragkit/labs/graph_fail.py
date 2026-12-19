@@ -5,10 +5,10 @@ uv run python -m ragkit.labs.graph_fail
 ① 실패 장면: 2홉 칸에서 정답성이 기준선 '맞음' → '틀림'이 된 문항을
    모두 찍고, 하나를 골라 자세히 본다. 고르는 차례(코드로 고정):
    기준선 컨텍스트에 있던 근거 조문이 2홉에서 밀려난 문항 → 2홉
-   조각이 많은 문항 → id 차례
+   청크가 많은 문항 → id 차례
 ② 같은 문항을 1홉·고침 칸으로도 본다(고침: 참조·위임만, 다시 골라 2개)
 ③ 충실도: 2홉·고침이 문항별로 기준선보다 낮은·높은 수, 그리고 낮아진
-   문항 중 답이 넓힌 조문(근거 아님)의 조각을 인용한 수
+   문항 중 답이 넓힌 조문(근거 아님)의 청크를 인용한 수
 ④ 그래프 칸 넷 모두에서 정답성이 0인 다중 홉 문항 = 15장으로 넘김
 """
 
@@ -65,7 +65,7 @@ def show_cell(run: CellRun, item: EvalItem) -> None:
     grade = run.grades[item.id]
     faith = values(run, "faithful").get(item.id)
     faith = "-" if faith is None else f"{faith:.2f}"
-    print(f"  [{run.cell.name}] 조각 {len(run.contexts[item.id])}개 · "
+    print(f"  [{run.cell.name}] 청크 {len(run.contexts[item.id])}개 · "
           f"조문 {len(got)}개, 근거 전부 {'있음' if found else '없음'}, "
           f"정답성 {grade.verdict or '거절'}, 충실도 {faith}")
     grown = run.grown.get(item.id) or []
@@ -102,7 +102,7 @@ def scene(runs: dict[str, CellRun], setup: LawSetup) -> None:
 
 
 def cites_grown(run: CellRun, item: EvalItem) -> bool:
-    """답이 넓힌 조문(시작 조각에 없고 근거도 아닌)의 조각을 인용했나."""
+    """답이 넓힌 조문(시드 청크에 없고 근거도 아닌)의 청크를 인용했나."""
     start = {h.chunk.doc_id for h in run.contexts[item.id][:rules.START_K]}
     evidence = set(evidence_ids(item))
     for _, hit in cited(run, run.row(item.id)):

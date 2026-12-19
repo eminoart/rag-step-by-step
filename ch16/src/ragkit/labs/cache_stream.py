@@ -2,8 +2,8 @@
 
 uv run python -m ragkit.labs.cache_stream
 
-지연 측정 질의 490개(평가 세트 초안 98 + 바꿔 쓴 변형 392)에, 판이 든
-질의의 판 번호만 바꾼 짝(규칙으로 만듦, 합성 0회)을 더해 정해진 순서
+지연 측정 질의 490개(평가 세트 초안 98 + 바꿔 쓴 변형 392)에, 버전이 든
+질의의 버전 번호만 바꾼 짝(규칙으로 만듦, 합성 0회)을 더해 정해진 순서
 (STREAM_SEED)로 흘린다. 질의마다 '캐시가 없었다면 받았을 답'은 기준
 파이프라인으로 만들어 둔다(응답 캐시 ch13-answers-stream, 평가 세트 원
 질문은 12장 답 그대로). 칸마다 적중하면 캐시에 있던 답을 돌려준다.
@@ -43,7 +43,7 @@ from ragkit.search import normalize
 STREAM_CACHE = CACHE_DIR / "ch13-answers-stream.jsonl"
 OLD_ANSWERS = CACHE_DIR / "ch12-answers.jsonl"
 DRAFT = "techdocs-v1-draft"  # 질의 묶음을 만든 초안(근거 대조용)
-SWAP = "-swap"  # 판만 바꾼 짝의 id 꼬리
+SWAP = "-swap"  # 버전만 바꾼 짝의 id 꼬리
 
 
 @dataclass
@@ -65,7 +65,7 @@ class Cell:
     name: str
     exact: bool = False
     threshold: float | None = None
-    by_version: bool = False  # 질문 속 판을 의미 캐시 키에 넣음
+    by_version: bool = False  # 질문 속 버전을 의미 캐시 키에 넣음
 
 
 CELLS = (
@@ -73,18 +73,18 @@ CELLS = (
     Cell("정확 일치", True),
     *(Cell(f"정확 + 의미 {t:.2f}", True, t) for t in THRESHOLDS),
 )
-FIXED = tuple(Cell(f"정확 + 의미 {t:.2f} + 판 키", True, t, True)
+FIXED = tuple(Cell(f"정확 + 의미 {t:.2f} + 버전 키", True, t, True)
               for t in THRESHOLDS)
 
 
-# ---- 판만 바꾼 짝
+# ---- 버전만 바꾼 짝
 
 def other(version: str) -> str:
     return VERSIONS[1 - VERSIONS.index(version)]
 
 
 def swap_version(question: str) -> str:
-    """질문 속 판 번호만 다른 판으로 바꾼다('v1.35' → 'v1.36')."""
+    """질문 속 버전 번호만 다른 버전으로 바꾼다('v1.35' → 'v1.36')."""
     def swap(m):
         version = "v" + m.group(1)
         if version not in VERSIONS:
@@ -109,7 +109,7 @@ def stream_queries() -> list[Query]:
 def attach_vectors(setup: Setup, queries: list[Query]) -> None:
     """질의 묶음은 12장과 같은 묶음으로 보내 캐시를 쓰고, 짝만 새로.
     원 질문은 평가 때처럼 한 문장씩 보낸 벡터로 바꾼다(12장 답과 같은
-    조각을 받게. 같은 글도 부를 때마다 벡터가 조금 다르다, 2장)."""
+    청크를 받게. 같은 글도 부를 때마다 벡터가 조금 다르다, 2장)."""
     llm = embedder(setup.log)
     for group in (
         [q for q in queries if not q.id.endswith(SWAP)],
@@ -180,7 +180,7 @@ def run_cell(cell: Cell, order: list[Query], config: str) -> list[Served]:
 # ---- 잘못 적중 나누기
 
 def same_text_both(item, docs: dict) -> bool:
-    """근거 인용문이 다른 판 문서에도 글자 그대로 있나."""
+    """근거 인용문이 다른 버전 문서에도 글자 그대로 있나."""
     if not item.evidence:
         return False
     for e in item.evidence:
@@ -192,17 +192,17 @@ def same_text_both(item, docs: dict) -> bool:
 
 
 def kind(s: Served, same: dict[str, bool]) -> str | None:
-    """None(맞게 적중·못 맞힘), 다른 문항, 인용 판 틀림, 내용 틀림."""
+    """None(맞게 적중·못 맞힘), 다른 문항, 인용 버전 틀림, 내용 틀림."""
     if s.source is None:
         return None
     if s.source.base != s.query.base:
         return "다른 문항"
     if s.source.version == s.query.version:
         return None
-    return "인용 판 틀림" if same[s.query.base] else "내용 틀림"
+    return "인용 버전 틀림" if same[s.query.base] else "내용 틀림"
 
 
-WRONG = ("다른 문항", "인용 판 틀림", "내용 틀림")
+WRONG = ("다른 문항", "인용 버전 틀림", "내용 틀림")
 
 
 # ---- 칸 결과
@@ -226,7 +226,7 @@ class Result:
                    for k in self.kinds)
 
     def version_wrong(self) -> int:
-        return self.wrong("인용 판 틀림") + self.wrong("내용 틀림")
+        return self.wrong("인용 버전 틀림") + self.wrong("내용 틀림")
 
     def wrong_rate(self) -> float:
         return self.wrong() / len(self.served)
@@ -335,15 +335,15 @@ def describe(stream: Stream) -> None:
     twins = [q for q in qs if q.id.endswith(SWAP)]
     changed = sorted(i for i, s in stream.same.items() if not s and any(
         q.base == i and q.version for q in qs))
-    print(f"[흐름] 질의 묶음 {len(qs) - len(twins)}개 + 판만 바꾼 짝 "
+    print(f"[흐름] 질의 묶음 {len(qs) - len(twins)}개 + 버전만 바꾼 짝 "
           f"{len(twins)}개 = {len(qs)}개, 순서 시드 {STREAM_SEED}")
-    print(f"[판마다 내용이 다른 문항] 근거 인용문이 다른 판 문서에 없는 "
-          f"판 지정 문항 {len(changed)}개: {', '.join(changed)}")
+    print(f"[버전마다 내용이 다른 문항] 근거 인용문이 다른 버전 문서에 없는 "
+          f"버전 지정 문항 {len(changed)}개: {', '.join(changed)}")
 
 
 def hit_table(results: list[Result]) -> None:
     n = len(results[0].served)
-    print("| 칸 | 적중률 | 정확·의미 | 잘못 적중 | 다른 문항 · 인용 판 "
+    print("| 칸 | 적중률 | 정확·의미 | 잘못 적중 | 다른 문항 · 인용 버전 "
           "틀림 · 내용 틀림 | 잘못 적중률 |")
     print("|---|---|---|---|---|---|")
     for r in results:
@@ -367,28 +367,28 @@ def ops_table(results: list[Result]) -> None:
               f"{p50:,.0f} | {p95:,.0f} |")
 
 
-# 12장 검토에서 판마다 내용이 바뀐 것을 사람이 확인한 표본(이 순서로
+# 12장 검토에서 버전마다 내용이 바뀐 것을 사람이 확인한 표본(이 순서로
 # 먼저 찾는다). k165는 v1.35·v1.36의 답이 '안 됨'·'됨'으로 갈린다
 SHOWCASE = ("k165", "k131", "k115")
 
 
 def failure(results: list[Result]) -> None:
-    """판만 다른 질문이 같은 답을 받은 실제 장면 하나. 고치기 전 의미
+    """버전만 다른 질문이 같은 답을 받은 실제 장면 하나. 고치기 전 의미
     캐시 칸(임계값 높은 쪽부터)에서 SHOWCASE 문항 → 다른 '내용 틀림'
-    → '인용 판 틀림' 순으로 처음 나온 것. 없으면 없다고 찍는다."""
+    → '인용 버전 틀림' 순으로 처음 나온 것. 없으면 없다고 찍는다."""
     plain = [r for r in results
              if r.cell.threshold is not None and not r.cell.by_version]
     tests = [lambda s, k, b=b: k == "내용 틀림" and s.query.base == b
              for b in SHOWCASE]
     tests += [lambda s, k: k == "내용 틀림",
-              lambda s, k: k == "인용 판 틀림"]
+              lambda s, k: k == "인용 버전 틀림"]
     for test in tests:
         for r in plain:
             for n, (s, k) in enumerate(zip(r.served, r.kinds), 1):
                 if test(s, k):
                     show(r, n, s, k)
                     return
-    print("[실패 사례] 판만 다른 짝 사이 적중이 없었습니다")
+    print("[실패 사례] 버전만 다른 짝 사이 적중이 없었습니다")
 
 
 def show(r: Result, n: int, s: Served, k: str) -> None:
@@ -403,7 +403,7 @@ def show(r: Result, n: int, s: Served, k: str) -> None:
     print(f"  {q.version} 문서로 만들었다면: {q.answer.text()}")
     fixed = [x for x in FIXED if x.threshold == r.cell.threshold]
     if fixed:
-        print(f"  → '{fixed[0].name}' 칸에서는 판이 달라 서로 비교하지 "
+        print(f"  → '{fixed[0].name}' 칸에서는 버전이 달라 서로 비교하지 "
               "않는다(이 질의는 적중하지 않음)")
 
 

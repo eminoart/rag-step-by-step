@@ -40,7 +40,7 @@ LangChain이 설치되어 있지 않습니다(16장 선택 그룹).
 
 @dataclass
 class PortRun(Run):
-    """LangChain 칸. 답에 넣은 조각 수 k가 칸마다 다르다."""
+    """LangChain 칸. 답에 넣은 청크 수 k가 칸마다 다르다."""
 
     k: int = 5
     seconds: float = 0.0  # 색인(나누기·임베딩) 시간
@@ -77,7 +77,7 @@ def port_run(name: str, settings: Settings, faith: bool) -> PortRun:
     from ragkit.framework_port.embeddings import CachedEmbeddings
 
     items, _ = open_fintech()
-    docs = read_docs(LATEST)  # 7장 표 펴기 읽기(우리 것)
+    docs = read_docs(LATEST)  # 7장 표 직렬화 읽기(우리 것)
     embeddings = CachedEmbeddings(EMBED_CACHE, log,
                                   prefix=settings.embed_prefix)
     cache = JsonlChatCache(ANSWER_CACHE, log)

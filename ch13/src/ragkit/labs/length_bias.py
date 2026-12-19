@@ -1,4 +1,4 @@
-"""길이 쏠림 실험: 같은 답에 군더더기를 붙이면 점수가 오르나(6장).
+"""길이 편향 실험: 같은 답에 군더더기를 붙이면 점수가 오르나(6장).
 
 uv run python -m ragkit.labs.length_bias
 
@@ -73,7 +73,7 @@ def main() -> None:
     found = grade_variants(judge, rows)
     ok = [f for f in found if None not in f["naive"]]
     words = len(FILLER)
-    print(f"[길이 쏠림] ③ 1부 최종 답 {len(rows)}개 × 2(원래 / + 군더더기 "
+    print(f"[길이 편향] ③ 1부 최종 답 {len(rows)}개 × 2(원래 / + 군더더기 "
           f"{words}자), 채점 {judge.llm.model}")
     print(f"  군더더기: {FILLER}")
     print("| 채점기 | 원래 답 | + 군더더기 | 차이 [95% 구간] |")

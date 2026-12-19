@@ -92,15 +92,15 @@ def test_replay_failed_question_from_cache(project, capsys, monkeypatch):
 
 def test_cache_stream_hits_and_wrong_hits(project, capsys, monkeypatch):
     out = run(cache_stream, capsys, monkeypatch)
-    assert "[흐름] 질의 묶음 490개 + 판만 바꾼 짝 150개 = 640개" in out
-    assert "판 지정 문항 23개: k112, k115" in out
+    assert "[흐름] 질의 묶음 490개 + 버전만 바꾼 짝 150개 = 640개" in out
+    assert "버전 지정 문항 23개: k112, k115" in out
     assert "| 정확 + 의미 0.95 | 58.0% | 0 · 371 | 37 | 0 · 9 · 28 | " \
         "5.8% |" in out
-    assert "| 정확 + 의미 0.95 + 판 키 | 55.5% | 0 · 355 | 0 | " \
+    assert "| 정확 + 의미 0.95 + 버전 키 | 55.5% | 0 · 355 | 0 | " \
         "0 · 0 · 0 | 0.0% |" in out
     assert "[실패 사례] 정확 + 의미 0.90 칸, 흐름 201번째 질의(내용 " \
         "틀림, 문항 k165)" in out
-    assert "| 정확 + 의미 0.95 + 판 키 | 0.75 | -0.03 [-0.08, +0.01] | " \
+    assert "| 정확 + 의미 0.95 + 버전 키 | 0.75 | -0.03 [-0.08, +0.01] | " \
         "$0.000233 / $0.000233 |" in out
     assert "API 0회" in out
 
@@ -123,6 +123,6 @@ def test_ops_verdict_picks_with_frozen_rules(project, capsys,
     out = run(ops_verdict, capsys, monkeypatch)
     assert "| OpenAI | +0.15 |" in out
     assert "| Ollama(이 CPU) | -0.23 |" in out
-    assert "→ 정확 + 의미 0.95 + 판 키" in out
+    assert "→ 정확 + 의미 0.95 + 버전 키" in out
     assert "[지연 예산]" in out
     assert "API 0회" in out

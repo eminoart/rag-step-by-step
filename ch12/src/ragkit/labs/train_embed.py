@@ -4,7 +4,7 @@ uv sync --locked --group finetune
 uv run python -m ragkit.labs.train_embed
 uv run python -m ragkit.labs.train_embed --leak
 
-multilingual-e5-small을 (질문, 정답 조각, 하드 네거티브) 세 짝으로
+multilingual-e5-small을 (질문, 정답 청크, 하드 네거티브) 세 짝으로
 대조 학습한다. 모델은 models/에 저장하고(커밋하지 않음), 76문항
 벡터는 cache/ch11-open/에 남긴다. --leak은 평가 질문 67개를 학습
 쌍에 일부러 섞는다(점수가 얼마나 부푸는지 보려는 칸, 쓰지 말 것).
@@ -64,7 +64,7 @@ def main() -> None:
           f"{trained.folder}/")
     hits = [train_hit(m, setup, ps.kept) for m in (E5_SMALL, target)]
     print(f"  학습 질문 {len(ps.kept)}개로 찾기(외운 것, 판정에 안 씀): "
-          f"조각 1위 {hits[0]:.2f} → {hits[1]:.2f}")
+          f"청크 1위 {hits[0]:.2f} → {hits[1]:.2f}")
     record(target.key, trained, len(rows), train_hit=hits, **extra)
     base, _ = open_run(setup, E5_SMALL, "원 e5-small")
     new, _ = open_run(setup, target, name, fresh=True)

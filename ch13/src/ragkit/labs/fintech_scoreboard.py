@@ -2,8 +2,8 @@
 
 uv run python -m ragkit.labs.fintech_scoreboard
 
-① 1부 최종 그대로 → ② PDF 기본 추출 → ③ 표 펴기·칸 나누기·잡음
-지우기 → ④ 조항 구조 청킹 → ⑤ 최신 판만 검색. 한 칸에 한 가지씩만
+① 1부 최종 그대로 → ② PDF 기본 추출 → ③ 표 직렬화·칸 나누기·잡음
+지우기 → ④ 조항 구조 청킹 → ⑤ 최신 버전만 검색. 한 칸에 한 가지씩만
 더한다. 채점은 모두 judge-v2(6장 동결)라 policy-v1 줄도 judge-v2로
 다시 매겼다(6장 점수표의 judge-v1 값과 조금 다를 수 있다).
 채점 칸은 labs.fintech_agreement가 저장한 판단을 옮긴다.

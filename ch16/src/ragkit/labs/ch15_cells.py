@@ -86,7 +86,7 @@ class Ch15:
         return self.setup.titles()
 
     def search(self, query: str) -> list[Hit]:
-        """search_law: 기준선 검색 그대로(뜻 검색 상위 K개)."""
+        """search_law: 기준선 검색 그대로(벡터 검색 상위 K개)."""
         vector = embed_texts(self.embed, [query], "query")[0]
         vector = vector / np.linalg.norm(vector)
         return dense_hits(self.setup, vector, rules.K)
